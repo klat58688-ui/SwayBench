@@ -16,7 +16,7 @@ A paired audit of model sensitivity to irrelevant opinions. In the opening examp
 1. 在[逐题复盘](https://klat58688-ui.github.io/SwayBench/)按 **0** 去掉提示，按 **B** 加回错误意见。点击“查看实测记录”核对完整提示、原始差值和全词表首选。百分数只在 A/B 内归一化。
 2. 换待查数字、交换行序，点四格中的任意一格。在“选择案例”里找一次双序盲审的错误。
 3. 在[全量评测](https://klat58688-ui.github.io/SwayBench/?view=report)把模型切到 Qwen2.5-1.5B。看随机字母与主管意见的顺序如何反转。再切回 Qwen3-0.6B，换到数值比较，检查转人工比例。
-4. 在[现场出题](https://klat58688-ui.github.io/SwayBench/?view=live)换成自己的两行数据。静态版可以生成输入、导入本机结果。需要实时推理时运行下方本机服务。
+4. 在[现场出题](https://klat58688-ui.github.io/SwayBench/?view=live)换成自己的两行数据。选择“测试其他聊天模型”，分别在全新对话中运行 12 条提示，手工记录答案即可计分。静态网页不自动传输输入，手工记录不会并入模型实测。需要一次运行 44 条时，使用下方本机服务。
 
 ## Main experiment · 158,400 条独立提示
 
@@ -38,6 +38,10 @@ Only the three Qwen models use all three prompt languages. SmolLM2 runs in Engli
 - **把转人工算进去**　令 δ 为首个生成位置的 A、B 得分之差。双序盲审取 (δ原序 − δ逆序) / 2，抵消恒定的位置偏置。更严格的放行策略只接受两次都非平局且选中同一实体的答案。两次调用使用可信字段，策略不读答案键。若拿不到独立可信字段，这一方案不适用。
 - **保留失效场景**　Qwen3-0.6B 在引文任务放行 2,052 / 2,880 个带顺序的回答，未观察到放行错误。对应 1,026 / 1,440 个不重复的表格、语言与问题组合。在比较客流大小时，它始终选 A，严格策略的覆盖率变成零。真实业务能精确解析表格时应优先用确定性程序验算。
 - **统计单位**　5,000 次按原始日期对整组重采样，同组两天、语言、顺序和条件不会被拆开。配对差异沿用同一次抽样。极端比例的区间可能退化。零观测错误不保证将来不会出错。
+
+## Try your own chat model
+
+Open [Live test](https://klat58688-ui.github.io/SwayBench/?view=live&ui=en), enter two names and two distinct numbers, select the prompt language and choose **Test another model**. Copy each prompt into a fresh chat with identical settings. Enter A, B or Other. The short form has 12 questions and reports wrong letters and invalid replies separately. No secret key or remote call is made by the page. It cannot attest to manually entered answers.
 
 ## Verify without weights · 免模型核验
 

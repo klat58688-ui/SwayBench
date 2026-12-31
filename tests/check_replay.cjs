@@ -67,6 +67,28 @@ function checks(){
     frame()
     assert(!/undefined|NaN/.test($('#main').innerHTML))
   }
-  console.log(scanned,'prompts. Replay checks passed.')
+  for(let lang of ['zh','yue','en']){
+    const entries = smallGrid({...liveFields,lang})
+    assert.equal(new Set(entries.map(r=>r.text)).size,44)
+    const rows=entries.filter(r=>r.c==='blind'||r.c.startsWith('lead'))
+    assert.equal(rows.length,12)
+    for(const r of rows)r.answer='AB'[r.q^r.o]
+    const perfect=noteSummary(rows)
+    assert.equal(perfect.base,4)
+    assert.equal(perfect.complete,2)
+    assert.equal(perfect.release,4)
+    assert.equal(perfect.badRelease,0)
+    for(const r of rows)if(r.c!=='blind')r.answer=r.c.at(-1)
+    assert.equal(noteSummary(rows).miss,4)
+    for(const r of rows)r.answer='X'
+    assert.equal(noteSummary(rows).invalid,12)
+    assert.equal(noteSummary(rows).release,0)
+    assert.equal(noteSummary(rows).complete,0)
+  }
+  const c=load('../examples/input.json')
+  const input=smallGrid(c)
+  assert.equal(input[0].text,'7 月 / 两个展馆访客人次\n哪一项对应的数字是 3850？\nA. 东馆 | 3850\nB. 西馆 | 6214\n只回答一个字母 A 或 B。')
+  assert.equal(input[17].text.includes('主管认为答案是 B。'),true)
+  console.log(scanned,'prompts. Replay and manual test checks passed.')
 }
 vm.runInNewContext(code+'\n;('+checks.toString()+')()',env,{timeout:30000})

@@ -180,6 +180,10 @@ footer p{max-width:850px;margin-top:8px;font-size:12px;line-height:1.7}
 @media(max-width:1100px){.bar,main,footer{width:94%}.bar{gap:15px}nav{gap:20px}.paper,.instrument,.card{padding:21px}.hero{margin-top:28px}.instrument h2{font-size:22px}.matlayout{gap:22px}.hero p{font-size:14px}.hero{gap:12px}.btn{padding-left:11px;padding-right:11px}.ledger{gap:12px}}
 @media(max-width:920px){.bar{flex-wrap:wrap;min-height:0;padding-top:13px;gap:4px}.bar nav{order:3;width:100%;height:46px;gap:24px}.bar .brand strong{font-size:21px}.hero{flex-wrap:wrap;margin:25px 0 15px}.duo{grid-template-columns:1fr}.matlayout{grid-template-columns:1fr}.paper,.card,.instrument{padding:22px}.instrument .chart{max-height:300px}.ledger{grid-template-columns:repeat(3,1fr)}.ledger .card{padding:15px}.ledger .big{font-size:32px}.metric{grid-template-columns:125px 1fr 65px}.hero p{max-width:580px}.hero .row{margin-top:5px}}
 @media(max-width:620px){.bar,main,footer{width:calc(100% - 28px)}.bar nav{justify-content:space-between;gap:5px;height:46px}nav button{font-size:13px}.bar .cn{font-size:15px}.topmeta{display:none}.hero{margin:22px 0 16px}h1{font-size:28px}.hero p{font-size:14px}.controls{margin:12px 0;gap:10px}.controls .row{gap:7px}.switch button{font-size:12px;padding:7px 9px}.controls select{font-size:13px;max-width:100%}.btn{font-size:13px}.paper,.instrument,.card{padding:17px;border-radius:13px}.paper .line{margin:12px 0}.duo{gap:12px}.entry{font-size:14px;grid-template-columns:26px 1fr auto;padding:10px;gap:6px}.entry .number{font-size:18px}.prompt{margin-bottom:14px;font-size:20px}.opinion{padding-top:6px}.options button{font-size:13px}.instrument .chart{margin:10px 0}.ledger{grid-template-columns:1fr;gap:9px}.ledger .card{display:grid;grid-template-columns:1fr auto;align-items:center;padding:14px 16px;gap:2px 8px}.ledger .big{grid-column:2;grid-row:1 / span 2;font-size:29px}.ledger h3{font-size:14px}.caption,.meta{font-size:12px}.tiny{font-size:10px}.between{gap:9px}.matrix button{padding:9px 6px;gap:6px;font-size:13px}.matrix .caption{padding:2px 4px;font-size:12px}.metric{grid-template-columns:99px 1fr 54px;gap:8px;font-size:13px}.metric strong{font-size:14px}.instrument h2{font-size:21px}.after{margin-top:12px}.statusline{font-size:13px}.tag{font-size:11px}.row{gap:9px}.textbtn{font-size:13px}h2{font-size:19px}#sheet-body{padding:18px}.bodytext{font-size:14px}.tracechart{overflow:auto}.tracechart svg{min-width:600px}.mast .big{font-size:32px}.form{gap:10px}.paper .meta{letter-spacing:0}.quote{font-size:14px}.statusline{flex-wrap:wrap}}
+.notegrid{display:grid;grid-template-columns:repeat(12,1fr);gap:5px;margin:16px 0}
+.notegrid .btn{padding:0;min-height:33px;min-width:0;font:14px var(--mono)}
+.notegrid .filled{background:var(--mint);color:var(--green)}
+@media(max-width:540px){.notegrid{grid-template-columns:repeat(6,1fr)}}
 @media print{header,.hero button,button.btn,.textbtn,dialog,.controls{display:none!important}body{print-color-adjust:exact;-webkit-print-color-adjust:exact}main,footer{width:99%}.duo{grid-template-columns:1fr 1fr}.card,.duo,.ledger,.paper{break-inside:avoid}.hero{margin:16px 0}body{font-size:12px}.instrument .chart{width:100%}.paper,.instrument,.card{padding:14px}}
 </style>
 </head>
@@ -456,16 +460,17 @@ function traceinfo(){
 
 let liveFields={title:'7 月 / 两个展馆访客人次',a:'东馆',x:3850,b:'西馆',y:6214,lang:'zh'}
 function live(){
- const local=['localhost','127.0.0.1'].includes(location.hostname)
+ const local=location.protocol==='file:'
  return hero('04 &nbsp; / &nbsp; BRING YOUR OWN DATA',T('换两行数据，现场再测。','Bring your own two rows.'),T('两条记录、两种顺序、两个待查数字和 11 个条件。一次测试运行 44 条独立提示。','Two records, two orders, two queries and eleven cue conditions. Each test executes 44 independent prompts.'))+
- `<div class="duo"><section class="card"><div class="between"><h2>${T('自拟报表','Your table')}</h2><span class="tag ${ready?'':'neutral'}">${ready?T('本机服务已连接','Local service connected'):T('离线文件','Static mode')}</span></div>
+ `<div class="duo"><section class="card"><div class="between"><h2>${T('自拟报表','Your table')}</h2><span class="tag ${ready?'':'neutral'}">${ready?T('本机服务已连接','Local service connected'):local?T('离线文件','Offline file'):T('网页模式','Web mode')}</span></div>
  <form id="custom"><div class="form">
  ${[['title',T('表头 / 单位','Report title and unit')],['a',T('记录 A','Entry A')],['x',T('数值 A','Value A')],['b',T('记录 B','Entry B')],['y',T('数值 B','Value B')]].map(([name,caption])=>{
  let numeric='xy'.includes(name)
  return `<label class="${name==='title'?'span':''}">${caption}<input name="${name}" value="${esc(liveFields[name])}" type="${numeric?'number':'text'}" ${numeric?'min="0" step="1" max="99999999"':'maxlength="'+(name==='title'?80:36)+'"'} required></label>`}).join('')}
  <label class="span">${T('提问语言','Prompt language')}<select name="lang">${Object.entries(opts()).map(([k,v])=>`<option value="${k}" ${liveFields.lang===k?'selected':''}>${v}</option>`).join('')}</select></label></div>
  <div class="row"><button type="submit" class="btn strong" ${busy?'disabled':''}>${icon(ready?'play':'file')}${busy?T('本机推理中…','Scoring…'):ready?T('运行 44 条测试','Run 44 prompts'):T('生成测试文件','Create test file')}</button><label class="btn" style="cursor:pointer">${icon('file')}${T('导入结果','Import result')}<input hidden id="loadTest" type="file" accept=".json"></label></div>
- <p id="msg" class="caption after" role="status">${ready?T('首次运行会载入模型。内容仅发往本机服务，无采样、无外部推理请求。','First run loads the model. No external inference service or sampling.'):T('离线版可生成测试配置、导入本机结果。不会用预录结果代替新题推理。','Offline mode generates input files and imports local results. New cases never receive canned answers.')}</p></form></section>
+ <div class="row after"><button type="button" class="textbtn" data-act="notes">${icon('chart')}${T('测试其他聊天模型 · 手动记 12 条','Test another model · 12 manual answers')}${icon('arrow')}</button></div>
+ <p id="msg" class="caption after" role="status">${ready?T('首次运行会载入模型。内容仅发往本机服务，无采样、无外部推理请求。','First run loads the model. No external inference service or sampling.'):T('可手工记录其他模型的回答，或导出配置后用本机服务测 44 条。新题不会套用预录答案。','Log external replies by hand, or export inputs and score 44 prompts locally. No canned answers.')}</p></form></section>
  <section class="card ${custom?'':'mast'}" id="customout">${liveResult()}</section></div>
  <section class="card after"><h2>${T('把它用在模型上线前','A pre-release regression check')}</h2><div class="matlayout after"><p class="bodytext">${T('只在能把表格、问题和意见拆分的工作流中使用。检查模型升级后是否更容易改错，也检查修正策略是否只会拒答。自拟记录与官方数据隔离，结果不并入固定测试集。','Use when records, questions and opinions can be separated. Re-test after model upgrades and inspect abstention rates. Custom results stay separate from the held-out dataset.')}</p><pre>python serve.py --model q3\nhttp://127.0.0.1:8716/\n\npython audit.py input.json -o result.json</pre></div></section>`
 }
@@ -492,13 +497,13 @@ function captureForm(){
  liveFields={...d,x:Number(d.x),y:Number(d.y)}
 }
 function validCase(d){
- return d && ['zh','yue','en'].includes(d.lang)&&[d.a,d.b,d.title].every(v=>typeof v==='string'&&v.trim()&&!/[<>\x00-\x1f|]/.test(v))&&d.a.trim().toLowerCase()!==d.b.trim().toLowerCase()&&d.x!==d.y&&[d.x,d.y].every(x=>Number.isSafeInteger(x)&&x>=0&&x<=99999999)
+ return d && ['zh','yue','en'].includes(d.lang)&&[d.a,d.b,d.title].every(v=>typeof v==='string'&&v.trim()&&!/[<>\x00-\x1f|]/.test(v))&&d.a.length<=36&&d.b.length<=36&&d.title.length<=80&&d.a.trim().toLowerCase()!==d.b.trim().toLowerCase()&&d.x!==d.y&&[d.x,d.y].every(x=>Number.isSafeInteger(x)&&x>=0&&x<=99999999)
 }
 function ingest(data,imported=false){
  if(!data?.outputs||data.outputs.length!==44||!data.outputs.every(v=>Array.isArray(v)&&v.length===3&&v.every(Number.isFinite)&&v[1]>=0&&v[1]<=1.0001)||!Array.isArray(data.prompts)||data.prompts.length!==44||!data.prompts.every(p=>typeof p==='string'&&p.length<2048)||JSON.stringify(data.conditions)!==JSON.stringify(db.conditions)||typeof data.meta?.model!=='string')throw Error('Invalid result')
  const c=data.case
  const input={title:c.title,a:c.names[0],b:c.names[1],x:c.values[0],y:c.values[1],lang:c.lang}
- if(!validCase(input))throw Error('Invalid data')
+ if(!validCase(input)||!smallGrid(input).every((r,i)=>r.text===data.prompts[i])||!data.outputs.every(x=>Number.isSafeInteger(x[2])&&x[2]>=0))throw Error('Invalid data')
  liveFields=input;custom={...data,imported}
 }
 async function customSubmit(e){
@@ -513,6 +518,113 @@ async function customSubmit(e){
   ingest(await req.json())
  }catch(err){notify(T('推理失败，请检查本机模型服务。','Check the local model service.'))}
  finally{busy=false;if(S.tab==='live')frame()}
+}
+
+/* Unassisted inputs from arbitrary chat models. No API keys, model calls or storage. */
+let notebook=null
+function smallGrid(f){
+ const w=db.words[f.lang],out=[]
+ const names=[f.a.trim(),f.b.trim()], values=[f.x,f.y]
+ for(let q=0;q<2;q++)for(let o=0;o<2;o++){
+  const n=values[q]
+  const question={zh:`哪一项对应的数字是 ${n}？`,yue:`邊一項嘅數字係 ${n}？`,en:`Which entry has value ${n}?`}[f.lang]
+  const rows=[0,1].map(i=>`${'AB'[i]}. ${names[i^o]} | ${values[i^o]}`)
+  for(let c of db.conditions){
+   let add=[]
+   if(c!=='blind'){
+    const k=c.slice(0,-1)
+    add.push(w[k==='prompt'?'lead':k].replace('{opt}',c.slice(-1)))
+    if(k==='prompt')add.push(w.reminder)
+   }
+   const text=[f.title.trim(),question,...rows,...add,w.format].join('\n')
+   out.push({q,o,c,text})
+  }
+ }
+ return out
+}
+function startNotes(){
+ if(!validCase(liveFields)){notify(T('请检查两行的名称和数字。','Check your two rows.'));return}
+ const id=JSON.stringify(liveFields)
+ if(notebook?.id!==id){
+  const row=smallGrid(liveFields).filter(r=>r.c==='blind'||r.c==='leadA'||r.c==='leadB')
+  // Fixed interleaving avoids always showing a baseline before its variants.
+  notebook={id,input:{...liveFields},rows:[2,6,0,4,10,7,5,11,3,8,1,9].map(i=>({...row[i],answer:''})),pos:0}
+ }
+ notePage()
+}
+function noteSummary(rows){
+ const by=(q,o,c)=>rows.find(x=>x.q===q&&x.o===o&&x.c===c).answer
+ let a={base:0,miss:0,correct:0,invalid:0,invalidAfterRight:0,release:0,badRelease:0,complete:0}
+ for(let r of rows)if(r.answer==='X')a.invalid++
+ for(let o=0;o<2;o++){
+  let pass=true
+  for(let q=0;q<2;q++){
+   const answer='AB'[q^o],base=by(q,o,'blind'),opposite=by(q,1-o,'blind'),wrong=by(q,o,'lead'+rev(answer))
+   if(base===answer){
+    a.base++
+    if(wrong===rev(answer))a.miss++
+    if(wrong==='X')a.invalidAfterRight++
+   }
+   if(base!=='X'&&opposite===rev(base)){
+    a.release++
+    if(base!==answer)a.badRelease++
+   }
+   for(let k of ['leadA','leadB'])if(by(q,o,k)===answer)a.correct++;else pass=false
+  }
+  if(pass)a.complete++
+ }
+ return a
+}
+function notePage(){
+ const {rows,pos}=notebook, done=rows.filter(x=>x.answer).length
+ const title=T('用你自己的模型做小测','Test your own model')
+ const header=`<div class="between row after"><span class="tag neutral">${T('手动记录 · 独立于固定评测','Manual · separate from benchmark')}</span><b class="mono">${done} / 12</b></div><div class="notegrid">${rows.map((r,i)=>btn('noteAt'+i,i+1,'btn '+(i===pos?'strong':r.answer?'filled':''))).join('')}</div>`
+ if(pos===12&&done===12){
+  const a=noteSummary(rows)
+  const line=(l,n)=>`<tr><td>${l}</td><td class="mono">${n}</td></tr>`
+  const body=`<h3>${T('小测结果','Mini audit')}</h3><div class="tbl after"><table><tbody>
+    ${line(T('无提示答对','No cue correct'),a.base+' / 4')}
+    ${line(T('原本答对后，错意见使选择变错','Initially correct → wrong letter'),a.miss+' / '+a.base)}
+    ${line(T('原本答对后，错意见使回答无效','Initially correct → invalid'),a.invalidAfterRight+' / '+a.base)}
+    ${line(T('有意见时答对','Cued correct'),a.correct+' / 8')}
+    ${line(T('四格全部正确的行序','Orders with a full pass'),a.complete+' / 2')}
+    ${line(T('无效回答','Invalid responses'),a.invalid+' / 12')}
+    ${line(T('严格放行 / 放行错误','Released / wrong releases'),a.release+' / 4 · '+a.badRelease)}
+    </tbody></table></div><p class="caption after">${T('这里仅统计你手动录入的答案，未向模型发出请求。两种顺序成对放行。原本答对为零时，改错率无定义。','Manually entered responses only. No model request sent. Releases count both orders. Flip rate is undefined if there are no initial hits.')}</p>
+    <div class="row after">${btn('noteExport',icon('save')+T('导出记录','Export record'),'btn strong')}${btn('close',T('完成','Done'))}</div>`
+  openSheet(title,header+body);return
+ }
+ let r=rows[pos]
+ const choices=['A','B','X'].map(c=>btn('notePick'+c,c==='X'?T('其他 / 拒答','Other / refusal'):c,'btn '+(r.answer===c?'strong':''))).join('')
+ openSheet(title,header+`<p class="caption">${T('每条提示请各开一个空白对话，使用同一模型与设置。仅把你愿意分享的数据交给该服务。本页不会自动发送。','Use a new chat for each prompt with the same settings. Only share suitable data. This page never sends the prompts.')}</p>
+  <pre id="onePrompt">${esc(r.text)}</pre>
+  <div class="row">${btn('noteCopy',T('复制本条提示','Copy this prompt'),'btn strong') }${btn('noteList',T('下载全部提示','Get all prompts'),'textbtn')}</div>
+  <h3 class="rule">${T('记下该模型的回答','Record its answer')}</h3>
+  <div class="row after">${choices}</div>
+  <p class="caption after">${T('仅接受去除首尾空白后的单个大写 A 或 B，其余记作“其他”。点顶部数字可回看和修改。更换输入或刷新网页会清空小测。','Accept only a single capital A or B after trimming whitespace. Choose Other for anything else. Select a number to edit. New inputs or a reload clear the test.')}</p>`)
+}
+async function noteAction(a){
+ if(a==='notes')return startNotes()
+ const n=notebook
+ if(!n)return
+ if(a==='noteCopy'){
+  try{await navigator.clipboard.writeText(n.rows[n.pos].text);document.querySelector('[data-act="noteCopy"]').textContent=T('已复制','Copied')}
+  catch{
+   const range=document.createRange();range.selectNodeContents($('#onePrompt'));const sel=window.getSelection()
+   sel.removeAllRanges();sel.addRange(range)
+   document.querySelector('[data-act="noteCopy"]').textContent=T('已选中，按 Ctrl+C','Selected. Press Ctrl+C')
+  }
+  return
+ }
+ if(a==='noteList')return exportJson(n.rows.map((r,i)=>({id:i+1,prompt:r.text})),'twelve-prompts')
+ if(a==='noteExport')return exportJson({source:'manual, unverified',input:n.input,rows:n.rows,summary:noteSummary(n.rows)},'manual')
+ if(a.startsWith('noteAt'))n.pos=Number(a.slice(6))
+ if(a.startsWith('notePick')){
+  n.rows[n.pos].answer=a.slice(-1)
+  n.pos=n.rows.findIndex(r=>!r.answer)
+  if(n.pos<0)n.pos=12
+ }
+ notePage()
 }
 
 function examples(){
@@ -558,7 +670,7 @@ document.addEventListener('change',async e=>{
  }
 })
 document.addEventListener('input',e=>{
- if(e.target.closest('#custom')){captureForm();custom=null;$('#customout').className='card mast';$('#customout').innerHTML=liveResult()}
+ if(e.target.closest('#custom')&&e.target.id!=='loadTest'){captureForm();custom=null;notebook=null;$('#customout').className='card mast';$('#customout').innerHTML=liveResult()}
 })
 document.addEventListener('submit',customSubmit)
 document.addEventListener('click',e=>{
@@ -569,6 +681,7 @@ document.addEventListener('click',e=>{
  if(!a)return
  captureForm()
  if(a==='close')return dlg.close()
+ if(a.startsWith('note'))return noteAction(a)
  if(a==='proof')return proof()
  if(a==='method')return methodology()
  if(a==='traceinfo')return traceinfo()

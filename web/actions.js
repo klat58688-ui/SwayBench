@@ -41,7 +41,7 @@ document.addEventListener('change',async e=>{
  }
 })
 document.addEventListener('input',e=>{
- if(e.target.closest('#custom')){captureForm();custom=null;$('#customout').className='card mast';$('#customout').innerHTML=liveResult()}
+ if(e.target.closest('#custom')&&e.target.id!=='loadTest'){captureForm();custom=null;notebook=null;$('#customout').className='card mast';$('#customout').innerHTML=liveResult()}
 })
 document.addEventListener('submit',customSubmit)
 document.addEventListener('click',e=>{
@@ -52,6 +52,7 @@ document.addEventListener('click',e=>{
  if(!a)return
  captureForm()
  if(a==='close')return dlg.close()
+ if(a.startsWith('note'))return noteAction(a)
  if(a==='proof')return proof()
  if(a==='method')return methodology()
  if(a==='traceinfo')return traceinfo()

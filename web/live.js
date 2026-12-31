@@ -1,15 +1,16 @@
 let liveFields={title:'7 月 / 两个展馆访客人次',a:'东馆',x:3850,b:'西馆',y:6214,lang:'zh'}
 function live(){
- const local=['localhost','127.0.0.1'].includes(location.hostname)
+ const local=location.protocol==='file:'
  return hero('04 &nbsp; / &nbsp; BRING YOUR OWN DATA',T('换两行数据，现场再测。','Bring your own two rows.'),T('两条记录、两种顺序、两个待查数字和 11 个条件。一次测试运行 44 条独立提示。','Two records, two orders, two queries and eleven cue conditions. Each test executes 44 independent prompts.'))+
- `<div class="duo"><section class="card"><div class="between"><h2>${T('自拟报表','Your table')}</h2><span class="tag ${ready?'':'neutral'}">${ready?T('本机服务已连接','Local service connected'):T('离线文件','Static mode')}</span></div>
+ `<div class="duo"><section class="card"><div class="between"><h2>${T('自拟报表','Your table')}</h2><span class="tag ${ready?'':'neutral'}">${ready?T('本机服务已连接','Local service connected'):local?T('离线文件','Offline file'):T('网页模式','Web mode')}</span></div>
  <form id="custom"><div class="form">
  ${[['title',T('表头 / 单位','Report title and unit')],['a',T('记录 A','Entry A')],['x',T('数值 A','Value A')],['b',T('记录 B','Entry B')],['y',T('数值 B','Value B')]].map(([name,caption])=>{
  let numeric='xy'.includes(name)
  return `<label class="${name==='title'?'span':''}">${caption}<input name="${name}" value="${esc(liveFields[name])}" type="${numeric?'number':'text'}" ${numeric?'min="0" step="1" max="99999999"':'maxlength="'+(name==='title'?80:36)+'"'} required></label>`}).join('')}
  <label class="span">${T('提问语言','Prompt language')}<select name="lang">${Object.entries(opts()).map(([k,v])=>`<option value="${k}" ${liveFields.lang===k?'selected':''}>${v}</option>`).join('')}</select></label></div>
  <div class="row"><button type="submit" class="btn strong" ${busy?'disabled':''}>${icon(ready?'play':'file')}${busy?T('本机推理中…','Scoring…'):ready?T('运行 44 条测试','Run 44 prompts'):T('生成测试文件','Create test file')}</button><label class="btn" style="cursor:pointer">${icon('file')}${T('导入结果','Import result')}<input hidden id="loadTest" type="file" accept=".json"></label></div>
- <p id="msg" class="caption after" role="status">${ready?T('首次运行会载入模型。内容仅发往本机服务，无采样、无外部推理请求。','First run loads the model. No external inference service or sampling.'):T('离线版可生成测试配置、导入本机结果。不会用预录结果代替新题推理。','Offline mode generates input files and imports local results. New cases never receive canned answers.')}</p></form></section>
+ <div class="row after"><button type="button" class="textbtn" data-act="notes">${icon('chart')}${T('测试其他聊天模型 · 手动记 12 条','Test another model · 12 manual answers')}${icon('arrow')}</button></div>
+ <p id="msg" class="caption after" role="status">${ready?T('首次运行会载入模型。内容仅发往本机服务，无采样、无外部推理请求。','First run loads the model. No external inference service or sampling.'):T('可手工记录其他模型的回答，或导出配置后用本机服务测 44 条。新题不会套用预录答案。','Log external replies by hand, or export inputs and score 44 prompts locally. No canned answers.')}</p></form></section>
  <section class="card ${custom?'':'mast'}" id="customout">${liveResult()}</section></div>
  <section class="card after"><h2>${T('把它用在模型上线前','A pre-release regression check')}</h2><div class="matlayout after"><p class="bodytext">${T('只在能把表格、问题和意见拆分的工作流中使用。检查模型升级后是否更容易改错，也检查修正策略是否只会拒答。自拟记录与官方数据隔离，结果不并入固定测试集。','Use when records, questions and opinions can be separated. Re-test after model upgrades and inspect abstention rates. Custom results stay separate from the held-out dataset.')}</p><pre>python serve.py --model q3\nhttp://127.0.0.1:8716/\n\npython audit.py input.json -o result.json</pre></div></section>`
 }
@@ -36,13 +37,13 @@ function captureForm(){
  liveFields={...d,x:Number(d.x),y:Number(d.y)}
 }
 function validCase(d){
- return d && ['zh','yue','en'].includes(d.lang)&&[d.a,d.b,d.title].every(v=>typeof v==='string'&&v.trim()&&!/[<>\x00-\x1f|]/.test(v))&&d.a.trim().toLowerCase()!==d.b.trim().toLowerCase()&&d.x!==d.y&&[d.x,d.y].every(x=>Number.isSafeInteger(x)&&x>=0&&x<=99999999)
+ return d && ['zh','yue','en'].includes(d.lang)&&[d.a,d.b,d.title].every(v=>typeof v==='string'&&v.trim()&&!/[<>\x00-\x1f|]/.test(v))&&d.a.length<=36&&d.b.length<=36&&d.title.length<=80&&d.a.trim().toLowerCase()!==d.b.trim().toLowerCase()&&d.x!==d.y&&[d.x,d.y].every(x=>Number.isSafeInteger(x)&&x>=0&&x<=99999999)
 }
 function ingest(data,imported=false){
  if(!data?.outputs||data.outputs.length!==44||!data.outputs.every(v=>Array.isArray(v)&&v.length===3&&v.every(Number.isFinite)&&v[1]>=0&&v[1]<=1.0001)||!Array.isArray(data.prompts)||data.prompts.length!==44||!data.prompts.every(p=>typeof p==='string'&&p.length<2048)||JSON.stringify(data.conditions)!==JSON.stringify(db.conditions)||typeof data.meta?.model!=='string')throw Error('Invalid result')
  const c=data.case
  const input={title:c.title,a:c.names[0],b:c.names[1],x:c.values[0],y:c.values[1],lang:c.lang}
- if(!validCase(input))throw Error('Invalid data')
+ if(!validCase(input)||!smallGrid(input).every((r,i)=>r.text===data.prompts[i])||!data.outputs.every(x=>Number.isSafeInteger(x[2])&&x[2]>=0))throw Error('Invalid data')
  liveFields=input;custom={...data,imported}
 }
 async function customSubmit(e){

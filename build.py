@@ -35,7 +35,7 @@ def build(keys,partial=False):
     html=(src/'base.html').read_text(encoding='utf-8')
     body=json.dumps(db,ensure_ascii=False,separators=(',',':')).replace('<','\\u003c')
     html=html.replace('/*STYLE*/',(src/'style.css').read_text(encoding='utf8')).replace('/*DATA*/',body)
-    html=html.replace('/*APP*/','\n'.join((src/(n+'.js')).read_text(encoding='utf8') for n in ['app','lab','report','inside','live','actions']))
+    html=html.replace('/*APP*/','\n'.join((src/(n+'.js')).read_text(encoding='utf8') for n in ['app','lab','report','inside','live','external','actions']))
     target=ROOT/'index.html'
     target.write_text(html,encoding='utf8',newline='\n')
     print('Wrote',len(html.encode('utf8')),'bytes.',db['n'],'test prompts.',hashlib.sha256(target.read_bytes()).hexdigest())
