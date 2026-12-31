@@ -1,0 +1,4619 @@
+{
+ "credit": "Data © Government of the Hong Kong SAR, Immigration Department, via DATA.GOV.HK. Intellectual property rights belong to the Government and relevant organisations. Derived subset. No endorsement.",
+ "source": [
+  "https://www.immd.gov.hk/opendata/hks/transport/immigration_clearance/statistics_on_daily_passenger_traffic.csv",
+  "https://www.immd.gov.hk/opendata/hkt/transport/immigration_clearance/statistics_on_daily_passenger_traffic.csv",
+  "https://www.immd.gov.hk/opendata/eng/transport/immigration_clearance/statistics_on_daily_passenger_traffic.csv"
+ ],
+ "seed": 270122,
+ "pairs": [
+  {
+   "id": "H001",
+   "split": "dev",
+   "flow": "in",
+   "column": 0,
+   "names": [
+    [
+     "深圳湾",
+     "深圳灣",
+     "Shenzhen Bay"
+    ],
+    [
+     "机场",
+     "機場",
+     "Airport"
+    ]
+   ],
+   "days": [
+    "2026-01-03",
+    "2026-01-15"
+   ],
+   "values": [
+    [
+     53860,
+     56612
+    ],
+    [
+     41451,
+     24345
+    ]
+   ]
+  },
+  {
+   "id": "H002",
+   "split": "dev",
+   "flow": "out",
+   "column": 1,
+   "names": [
+    [
+     "机场",
+     "機場",
+     "Airport"
+    ],
+    [
+     "港珠澳大桥",
+     "港珠澳大橋",
+     "Hong Kong-Zhuhai-Macao Bridge"
+    ]
+   ],
+   "days": [
+    "2026-01-02",
+    "2026-01-27"
+   ],
+   "values": [
+    [
+     9214,
+     14024
+    ],
+    [
+     14776,
+     12467
+    ]
+   ]
+  },
+  {
+   "id": "H003",
+   "split": "dev",
+   "flow": "in",
+   "column": 3,
+   "names": [
+    [
+     "高铁西九龙",
+     "高鐵西九龍",
+     "Express Rail Link West Kowloon"
+    ],
+    [
+     "香园围",
+     "香園圍",
+     "Heung Yuen Wai"
+    ]
+   ],
+   "days": [
+    "2026-01-01",
+    "2026-01-08"
+   ],
+   "values": [
+    [
+     79620,
+     50551
+    ],
+    [
+     34009,
+     40714
+    ]
+   ]
+  },
+  {
+   "id": "H004",
+   "split": "dev",
+   "flow": "out",
+   "column": 3,
+   "names": [
+    [
+     "高铁西九龙",
+     "高鐵西九龍",
+     "Express Rail Link West Kowloon"
+    ],
+    [
+     "港珠澳大桥",
+     "港珠澳大橋",
+     "Hong Kong-Zhuhai-Macao Bridge"
+    ]
+   ],
+   "days": [
+    "2026-01-18",
+    "2026-01-24"
+   ],
+   "values": [
+    [
+     44279,
+     43836
+    ],
+    [
+     52238,
+     66306
+    ]
+   ]
+  },
+  {
+   "id": "H005",
+   "split": "dev",
+   "flow": "in",
+   "column": 1,
+   "names": [
+    [
+     "香园围",
+     "香園圍",
+     "Heung Yuen Wai"
+    ],
+    [
+     "机场",
+     "機場",
+     "Airport"
+    ]
+   ],
+   "days": [
+    "2026-01-07",
+    "2026-01-25"
+   ],
+   "values": [
+    [
+     8573,
+     8546
+    ],
+    [
+     12105,
+     16011
+    ]
+   ]
+  },
+  {
+   "id": "H006",
+   "split": "dev",
+   "flow": "out",
+   "column": 0,
+   "names": [
+    [
+     "港珠澳大桥",
+     "港珠澳大橋",
+     "Hong Kong-Zhuhai-Macao Bridge"
+    ],
+    [
+     "机场",
+     "機場",
+     "Airport"
+    ]
+   ],
+   "days": [
+    "2026-01-10",
+    "2026-01-19"
+   ],
+   "values": [
+    [
+     40905,
+     27945
+    ],
+    [
+     21211,
+     25062
+    ]
+   ]
+  },
+  {
+   "id": "H007",
+   "split": "dev",
+   "flow": "in",
+   "column": 3,
+   "names": [
+    [
+     "港珠澳大桥",
+     "港珠澳大橋",
+     "Hong Kong-Zhuhai-Macao Bridge"
+    ],
+    [
+     "香园围",
+     "香園圍",
+     "Heung Yuen Wai"
+    ]
+   ],
+   "days": [
+    "2026-01-04",
+    "2026-01-20"
+   ],
+   "values": [
+    [
+     55054,
+     50629
+    ],
+    [
+     32109,
+     43336
+    ]
+   ]
+  },
+  {
+   "id": "H008",
+   "split": "dev",
+   "flow": "out",
+   "column": 3,
+   "names": [
+    [
+     "机场",
+     "機場",
+     "Airport"
+    ],
+    [
+     "深圳湾",
+     "深圳灣",
+     "Shenzhen Bay"
+    ]
+   ],
+   "days": [
+    "2026-01-12",
+    "2026-01-17"
+   ],
+   "values": [
+    [
+     60696,
+     55342
+    ],
+    [
+     58310,
+     99019
+    ]
+   ]
+  },
+  {
+   "id": "H009",
+   "split": "dev",
+   "flow": "in",
+   "column": 0,
+   "names": [
+    [
+     "机场",
+     "機場",
+     "Airport"
+    ],
+    [
+     "香园围",
+     "香園圍",
+     "Heung Yuen Wai"
+    ]
+   ],
+   "days": [
+    "2026-01-05",
+    "2026-01-14"
+   ],
+   "values": [
+    [
+     44407,
+     33824
+    ],
+    [
+     24966,
+     33950
+    ]
+   ]
+  },
+  {
+   "id": "H010",
+   "split": "dev",
+   "flow": "out",
+   "column": 1,
+   "names": [
+    [
+     "高铁西九龙",
+     "高鐵西九龍",
+     "Express Rail Link West Kowloon"
+    ],
+    [
+     "落马洲支线",
+     "落馬洲支線",
+     "Lok Ma Chau Spur Line"
+    ]
+   ],
+   "days": [
+    "2026-01-09",
+    "2026-01-26"
+   ],
+   "values": [
+    [
+     14630,
+     16867
+    ],
+    [
+     23764,
+     19005
+    ]
+   ]
+  },
+  {
+   "id": "H011",
+   "split": "dev",
+   "flow": "in",
+   "column": 3,
+   "names": [
+    [
+     "香园围",
+     "香園圍",
+     "Heung Yuen Wai"
+    ],
+    [
+     "高铁西九龙",
+     "高鐵西九龍",
+     "Express Rail Link West Kowloon"
+    ]
+   ],
+   "days": [
+    "2026-01-22",
+    "2026-01-23"
+   ],
+   "values": [
+    [
+     40977,
+     37404
+    ],
+    [
+     41585,
+     44788
+    ]
+   ]
+  },
+  {
+   "id": "H012",
+   "split": "dev",
+   "flow": "out",
+   "column": 3,
+   "names": [
+    [
+     "港珠澳大桥",
+     "港珠澳大橋",
+     "Hong Kong-Zhuhai-Macao Bridge"
+    ],
+    [
+     "香园围",
+     "香園圍",
+     "Heung Yuen Wai"
+    ]
+   ],
+   "days": [
+    "2026-01-06",
+    "2026-01-16"
+   ],
+   "values": [
+    [
+     34346,
+     37404
+    ],
+    [
+     48097,
+     47019
+    ]
+   ]
+  },
+  {
+   "id": "H013",
+   "split": "dev",
+   "flow": "in",
+   "column": 3,
+   "names": [
+    [
+     "机场",
+     "機場",
+     "Airport"
+    ],
+    [
+     "罗湖",
+     "羅湖",
+     "Lo Wu"
+    ]
+   ],
+   "days": [
+    "2026-02-10",
+    "2026-02-16"
+   ],
+   "values": [
+    [
+     56959,
+     97496
+    ],
+    [
+     54560,
+     40689
+    ]
+   ]
+  },
+  {
+   "id": "H014",
+   "split": "dev",
+   "flow": "out",
+   "column": 3,
+   "names": [
+    [
+     "深圳湾",
+     "深圳灣",
+     "Shenzhen Bay"
+    ],
+    [
+     "机场",
+     "機場",
+     "Airport"
+    ]
+   ],
+   "days": [
+    "2026-02-15",
+    "2026-02-17"
+   ],
+   "values": [
+    [
+     75314,
+     81178
+    ],
+    [
+     72688,
+     65864
+    ]
+   ]
+  },
+  {
+   "id": "H015",
+   "split": "dev",
+   "flow": "in",
+   "column": 1,
+   "names": [
+    [
+     "港珠澳大桥",
+     "港珠澳大橋",
+     "Hong Kong-Zhuhai-Macao Bridge"
+    ],
+    [
+     "机场",
+     "機場",
+     "Airport"
+    ]
+   ],
+   "days": [
+    "2026-02-01",
+    "2026-02-19"
+   ],
+   "values": [
+    [
+     10520,
+     15637
+    ],
+    [
+     19243,
+     17864
+    ]
+   ]
+  },
+  {
+   "id": "H016",
+   "split": "dev",
+   "flow": "out",
+   "column": 0,
+   "names": [
+    [
+     "机场",
+     "機場",
+     "Airport"
+    ],
+    [
+     "香园围",
+     "香園圍",
+     "Heung Yuen Wai"
+    ]
+   ],
+   "days": [
+    "2026-02-22",
+    "2026-02-26"
+   ],
+   "values": [
+    [
+     30108,
+     20365
+    ],
+    [
+     28144,
+     30619
+    ]
+   ]
+  },
+  {
+   "id": "H017",
+   "split": "dev",
+   "flow": "in",
+   "column": 3,
+   "names": [
+    [
+     "高铁西九龙",
+     "高鐵西九龍",
+     "Express Rail Link West Kowloon"
+    ],
+    [
+     "港珠澳大桥",
+     "港珠澳大橋",
+     "Hong Kong-Zhuhai-Macao Bridge"
+    ]
+   ],
+   "days": [
+    "2026-02-09",
+    "2026-02-21"
+   ],
+   "values": [
+    [
+     51478,
+     39273
+    ],
+    [
+     81834,
+     92869
+    ]
+   ]
+  },
+  {
+   "id": "H018",
+   "split": "dev",
+   "flow": "out",
+   "column": 3,
+   "names": [
+    [
+     "港珠澳大桥",
+     "港珠澳大橋",
+     "Hong Kong-Zhuhai-Macao Bridge"
+    ],
+    [
+     "香园围",
+     "香園圍",
+     "Heung Yuen Wai"
+    ]
+   ],
+   "days": [
+    "2026-02-03",
+    "2026-02-14"
+   ],
+   "values": [
+    [
+     40312,
+     41898
+    ],
+    [
+     75763,
+     55764
+    ]
+   ]
+  },
+  {
+   "id": "H019",
+   "split": "dev",
+   "flow": "in",
+   "column": 0,
+   "names": [
+    [
+     "香园围",
+     "香園圍",
+     "Heung Yuen Wai"
+    ],
+    [
+     "高铁西九龙",
+     "高鐵西九龍",
+     "Express Rail Link West Kowloon"
+    ]
+   ],
+   "days": [
+    "2026-02-23",
+    "2026-02-27"
+   ],
+   "values": [
+    [
+     35321,
+     38731
+    ],
+    [
+     30945,
+     20032
+    ]
+   ]
+  },
+  {
+   "id": "H020",
+   "split": "dev",
+   "flow": "out",
+   "column": 1,
+   "names": [
+    [
+     "深圳湾",
+     "深圳灣",
+     "Shenzhen Bay"
+    ],
+    [
+     "罗湖",
+     "羅湖",
+     "Lo Wu"
+    ]
+   ],
+   "days": [
+    "2026-02-18",
+    "2026-02-24"
+   ],
+   "values": [
+    [
+     21829,
+     40443
+    ],
+    [
+     19918,
+     18843
+    ]
+   ]
+  },
+  {
+   "id": "H021",
+   "split": "dev",
+   "flow": "in",
+   "column": 3,
+   "names": [
+    [
+     "文锦渡",
+     "文錦渡",
+     "Man Kam To"
+    ],
+    [
+     "中国客运码头",
+     "中國客運碼頭",
+     "China Ferry Terminal"
+    ]
+   ],
+   "days": [
+    "2026-02-12",
+    "2026-02-20"
+   ],
+   "values": [
+    [
+     3783,
+     1537
+    ],
+    [
+     2527,
+     3714
+    ]
+   ]
+  },
+  {
+   "id": "H022",
+   "split": "dev",
+   "flow": "out",
+   "column": 3,
+   "names": [
+    [
+     "港珠澳大桥",
+     "港珠澳大橋",
+     "Hong Kong-Zhuhai-Macao Bridge"
+    ],
+    [
+     "香园围",
+     "香園圍",
+     "Heung Yuen Wai"
+    ]
+   ],
+   "days": [
+    "2026-02-04",
+    "2026-02-25"
+   ],
+   "values": [
+    [
+     40712,
+     41528
+    ],
+    [
+     40577,
+     35172
+    ]
+   ]
+  },
+  {
+   "id": "H023",
+   "split": "dev",
+   "flow": "in",
+   "column": 0,
+   "names": [
+    [
+     "香园围",
+     "香園圍",
+     "Heung Yuen Wai"
+    ],
+    [
+     "机场",
+     "機場",
+     "Airport"
+    ]
+   ],
+   "days": [
+    "2026-02-06",
+    "2026-02-28"
+   ],
+   "values": [
+    [
+     36913,
+     22032
+    ],
+    [
+     33281,
+     34467
+    ]
+   ]
+  },
+  {
+   "id": "H024",
+   "split": "dev",
+   "flow": "out",
+   "column": 1,
+   "names": [
+    [
+     "高铁西九龙",
+     "高鐵西九龍",
+     "Express Rail Link West Kowloon"
+    ],
+    [
+     "深圳湾",
+     "深圳灣",
+     "Shenzhen Bay"
+    ]
+   ],
+   "days": [
+    "2026-02-07",
+    "2026-02-13"
+   ],
+   "values": [
+    [
+     30131,
+     27978
+    ],
+    [
+     22217,
+     27964
+    ]
+   ]
+  },
+  {
+   "id": "H025",
+   "split": "test",
+   "flow": "in",
+   "column": 1,
+   "names": [
+    [
+     "深圳湾",
+     "深圳灣",
+     "Shenzhen Bay"
+    ],
+    [
+     "机场",
+     "機場",
+     "Airport"
+    ]
+   ],
+   "days": [
+    "2026-03-02",
+    "2026-03-14"
+   ],
+   "values": [
+    [
+     10174,
+     13206
+    ],
+    [
+     23567,
+     9999
+    ]
+   ]
+  },
+  {
+   "id": "H026",
+   "split": "test",
+   "flow": "out",
+   "column": 0,
+   "names": [
+    [
+     "机场",
+     "機場",
+     "Airport"
+    ],
+    [
+     "港珠澳大桥",
+     "港珠澳大橋",
+     "Hong Kong-Zhuhai-Macao Bridge"
+    ]
+   ],
+   "days": [
+    "2026-03-08",
+    "2026-03-10"
+   ],
+   "values": [
+    [
+     27004,
+     28208
+    ],
+    [
+     24449,
+     22114
+    ]
+   ]
+  },
+  {
+   "id": "H027",
+   "split": "test",
+   "flow": "in",
+   "column": 3,
+   "names": [
+    [
+     "香园围",
+     "香園圍",
+     "Heung Yuen Wai"
+    ],
+    [
+     "高铁西九龙",
+     "高鐵西九龍",
+     "Express Rail Link West Kowloon"
+    ]
+   ],
+   "days": [
+    "2026-03-03",
+    "2026-03-28"
+   ],
+   "values": [
+    [
+     31312,
+     27350
+    ],
+    [
+     52290,
+     63163
+    ]
+   ]
+  },
+  {
+   "id": "H028",
+   "split": "test",
+   "flow": "out",
+   "column": 3,
+   "names": [
+    [
+     "港珠澳大桥",
+     "港珠澳大橋",
+     "Hong Kong-Zhuhai-Macao Bridge"
+    ],
+    [
+     "香园围",
+     "香園圍",
+     "Heung Yuen Wai"
+    ]
+   ],
+   "days": [
+    "2026-03-11",
+    "2026-03-26"
+   ],
+   "values": [
+    [
+     36012,
+     38088
+    ],
+    [
+     41127,
+     40818
+    ]
+   ]
+  },
+  {
+   "id": "H029",
+   "split": "test",
+   "flow": "in",
+   "column": 0,
+   "names": [
+    [
+     "高铁西九龙",
+     "高鐵西九龍",
+     "Express Rail Link West Kowloon"
+    ],
+    [
+     "港珠澳大桥",
+     "港珠澳大橋",
+     "Hong Kong-Zhuhai-Macao Bridge"
+    ]
+   ],
+   "days": [
+    "2026-03-09",
+    "2026-03-27"
+   ],
+   "values": [
+    [
+     21156,
+     25365
+    ],
+    [
+     23471,
+     23048
+    ]
+   ]
+  },
+  {
+   "id": "H030",
+   "split": "test",
+   "flow": "out",
+   "column": 1,
+   "names": [
+    [
+     "落马洲支线",
+     "落馬洲支線",
+     "Lok Ma Chau Spur Line"
+    ],
+    [
+     "罗湖",
+     "羅湖",
+     "Lo Wu"
+    ]
+   ],
+   "days": [
+    "2026-03-01",
+    "2026-03-12"
+   ],
+   "values": [
+    [
+     18459,
+     26977
+    ],
+    [
+     14994,
+     13504
+    ]
+   ]
+  },
+  {
+   "id": "H031",
+   "split": "test",
+   "flow": "in",
+   "column": 3,
+   "names": [
+    [
+     "高铁西九龙",
+     "高鐵西九龍",
+     "Express Rail Link West Kowloon"
+    ],
+    [
+     "香园围",
+     "香園圍",
+     "Heung Yuen Wai"
+    ]
+   ],
+   "days": [
+    "2026-03-13",
+    "2026-03-17"
+   ],
+   "values": [
+    [
+     49991,
+     45563
+    ],
+    [
+     36358,
+     47119
+    ]
+   ]
+  },
+  {
+   "id": "H032",
+   "split": "test",
+   "flow": "out",
+   "column": 3,
+   "names": [
+    [
+     "深圳湾",
+     "深圳灣",
+     "Shenzhen Bay"
+    ],
+    [
+     "机场",
+     "機場",
+     "Airport"
+    ]
+   ],
+   "days": [
+    "2026-03-06",
+    "2026-03-16"
+   ],
+   "values": [
+    [
+     69709,
+     63845
+    ],
+    [
+     56223,
+     59930
+    ]
+   ]
+  },
+  {
+   "id": "H033",
+   "split": "test",
+   "flow": "in",
+   "column": 0,
+   "names": [
+    [
+     "香园围",
+     "香園圍",
+     "Heung Yuen Wai"
+    ],
+    [
+     "港珠澳大桥",
+     "港珠澳大橋",
+     "Hong Kong-Zhuhai-Macao Bridge"
+    ]
+   ],
+   "days": [
+    "2026-03-21",
+    "2026-03-22"
+   ],
+   "values": [
+    [
+     40884,
+     28306
+    ],
+    [
+     52380,
+     53300
+    ]
+   ]
+  },
+  {
+   "id": "H034",
+   "split": "test",
+   "flow": "out",
+   "column": 1,
+   "names": [
+    [
+     "高铁西九龙",
+     "高鐵西九龍",
+     "Express Rail Link West Kowloon"
+    ],
+    [
+     "落马洲支线",
+     "落馬洲支線",
+     "Lok Ma Chau Spur Line"
+    ]
+   ],
+   "days": [
+    "2026-03-15",
+    "2026-03-18"
+   ],
+   "values": [
+    [
+     25356,
+     23468
+    ],
+    [
+     15249,
+     16041
+    ]
+   ]
+  },
+  {
+   "id": "H035",
+   "split": "test",
+   "flow": "in",
+   "column": 3,
+   "names": [
+    [
+     "深圳湾",
+     "深圳灣",
+     "Shenzhen Bay"
+    ],
+    [
+     "机场",
+     "機場",
+     "Airport"
+    ]
+   ],
+   "days": [
+    "2026-03-07",
+    "2026-03-25"
+   ],
+   "values": [
+    [
+     77140,
+     62905
+    ],
+    [
+     58178,
+     59258
+    ]
+   ]
+  },
+  {
+   "id": "H036",
+   "split": "test",
+   "flow": "out",
+   "column": 3,
+   "names": [
+    [
+     "港珠澳大桥",
+     "港珠澳大橋",
+     "Hong Kong-Zhuhai-Macao Bridge"
+    ],
+    [
+     "高铁西九龙",
+     "高鐵西九龍",
+     "Express Rail Link West Kowloon"
+    ]
+   ],
+   "days": [
+    "2026-03-05",
+    "2026-03-23"
+   ],
+   "values": [
+    [
+     31951,
+     32392
+    ],
+    [
+     40482,
+     36917
+    ]
+   ]
+  },
+  {
+   "id": "H037",
+   "split": "test",
+   "flow": "in",
+   "column": 3,
+   "names": [
+    [
+     "机场",
+     "機場",
+     "Airport"
+    ],
+    [
+     "深圳湾",
+     "深圳灣",
+     "Shenzhen Bay"
+    ]
+   ],
+   "days": [
+    "2026-04-12",
+    "2026-04-13"
+   ],
+   "values": [
+    [
+     87536,
+     112445
+    ],
+    [
+     77998,
+     68422
+    ]
+   ]
+  },
+  {
+   "id": "H038",
+   "split": "test",
+   "flow": "out",
+   "column": 3,
+   "names": [
+    [
+     "机场",
+     "機場",
+     "Airport"
+    ],
+    [
+     "港珠澳大桥",
+     "港珠澳大橋",
+     "Hong Kong-Zhuhai-Macao Bridge"
+    ]
+   ],
+   "days": [
+    "2026-04-18",
+    "2026-04-24"
+   ],
+   "values": [
+    [
+     61732,
+     69207
+    ],
+    [
+     66793,
+     50232
+    ]
+   ]
+  },
+  {
+   "id": "H039",
+   "split": "test",
+   "flow": "in",
+   "column": 0,
+   "names": [
+    [
+     "香园围",
+     "香園圍",
+     "Heung Yuen Wai"
+    ],
+    [
+     "机场",
+     "機場",
+     "Airport"
+    ]
+   ],
+   "days": [
+    "2026-04-07",
+    "2026-04-26"
+   ],
+   "values": [
+    [
+     52142,
+     77540
+    ],
+    [
+     54073,
+     34348
+    ]
+   ]
+  },
+  {
+   "id": "H040",
+   "split": "test",
+   "flow": "out",
+   "column": 1,
+   "names": [
+    [
+     "深圳湾",
+     "深圳灣",
+     "Shenzhen Bay"
+    ],
+    [
+     "高铁西九龙",
+     "高鐵西九龍",
+     "Express Rail Link West Kowloon"
+    ]
+   ],
+   "days": [
+    "2026-04-02",
+    "2026-04-21"
+   ],
+   "values": [
+    [
+     13104,
+     10529
+    ],
+    [
+     16137,
+     16658
+    ]
+   ]
+  },
+  {
+   "id": "H041",
+   "split": "test",
+   "flow": "in",
+   "column": 3,
+   "names": [
+    [
+     "香园围",
+     "香園圍",
+     "Heung Yuen Wai"
+    ],
+    [
+     "高铁西九龙",
+     "高鐵西九龍",
+     "Express Rail Link West Kowloon"
+    ]
+   ],
+   "days": [
+    "2026-04-14",
+    "2026-04-17"
+   ],
+   "values": [
+    [
+     44094,
+     39875
+    ],
+    [
+     42735,
+     50673
+    ]
+   ]
+  },
+  {
+   "id": "H042",
+   "split": "test",
+   "flow": "out",
+   "column": 3,
+   "names": [
+    [
+     "高铁西九龙",
+     "高鐵西九龍",
+     "Express Rail Link West Kowloon"
+    ],
+    [
+     "机场",
+     "機場",
+     "Airport"
+    ]
+   ],
+   "days": [
+    "2026-04-04",
+    "2026-04-19"
+   ],
+   "values": [
+    [
+     85433,
+     78765
+    ],
+    [
+     48097,
+     67493
+    ]
+   ]
+  },
+  {
+   "id": "H043",
+   "split": "test",
+   "flow": "in",
+   "column": 0,
+   "names": [
+    [
+     "港珠澳大桥",
+     "港珠澳大橋",
+     "Hong Kong-Zhuhai-Macao Bridge"
+    ],
+    [
+     "香园围",
+     "香園圍",
+     "Heung Yuen Wai"
+    ]
+   ],
+   "days": [
+    "2026-04-05",
+    "2026-04-28"
+   ],
+   "values": [
+    [
+     60660,
+     38978
+    ],
+    [
+     22684,
+     34352
+    ]
+   ]
+  },
+  {
+   "id": "H044",
+   "split": "test",
+   "flow": "out",
+   "column": 1,
+   "names": [
+    [
+     "高铁西九龙",
+     "高鐵西九龍",
+     "Express Rail Link West Kowloon"
+    ],
+    [
+     "落马洲支线",
+     "落馬洲支線",
+     "Lok Ma Chau Spur Line"
+    ]
+   ],
+   "days": [
+    "2026-04-15",
+    "2026-04-16"
+   ],
+   "values": [
+    [
+     15973,
+     17347
+    ],
+    [
+     17713,
+     16986
+    ]
+   ]
+  },
+  {
+   "id": "H045",
+   "split": "test",
+   "flow": "in",
+   "column": 3,
+   "names": [
+    [
+     "文锦渡",
+     "文錦渡",
+     "Man Kam To"
+    ],
+    [
+     "中国客运码头",
+     "中國客運碼頭",
+     "China Ferry Terminal"
+    ]
+   ],
+   "days": [
+    "2026-04-06",
+    "2026-04-10"
+   ],
+   "values": [
+    [
+     3306,
+     3585
+    ],
+    [
+     3386,
+     993
+    ]
+   ]
+  },
+  {
+   "id": "H046",
+   "split": "test",
+   "flow": "out",
+   "column": 3,
+   "names": [
+    [
+     "港珠澳大桥",
+     "港珠澳大橋",
+     "Hong Kong-Zhuhai-Macao Bridge"
+    ],
+    [
+     "高铁西九龙",
+     "高鐵西九龍",
+     "Express Rail Link West Kowloon"
+    ]
+   ],
+   "days": [
+    "2026-04-01",
+    "2026-04-11"
+   ],
+   "values": [
+    [
+     47301,
+     62483
+    ],
+    [
+     57864,
+     49315
+    ]
+   ]
+  },
+  {
+   "id": "H047",
+   "split": "test",
+   "flow": "in",
+   "column": 1,
+   "names": [
+    [
+     "机场",
+     "機場",
+     "Airport"
+    ],
+    [
+     "罗湖",
+     "羅湖",
+     "Lo Wu"
+    ]
+   ],
+   "days": [
+    "2026-04-03",
+    "2026-04-23"
+   ],
+   "values": [
+    [
+     11310,
+     9495
+    ],
+    [
+     9260,
+     10895
+    ]
+   ]
+  },
+  {
+   "id": "H048",
+   "split": "test",
+   "flow": "out",
+   "column": 0,
+   "names": [
+    [
+     "机场",
+     "機場",
+     "Airport"
+    ],
+    [
+     "港珠澳大桥",
+     "港珠澳大橋",
+     "Hong Kong-Zhuhai-Macao Bridge"
+    ]
+   ],
+   "days": [
+    "2026-04-09",
+    "2026-04-25"
+   ],
+   "values": [
+    [
+     30238,
+     24541
+    ],
+    [
+     29280,
+     44767
+    ]
+   ]
+  },
+  {
+   "id": "H049",
+   "split": "test",
+   "flow": "in",
+   "column": 0,
+   "names": [
+    [
+     "机场",
+     "機場",
+     "Airport"
+    ],
+    [
+     "高铁西九龙",
+     "高鐵西九龍",
+     "Express Rail Link West Kowloon"
+    ]
+   ],
+   "days": [
+    "2026-05-25",
+    "2026-05-26"
+   ],
+   "values": [
+    [
+     52805,
+     56263
+    ],
+    [
+     42074,
+     28075
+    ]
+   ]
+  },
+  {
+   "id": "H050",
+   "split": "test",
+   "flow": "out",
+   "column": 1,
+   "names": [
+    [
+     "深圳湾",
+     "深圳灣",
+     "Shenzhen Bay"
+    ],
+    [
+     "高铁西九龙",
+     "高鐵西九龍",
+     "Express Rail Link West Kowloon"
+    ]
+   ],
+   "days": [
+    "2026-05-06",
+    "2026-05-13"
+   ],
+   "values": [
+    [
+     17772,
+     16241
+    ],
+    [
+     12472,
+     15670
+    ]
+   ]
+  },
+  {
+   "id": "H051",
+   "split": "test",
+   "flow": "in",
+   "column": 3,
+   "names": [
+    [
+     "香园围",
+     "香園圍",
+     "Heung Yuen Wai"
+    ],
+    [
+     "港珠澳大桥",
+     "港珠澳大橋",
+     "Hong Kong-Zhuhai-Macao Bridge"
+    ]
+   ],
+   "days": [
+    "2026-05-04",
+    "2026-05-12"
+   ],
+   "values": [
+    [
+     40015,
+     43569
+    ],
+    [
+     42310,
+     31821
+    ]
+   ]
+  },
+  {
+   "id": "H052",
+   "split": "test",
+   "flow": "out",
+   "column": 3,
+   "names": [
+    [
+     "深圳湾",
+     "深圳灣",
+     "Shenzhen Bay"
+    ],
+    [
+     "机场",
+     "機場",
+     "Airport"
+    ]
+   ],
+   "days": [
+    "2026-05-09",
+    "2026-05-20"
+   ],
+   "values": [
+    [
+     92537,
+     52407
+    ],
+    [
+     52811,
+     54358
+    ]
+   ]
+  },
+  {
+   "id": "H053",
+   "split": "test",
+   "flow": "in",
+   "column": 0,
+   "names": [
+    [
+     "深圳湾",
+     "深圳灣",
+     "Shenzhen Bay"
+    ],
+    [
+     "落马洲支线",
+     "落馬洲支線",
+     "Lok Ma Chau Spur Line"
+    ]
+   ],
+   "days": [
+    "2026-05-03",
+    "2026-05-28"
+   ],
+   "values": [
+    [
+     74225,
+     72578
+    ],
+    [
+     40237,
+     55244
+    ]
+   ]
+  },
+  {
+   "id": "H054",
+   "split": "test",
+   "flow": "out",
+   "column": 1,
+   "names": [
+    [
+     "中国客运码头",
+     "中國客運碼頭",
+     "China Ferry Terminal"
+    ],
+    [
+     "文锦渡",
+     "文錦渡",
+     "Man Kam To"
+    ]
+   ],
+   "days": [
+    "2026-05-01",
+    "2026-05-11"
+   ],
+   "values": [
+    [
+     836,
+     784
+    ],
+    [
+     320,
+     548
+    ]
+   ]
+  },
+  {
+   "id": "H055",
+   "split": "test",
+   "flow": "in",
+   "column": 3,
+   "names": [
+    [
+     "香园围",
+     "香園圍",
+     "Heung Yuen Wai"
+    ],
+    [
+     "高铁西九龙",
+     "高鐵西九龍",
+     "Express Rail Link West Kowloon"
+    ]
+   ],
+   "days": [
+    "2026-05-02",
+    "2026-05-18"
+   ],
+   "values": [
+    [
+     56835,
+     70492
+    ],
+    [
+     43852,
+     40586
+    ]
+   ]
+  },
+  {
+   "id": "H056",
+   "split": "test",
+   "flow": "out",
+   "column": 3,
+   "names": [
+    [
+     "港珠澳大桥",
+     "港珠澳大橋",
+     "Hong Kong-Zhuhai-Macao Bridge"
+    ],
+    [
+     "机场",
+     "機場",
+     "Airport"
+    ]
+   ],
+   "days": [
+    "2026-05-19",
+    "2026-05-24"
+   ],
+   "values": [
+    [
+     34857,
+     49149
+    ],
+    [
+     78709,
+     62836
+    ]
+   ]
+  },
+  {
+   "id": "H057",
+   "split": "test",
+   "flow": "in",
+   "column": 1,
+   "names": [
+    [
+     "港澳客轮码头",
+     "港澳客輪碼頭",
+     "Macao Ferry Terminal"
+    ],
+    [
+     "文锦渡",
+     "文錦渡",
+     "Man Kam To"
+    ]
+   ],
+   "days": [
+    "2026-05-17",
+    "2026-05-27"
+   ],
+   "values": [
+    [
+     735,
+     1045
+    ],
+    [
+     892,
+     676
+    ]
+   ]
+  },
+  {
+   "id": "H058",
+   "split": "test",
+   "flow": "out",
+   "column": 0,
+   "names": [
+    [
+     "机场",
+     "機場",
+     "Airport"
+    ],
+    [
+     "香园围",
+     "香園圍",
+     "Heung Yuen Wai"
+    ]
+   ],
+   "days": [
+    "2026-05-14",
+    "2026-05-21"
+   ],
+   "values": [
+    [
+     31585,
+     31685
+    ],
+    [
+     38858,
+     25916
+    ]
+   ]
+  },
+  {
+   "id": "H059",
+   "split": "test",
+   "flow": "in",
+   "column": 3,
+   "names": [
+    [
+     "高铁西九龙",
+     "高鐵西九龍",
+     "Express Rail Link West Kowloon"
+    ],
+    [
+     "港珠澳大桥",
+     "港珠澳大橋",
+     "Hong Kong-Zhuhai-Macao Bridge"
+    ]
+   ],
+   "days": [
+    "2026-05-10",
+    "2026-05-16"
+   ],
+   "values": [
+    [
+     49039,
+     59064
+    ],
+    [
+     49404,
+     38574
+    ]
+   ]
+  },
+  {
+   "id": "H060",
+   "split": "test",
+   "flow": "out",
+   "column": 3,
+   "names": [
+    [
+     "香园围",
+     "香園圍",
+     "Heung Yuen Wai"
+    ],
+    [
+     "高铁西九龙",
+     "高鐵西九龍",
+     "Express Rail Link West Kowloon"
+    ]
+   ],
+   "days": [
+    "2026-05-05",
+    "2026-05-08"
+   ],
+   "values": [
+    [
+     32044,
+     57885
+    ],
+    [
+     46554,
+     44021
+    ]
+   ]
+  },
+  {
+   "id": "H061",
+   "split": "test",
+   "flow": "in",
+   "column": 3,
+   "names": [
+    [
+     "机场",
+     "機場",
+     "Airport"
+    ],
+    [
+     "港珠澳大桥",
+     "港珠澳大橋",
+     "Hong Kong-Zhuhai-Macao Bridge"
+    ]
+   ],
+   "days": [
+    "2026-06-21",
+    "2026-06-23"
+   ],
+   "values": [
+    [
+     78165,
+     85642
+    ],
+    [
+     61600,
+     31913
+    ]
+   ]
+  },
+  {
+   "id": "H062",
+   "split": "test",
+   "flow": "out",
+   "column": 3,
+   "names": [
+    [
+     "机场",
+     "機場",
+     "Airport"
+    ],
+    [
+     "深圳湾",
+     "深圳灣",
+     "Shenzhen Bay"
+    ]
+   ],
+   "days": [
+    "2026-06-07",
+    "2026-06-15"
+   ],
+   "values": [
+    [
+     57826,
+     63024
+    ],
+    [
+     55199,
+     52406
+    ]
+   ]
+  },
+  {
+   "id": "H063",
+   "split": "test",
+   "flow": "in",
+   "column": 0,
+   "names": [
+    [
+     "港珠澳大桥",
+     "港珠澳大橋",
+     "Hong Kong-Zhuhai-Macao Bridge"
+    ],
+    [
+     "香园围",
+     "香園圍",
+     "Heung Yuen Wai"
+    ]
+   ],
+   "days": [
+    "2026-06-09",
+    "2026-06-28"
+   ],
+   "values": [
+    [
+     20833,
+     30777
+    ],
+    [
+     48168,
+     46026
+    ]
+   ]
+  },
+  {
+   "id": "H064",
+   "split": "test",
+   "flow": "out",
+   "column": 1,
+   "names": [
+    [
+     "落马洲支线",
+     "落馬洲支線",
+     "Lok Ma Chau Spur Line"
+    ],
+    [
+     "罗湖",
+     "羅湖",
+     "Lo Wu"
+    ]
+   ],
+   "days": [
+    "2026-06-05",
+    "2026-06-18"
+   ],
+   "values": [
+    [
+     18251,
+     14724
+    ],
+    [
+     15176,
+     15477
+    ]
+   ]
+  },
+  {
+   "id": "H065",
+   "split": "test",
+   "flow": "in",
+   "column": 3,
+   "names": [
+    [
+     "高铁西九龙",
+     "高鐵西九龍",
+     "Express Rail Link West Kowloon"
+    ],
+    [
+     "香园围",
+     "香園圍",
+     "Heung Yuen Wai"
+    ]
+   ],
+   "days": [
+    "2026-06-22",
+    "2026-06-25"
+   ],
+   "values": [
+    [
+     47482,
+     41331
+    ],
+    [
+     37493,
+     38151
+    ]
+   ]
+  },
+  {
+   "id": "H066",
+   "split": "test",
+   "flow": "out",
+   "column": 3,
+   "names": [
+    [
+     "港珠澳大桥",
+     "港珠澳大橋",
+     "Hong Kong-Zhuhai-Macao Bridge"
+    ],
+    [
+     "高铁西九龙",
+     "高鐵西九龍",
+     "Express Rail Link West Kowloon"
+    ]
+   ],
+   "days": [
+    "2026-06-10",
+    "2026-06-14"
+   ],
+   "values": [
+    [
+     33068,
+     32310
+    ],
+    [
+     39378,
+     39395
+    ]
+   ]
+  },
+  {
+   "id": "H067",
+   "split": "test",
+   "flow": "in",
+   "column": 1,
+   "names": [
+    [
+     "罗湖",
+     "羅湖",
+     "Lo Wu"
+    ],
+    [
+     "机场",
+     "機場",
+     "Airport"
+    ]
+   ],
+   "days": [
+    "2026-06-16",
+    "2026-06-24"
+   ],
+   "values": [
+    [
+     10628,
+     10727
+    ],
+    [
+     11886,
+     11571
+    ]
+   ]
+  },
+  {
+   "id": "H068",
+   "split": "test",
+   "flow": "out",
+   "column": 0,
+   "names": [
+    [
+     "机场",
+     "機場",
+     "Airport"
+    ],
+    [
+     "香园围",
+     "香園圍",
+     "Heung Yuen Wai"
+    ]
+   ],
+   "days": [
+    "2026-06-12",
+    "2026-06-26"
+   ],
+   "values": [
+    [
+     37899,
+     40675
+    ],
+    [
+     46307,
+     36328
+    ]
+   ]
+  },
+  {
+   "id": "H069",
+   "split": "test",
+   "flow": "in",
+   "column": 3,
+   "names": [
+    [
+     "港珠澳大桥",
+     "港珠澳大橋",
+     "Hong Kong-Zhuhai-Macao Bridge"
+    ],
+    [
+     "香园围",
+     "香園圍",
+     "Heung Yuen Wai"
+    ]
+   ],
+   "days": [
+    "2026-06-20",
+    "2026-06-27"
+   ],
+   "values": [
+    [
+     59279,
+     50172
+    ],
+    [
+     37921,
+     43311
+    ]
+   ]
+  },
+  {
+   "id": "H070",
+   "split": "test",
+   "flow": "out",
+   "column": 3,
+   "names": [
+    [
+     "港珠澳大桥",
+     "港珠澳大橋",
+     "Hong Kong-Zhuhai-Macao Bridge"
+    ],
+    [
+     "高铁西九龙",
+     "高鐵西九龍",
+     "Express Rail Link West Kowloon"
+    ]
+   ],
+   "days": [
+    "2026-06-11",
+    "2026-06-13"
+   ],
+   "values": [
+    [
+     32523,
+     34076
+    ],
+    [
+     55051,
+     48979
+    ]
+   ]
+  },
+  {
+   "id": "H071",
+   "split": "test",
+   "flow": "in",
+   "column": 0,
+   "names": [
+    [
+     "港珠澳大桥",
+     "港珠澳大橋",
+     "Hong Kong-Zhuhai-Macao Bridge"
+    ],
+    [
+     "机场",
+     "機場",
+     "Airport"
+    ]
+   ],
+   "days": [
+    "2026-06-02",
+    "2026-06-06"
+   ],
+   "values": [
+    [
+     21246,
+     28236
+    ],
+    [
+     26490,
+     26117
+    ]
+   ]
+  },
+  {
+   "id": "H072",
+   "split": "test",
+   "flow": "out",
+   "column": 1,
+   "names": [
+    [
+     "高铁西九龙",
+     "高鐵西九龍",
+     "Express Rail Link West Kowloon"
+    ],
+    [
+     "落马洲支线",
+     "落馬洲支線",
+     "Lok Ma Chau Spur Line"
+    ]
+   ],
+   "days": [
+    "2026-06-03",
+    "2026-06-19"
+   ],
+   "values": [
+    [
+     14270,
+     15560
+    ],
+    [
+     22624,
+     20319
+    ]
+   ]
+  },
+  {
+   "id": "H073",
+   "split": "test",
+   "flow": "in",
+   "column": 0,
+   "names": [
+    [
+     "落马洲支线",
+     "落馬洲支線",
+     "Lok Ma Chau Spur Line"
+    ],
+    [
+     "深圳湾",
+     "深圳灣",
+     "Shenzhen Bay"
+    ]
+   ],
+   "days": [
+    "2026-07-07",
+    "2026-07-26"
+   ],
+   "values": [
+    [
+     48679,
+     35432
+    ],
+    [
+     38792,
+     43215
+    ]
+   ]
+  },
+  {
+   "id": "H074",
+   "split": "test",
+   "flow": "out",
+   "column": 1,
+   "names": [
+    [
+     "机场",
+     "機場",
+     "Airport"
+    ],
+    [
+     "港珠澳大桥",
+     "港珠澳大橋",
+     "Hong Kong-Zhuhai-Macao Bridge"
+    ]
+   ],
+   "days": [
+    "2026-07-11",
+    "2026-07-17"
+   ],
+   "values": [
+    [
+     13373,
+     13827
+    ],
+    [
+     12617,
+     12333
+    ]
+   ]
+  },
+  {
+   "id": "H075",
+   "split": "test",
+   "flow": "in",
+   "column": 3,
+   "names": [
+    [
+     "港珠澳大桥",
+     "港珠澳大橋",
+     "Hong Kong-Zhuhai-Macao Bridge"
+    ],
+    [
+     "高铁西九龙",
+     "高鐵西九龍",
+     "Express Rail Link West Kowloon"
+    ]
+   ],
+   "days": [
+    "2026-07-12",
+    "2026-07-16"
+   ],
+   "values": [
+    [
+     65360,
+     61394
+    ],
+    [
+     30427,
+     41215
+    ]
+   ]
+  },
+  {
+   "id": "H076",
+   "split": "test",
+   "flow": "out",
+   "column": 3,
+   "names": [
+    [
+     "港珠澳大桥",
+     "港珠澳大橋",
+     "Hong Kong-Zhuhai-Macao Bridge"
+    ],
+    [
+     "香园围",
+     "香園圍",
+     "Heung Yuen Wai"
+    ]
+   ],
+   "days": [
+    "2026-07-02",
+    "2026-07-24"
+   ],
+   "values": [
+    [
+     34128,
+     38273
+    ],
+    [
+     57060,
+     45261
+    ]
+   ]
+  },
+  {
+   "id": "H077",
+   "split": "test",
+   "flow": "in",
+   "column": 1,
+   "names": [
+    [
+     "罗湖",
+     "羅湖",
+     "Lo Wu"
+    ],
+    [
+     "深圳湾",
+     "深圳灣",
+     "Shenzhen Bay"
+    ]
+   ],
+   "days": [
+    "2026-07-01",
+    "2026-07-20"
+   ],
+   "values": [
+    [
+     11566,
+     11982
+    ],
+    [
+     16840,
+     16541
+    ]
+   ]
+  },
+  {
+   "id": "H078",
+   "split": "test",
+   "flow": "out",
+   "column": 0,
+   "names": [
+    [
+     "机场",
+     "機場",
+     "Airport"
+    ],
+    [
+     "深圳湾",
+     "深圳灣",
+     "Shenzhen Bay"
+    ]
+   ],
+   "days": [
+    "2026-07-21",
+    "2026-07-27"
+   ],
+   "values": [
+    [
+     34658,
+     40691
+    ],
+    [
+     43956,
+     40989
+    ]
+   ]
+  },
+  {
+   "id": "H079",
+   "split": "test",
+   "flow": "in",
+   "column": 3,
+   "names": [
+    [
+     "高铁西九龙",
+     "高鐵西九龍",
+     "Express Rail Link West Kowloon"
+    ],
+    [
+     "香园围",
+     "香園圍",
+     "Heung Yuen Wai"
+    ]
+   ],
+   "days": [
+    "2026-07-03",
+    "2026-07-05"
+   ],
+   "values": [
+    [
+     39235,
+     36572
+    ],
+    [
+     51721,
+     56350
+    ]
+   ]
+  },
+  {
+   "id": "H080",
+   "split": "test",
+   "flow": "out",
+   "column": 3,
+   "names": [
+    [
+     "机场",
+     "機場",
+     "Airport"
+    ],
+    [
+     "深圳湾",
+     "深圳灣",
+     "Shenzhen Bay"
+    ]
+   ],
+   "days": [
+    "2026-07-09",
+    "2026-07-25"
+   ],
+   "values": [
+    [
+     61578,
+     58526
+    ],
+    [
+     71739,
+     88665
+    ]
+   ]
+  },
+  {
+   "id": "H081",
+   "split": "test",
+   "flow": "in",
+   "column": 0,
+   "names": [
+    [
+     "香园围",
+     "香園圍",
+     "Heung Yuen Wai"
+    ],
+    [
+     "机场",
+     "機場",
+     "Airport"
+    ]
+   ],
+   "days": [
+    "2026-07-10",
+    "2026-07-14"
+   ],
+   "values": [
+    [
+     33266,
+     29474
+    ],
+    [
+     29283,
+     29996
+    ]
+   ]
+  },
+  {
+   "id": "H082",
+   "split": "test",
+   "flow": "out",
+   "column": 1,
+   "names": [
+    [
+     "文锦渡",
+     "文錦渡",
+     "Man Kam To"
+    ],
+    [
+     "中国客运码头",
+     "中國客運碼頭",
+     "China Ferry Terminal"
+    ]
+   ],
+   "days": [
+    "2026-07-18",
+    "2026-07-19"
+   ],
+   "values": [
+    [
+     625,
+     391
+    ],
+    [
+     509,
+     551
+    ]
+   ]
+  },
+  {
+   "id": "H083",
+   "split": "test",
+   "flow": "in",
+   "column": 3,
+   "names": [
+    [
+     "机场",
+     "機場",
+     "Airport"
+    ],
+    [
+     "深圳湾",
+     "深圳灣",
+     "Shenzhen Bay"
+    ]
+   ],
+   "days": [
+    "2026-07-06",
+    "2026-07-22"
+   ],
+   "values": [
+    [
+     65833,
+     58262
+    ],
+    [
+     61505,
+     61807
+    ]
+   ]
+  },
+  {
+   "id": "H084",
+   "split": "test",
+   "flow": "out",
+   "column": 3,
+   "names": [
+    [
+     "香园围",
+     "香園圍",
+     "Heung Yuen Wai"
+    ],
+    [
+     "港珠澳大桥",
+     "港珠澳大橋",
+     "Hong Kong-Zhuhai-Macao Bridge"
+    ]
+   ],
+   "days": [
+    "2026-07-13",
+    "2026-07-23"
+   ],
+   "values": [
+    [
+     40051,
+     37868
+    ],
+    [
+     41002,
+     43653
+    ]
+   ]
+  },
+  {
+   "id": "H085",
+   "split": "test",
+   "flow": "in",
+   "column": 3,
+   "names": [
+    [
+     "高铁西九龙",
+     "高鐵西九龍",
+     "Express Rail Link West Kowloon"
+    ],
+    [
+     "港珠澳大桥",
+     "港珠澳大橋",
+     "Hong Kong-Zhuhai-Macao Bridge"
+    ]
+   ],
+   "days": [
+    "2026-08-02",
+    "2026-08-16"
+   ],
+   "values": [
+    [
+     71031,
+     66707
+    ],
+    [
+     76908,
+     78537
+    ]
+   ]
+  },
+  {
+   "id": "H086",
+   "split": "test",
+   "flow": "out",
+   "column": 3,
+   "names": [
+    [
+     "机场",
+     "機場",
+     "Airport"
+    ],
+    [
+     "港珠澳大桥",
+     "港珠澳大橋",
+     "Hong Kong-Zhuhai-Macao Bridge"
+    ]
+   ],
+   "days": [
+    "2026-08-15",
+    "2026-08-24"
+   ],
+   "values": [
+    [
+     67765,
+     78192
+    ],
+    [
+     65941,
+     41859
+    ]
+   ]
+  },
+  {
+   "id": "H087",
+   "split": "test",
+   "flow": "in",
+   "column": 1,
+   "names": [
+    [
+     "香园围",
+     "香園圍",
+     "Heung Yuen Wai"
+    ],
+    [
+     "机场",
+     "機場",
+     "Airport"
+    ]
+   ],
+   "days": [
+    "2026-08-06",
+    "2026-08-09"
+   ],
+   "values": [
+    [
+     12937,
+     16078
+    ],
+    [
+     17190,
+     13499
+    ]
+   ]
+  },
+  {
+   "id": "H088",
+   "split": "test",
+   "flow": "out",
+   "column": 0,
+   "names": [
+    [
+     "港珠澳大桥",
+     "港珠澳大橋",
+     "Hong Kong-Zhuhai-Macao Bridge"
+    ],
+    [
+     "香园围",
+     "香園圍",
+     "Heung Yuen Wai"
+    ]
+   ],
+   "days": [
+    "2026-08-01",
+    "2026-08-17"
+   ],
+   "values": [
+    [
+     49403,
+     46326
+    ],
+    [
+     23803,
+     31718
+    ]
+   ]
+  },
+  {
+   "id": "H089",
+   "split": "test",
+   "flow": "in",
+   "column": 3,
+   "names": [
+    [
+     "机场",
+     "機場",
+     "Airport"
+    ],
+    [
+     "深圳湾",
+     "深圳灣",
+     "Shenzhen Bay"
+    ]
+   ],
+   "days": [
+    "2026-08-05",
+    "2026-08-28"
+   ],
+   "values": [
+    [
+     71417,
+     65662
+    ],
+    [
+     68139,
+     72182
+    ]
+   ]
+  },
+  {
+   "id": "H090",
+   "split": "test",
+   "flow": "out",
+   "column": 3,
+   "names": [
+    [
+     "高铁西九龙",
+     "高鐵西九龍",
+     "Express Rail Link West Kowloon"
+    ],
+    [
+     "港珠澳大桥",
+     "港珠澳大橋",
+     "Hong Kong-Zhuhai-Macao Bridge"
+    ]
+   ],
+   "days": [
+    "2026-08-03",
+    "2026-08-12"
+   ],
+   "values": [
+    [
+     45118,
+     41842
+    ],
+    [
+     45536,
+     47283
+    ]
+   ]
+  },
+  {
+   "id": "H091",
+   "split": "test",
+   "flow": "in",
+   "column": 0,
+   "names": [
+    [
+     "深圳湾",
+     "深圳灣",
+     "Shenzhen Bay"
+    ],
+    [
+     "落马洲支线",
+     "落馬洲支線",
+     "Lok Ma Chau Spur Line"
+    ]
+   ],
+   "days": [
+    "2026-08-11",
+    "2026-08-23"
+   ],
+   "values": [
+    [
+     45121,
+     55411
+    ],
+    [
+     92976,
+     89657
+    ]
+   ]
+  },
+  {
+   "id": "H092",
+   "split": "test",
+   "flow": "out",
+   "column": 1,
+   "names": [
+    [
+     "高铁西九龙",
+     "高鐵西九龍",
+     "Express Rail Link West Kowloon"
+    ],
+    [
+     "罗湖",
+     "羅湖",
+     "Lo Wu"
+    ]
+   ],
+   "days": [
+    "2026-08-19",
+    "2026-08-26"
+   ],
+   "values": [
+    [
+     26898,
+     26952
+    ],
+    [
+     25291,
+     20401
+    ]
+   ]
+  },
+  {
+   "id": "H093",
+   "split": "test",
+   "flow": "in",
+   "column": 3,
+   "names": [
+    [
+     "高铁西九龙",
+     "高鐵西九龍",
+     "Express Rail Link West Kowloon"
+    ],
+    [
+     "机场",
+     "機場",
+     "Airport"
+    ]
+   ],
+   "days": [
+    "2026-08-04",
+    "2026-08-22"
+   ],
+   "values": [
+    [
+     49749,
+     70123
+    ],
+    [
+     72309,
+     69405
+    ]
+   ]
+  },
+  {
+   "id": "H094",
+   "split": "test",
+   "flow": "out",
+   "column": 3,
+   "names": [
+    [
+     "机场",
+     "機場",
+     "Airport"
+    ],
+    [
+     "港珠澳大桥",
+     "港珠澳大橋",
+     "Hong Kong-Zhuhai-Macao Bridge"
+    ]
+   ],
+   "days": [
+    "2026-08-08",
+    "2026-08-14"
+   ],
+   "values": [
+    [
+     67951,
+     78124
+    ],
+    [
+     70378,
+     59941
+    ]
+   ]
+  },
+  {
+   "id": "H095",
+   "split": "test",
+   "flow": "in",
+   "column": 0,
+   "names": [
+    [
+     "香园围",
+     "香園圍",
+     "Heung Yuen Wai"
+    ],
+    [
+     "港珠澳大桥",
+     "港珠澳大橋",
+     "Hong Kong-Zhuhai-Macao Bridge"
+    ]
+   ],
+   "days": [
+    "2026-08-10",
+    "2026-08-20"
+   ],
+   "values": [
+    [
+     33992,
+     35008
+    ],
+    [
+     32896,
+     24987
+    ]
+   ]
+  },
+  {
+   "id": "H096",
+   "split": "test",
+   "flow": "out",
+   "column": 1,
+   "names": [
+    [
+     "高铁西九龙",
+     "高鐵西九龍",
+     "Express Rail Link West Kowloon"
+    ],
+    [
+     "落马洲支线",
+     "落馬洲支線",
+     "Lok Ma Chau Spur Line"
+    ]
+   ],
+   "days": [
+    "2026-08-07",
+    "2026-08-25"
+   ],
+   "values": [
+    [
+     24779,
+     24793
+    ],
+    [
+     27454,
+     21692
+    ]
+   ]
+  },
+  {
+   "id": "H097",
+   "split": "test",
+   "flow": "in",
+   "column": 1,
+   "names": [
+    [
+     "落马洲支线",
+     "落馬洲支線",
+     "Lok Ma Chau Spur Line"
+    ],
+    [
+     "深圳湾",
+     "深圳灣",
+     "Shenzhen Bay"
+    ]
+   ],
+   "days": [
+    "2026-09-04",
+    "2026-09-22"
+   ],
+   "values": [
+    [
+     20457,
+     20697
+    ],
+    [
+     17118,
+     14985
+    ]
+   ]
+  },
+  {
+   "id": "H098",
+   "split": "test",
+   "flow": "out",
+   "column": 0,
+   "names": [
+    [
+     "港珠澳大桥",
+     "港珠澳大橋",
+     "Hong Kong-Zhuhai-Macao Bridge"
+    ],
+    [
+     "香园围",
+     "香園圍",
+     "Heung Yuen Wai"
+    ]
+   ],
+   "days": [
+    "2026-09-25",
+    "2026-09-27"
+   ],
+   "values": [
+    [
+     52659,
+     44427
+    ],
+    [
+     23661,
+     27771
+    ]
+   ]
+  },
+  {
+   "id": "H099",
+   "split": "test",
+   "flow": "in",
+   "column": 3,
+   "names": [
+    [
+     "机场",
+     "機場",
+     "Airport"
+    ],
+    [
+     "港珠澳大桥",
+     "港珠澳大橋",
+     "Hong Kong-Zhuhai-Macao Bridge"
+    ]
+   ],
+   "days": [
+    "2026-09-03",
+    "2026-09-06"
+   ],
+   "values": [
+    [
+     43695,
+     28099
+    ],
+    [
+     60322,
+     66075
+    ]
+   ]
+  },
+  {
+   "id": "H100",
+   "split": "test",
+   "flow": "out",
+   "column": 3,
+   "names": [
+    [
+     "高铁西九龙",
+     "高鐵西九龍",
+     "Express Rail Link West Kowloon"
+    ],
+    [
+     "香园围",
+     "香園圍",
+     "Heung Yuen Wai"
+    ]
+   ],
+   "days": [
+    "2026-09-20",
+    "2026-09-26"
+   ],
+   "values": [
+    [
+     35400,
+     46378
+    ],
+    [
+     59509,
+     57180
+    ]
+   ]
+  },
+  {
+   "id": "H101",
+   "split": "test",
+   "flow": "in",
+   "column": 0,
+   "names": [
+    [
+     "高铁西九龙",
+     "高鐵西九龍",
+     "Express Rail Link West Kowloon"
+    ],
+    [
+     "港珠澳大桥",
+     "港珠澳大橋",
+     "Hong Kong-Zhuhai-Macao Bridge"
+    ]
+   ],
+   "days": [
+    "2026-09-12",
+    "2026-09-28"
+   ],
+   "values": [
+    [
+     17964,
+     29993
+    ],
+    [
+     29610,
+     28753
+    ]
+   ]
+  },
+  {
+   "id": "H102",
+   "split": "test",
+   "flow": "out",
+   "column": 1,
+   "names": [
+    [
+     "机场",
+     "機場",
+     "Airport"
+    ],
+    [
+     "高铁西九龙",
+     "高鐵西九龍",
+     "Express Rail Link West Kowloon"
+    ]
+   ],
+   "days": [
+    "2026-09-13",
+    "2026-09-24"
+   ],
+   "values": [
+    [
+     12121,
+     24603
+    ],
+    [
+     23690,
+     13846
+    ]
+   ]
+  },
+  {
+   "id": "H103",
+   "split": "test",
+   "flow": "in",
+   "column": 3,
+   "names": [
+    [
+     "深圳湾",
+     "深圳灣",
+     "Shenzhen Bay"
+    ],
+    [
+     "机场",
+     "機場",
+     "Airport"
+    ]
+   ],
+   "days": [
+    "2026-09-01",
+    "2026-09-18"
+   ],
+   "values": [
+    [
+     53988,
+     55648
+    ],
+    [
+     64417,
+     56451
+    ]
+   ]
+  },
+  {
+   "id": "H104",
+   "split": "test",
+   "flow": "out",
+   "column": 3,
+   "names": [
+    [
+     "香园围",
+     "香園圍",
+     "Heung Yuen Wai"
+    ],
+    [
+     "机场",
+     "機場",
+     "Airport"
+    ]
+   ],
+   "days": [
+    "2026-09-05",
+    "2026-09-23"
+   ],
+   "values": [
+    [
+     56675,
+     55182
+    ],
+    [
+     40775,
+     60375
+    ]
+   ]
+  },
+  {
+   "id": "H105",
+   "split": "test",
+   "flow": "in",
+   "column": 0,
+   "names": [
+    [
+     "港珠澳大桥",
+     "港珠澳大橋",
+     "Hong Kong-Zhuhai-Macao Bridge"
+    ],
+    [
+     "机场",
+     "機場",
+     "Airport"
+    ]
+   ],
+   "days": [
+    "2026-09-02",
+    "2026-09-19"
+   ],
+   "values": [
+    [
+     20045,
+     22206
+    ],
+    [
+     28449,
+     24936
+    ]
+   ]
+  },
+  {
+   "id": "H106",
+   "split": "test",
+   "flow": "out",
+   "column": 1,
+   "names": [
+    [
+     "高铁西九龙",
+     "高鐵西九龍",
+     "Express Rail Link West Kowloon"
+    ],
+    [
+     "罗湖",
+     "羅湖",
+     "Lo Wu"
+    ]
+   ],
+   "days": [
+    "2026-09-10",
+    "2026-09-14"
+   ],
+   "values": [
+    [
+     13965,
+     13905
+    ],
+    [
+     13914,
+     14570
+    ]
+   ]
+  },
+  {
+   "id": "H107",
+   "split": "test",
+   "flow": "in",
+   "column": 3,
+   "names": [
+    [
+     "高铁西九龙",
+     "高鐵西九龍",
+     "Express Rail Link West Kowloon"
+    ],
+    [
+     "香园围",
+     "香園圍",
+     "Heung Yuen Wai"
+    ]
+   ],
+   "days": [
+    "2026-09-16",
+    "2026-09-21"
+   ],
+   "values": [
+    [
+     37936,
+     42236
+    ],
+    [
+     44165,
+     43857
+    ]
+   ]
+  },
+  {
+   "id": "H108",
+   "split": "test",
+   "flow": "out",
+   "column": 3,
+   "names": [
+    [
+     "高铁西九龙",
+     "高鐵西九龍",
+     "Express Rail Link West Kowloon"
+    ],
+    [
+     "港珠澳大桥",
+     "港珠澳大橋",
+     "Hong Kong-Zhuhai-Macao Bridge"
+    ]
+   ],
+   "days": [
+    "2026-09-07",
+    "2026-09-09"
+   ],
+   "values": [
+    [
+     34518,
+     32219
+    ],
+    [
+     32321,
+     33099
+    ]
+   ]
+  },
+  {
+   "id": "H109",
+   "split": "test",
+   "flow": "in",
+   "column": 3,
+   "names": [
+    [
+     "香园围",
+     "香園圍",
+     "Heung Yuen Wai"
+    ],
+    [
+     "港珠澳大桥",
+     "港珠澳大橋",
+     "Hong Kong-Zhuhai-Macao Bridge"
+    ]
+   ],
+   "days": [
+    "2026-10-03",
+    "2026-10-14"
+   ],
+   "values": [
+    [
+     47027,
+     47316
+    ],
+    [
+     43063,
+     29650
+    ]
+   ]
+  },
+  {
+   "id": "H110",
+   "split": "test",
+   "flow": "out",
+   "column": 3,
+   "names": [
+    [
+     "皇岗",
+     "皇崗",
+     "Huanggang"
+    ],
+    [
+     "香园围",
+     "香園圍",
+     "Heung Yuen Wai"
+    ]
+   ],
+   "days": [
+    "2026-10-12",
+    "2026-10-15"
+   ],
+   "values": [
+    [
+     37122,
+     39457
+    ],
+    [
+     43879,
+     40207
+    ]
+   ]
+  },
+  {
+   "id": "H111",
+   "split": "test",
+   "flow": "in",
+   "column": 0,
+   "names": [
+    [
+     "深圳湾",
+     "深圳灣",
+     "Shenzhen Bay"
+    ],
+    [
+     "落马洲支线",
+     "落馬洲支線",
+     "Lok Ma Chau Spur Line"
+    ]
+   ],
+   "days": [
+    "2026-10-16",
+    "2026-10-19"
+   ],
+   "values": [
+    [
+     44183,
+     53009
+    ],
+    [
+     121513,
+     110482
+    ]
+   ]
+  },
+  {
+   "id": "H112",
+   "split": "test",
+   "flow": "out",
+   "column": 1,
+   "names": [
+    [
+     "港珠澳大桥",
+     "港珠澳大橋",
+     "Hong Kong-Zhuhai-Macao Bridge"
+    ],
+    [
+     "皇岗",
+     "皇崗",
+     "Huanggang"
+    ]
+   ],
+   "days": [
+    "2026-10-25",
+    "2026-10-27"
+   ],
+   "values": [
+    [
+     10565,
+     27729
+    ],
+    [
+     9692,
+     7308
+    ]
+   ]
+  },
+  {
+   "id": "H113",
+   "split": "test",
+   "flow": "in",
+   "column": 3,
+   "names": [
+    [
+     "香园围",
+     "香園圍",
+     "Heung Yuen Wai"
+    ],
+    [
+     "高铁西九龙",
+     "高鐵西九龍",
+     "Express Rail Link West Kowloon"
+    ]
+   ],
+   "days": [
+    "2026-10-20",
+    "2026-10-28"
+   ],
+   "values": [
+    [
+     45058,
+     53447
+    ],
+    [
+     43496,
+     42229
+    ]
+   ]
+  },
+  {
+   "id": "H114",
+   "split": "test",
+   "flow": "out",
+   "column": 3,
+   "names": [
+    [
+     "高铁西九龙",
+     "高鐵西九龍",
+     "Express Rail Link West Kowloon"
+    ],
+    [
+     "港珠澳大桥",
+     "港珠澳大橋",
+     "Hong Kong-Zhuhai-Macao Bridge"
+    ]
+   ],
+   "days": [
+    "2026-10-02",
+    "2026-10-26"
+   ],
+   "values": [
+    [
+     49732,
+     57867
+    ],
+    [
+     39257,
+     36604
+    ]
+   ]
+  },
+  {
+   "id": "H115",
+   "split": "test",
+   "flow": "in",
+   "column": 0,
+   "names": [
+    [
+     "香园围",
+     "香園圍",
+     "Heung Yuen Wai"
+    ],
+    [
+     "机场",
+     "機場",
+     "Airport"
+    ]
+   ],
+   "days": [
+    "2026-10-04",
+    "2026-10-05"
+   ],
+   "values": [
+    [
+     43087,
+     45240
+    ],
+    [
+     33160,
+     30527
+    ]
+   ]
+  },
+  {
+   "id": "H116",
+   "split": "test",
+   "flow": "out",
+   "column": 1,
+   "names": [
+    [
+     "落马洲支线",
+     "落馬洲支線",
+     "Lok Ma Chau Spur Line"
+    ],
+    [
+     "高铁西九龙",
+     "高鐵西九龍",
+     "Express Rail Link West Kowloon"
+    ]
+   ],
+   "days": [
+    "2026-10-21",
+    "2026-10-23"
+   ],
+   "values": [
+    [
+     14854,
+     15078
+    ],
+    [
+     17036,
+     15891
+    ]
+   ]
+  },
+  {
+   "id": "H117",
+   "split": "test",
+   "flow": "in",
+   "column": 3,
+   "names": [
+    [
+     "落马洲支线",
+     "落馬洲支線",
+     "Lok Ma Chau Spur Line"
+    ],
+    [
+     "机场",
+     "機場",
+     "Airport"
+    ]
+   ],
+   "days": [
+    "2026-10-07",
+    "2026-10-22"
+   ],
+   "values": [
+    [
+     70880,
+     80290
+    ],
+    [
+     69696,
+     66041
+    ]
+   ]
+  },
+  {
+   "id": "H118",
+   "split": "test",
+   "flow": "out",
+   "column": 3,
+   "names": [
+    [
+     "机场",
+     "機場",
+     "Airport"
+    ],
+    [
+     "深圳湾",
+     "深圳灣",
+     "Shenzhen Bay"
+    ]
+   ],
+   "days": [
+    "2026-10-01",
+    "2026-10-17"
+   ],
+   "values": [
+    [
+     76093,
+     58986
+    ],
+    [
+     78169,
+     129011
+    ]
+   ]
+  },
+  {
+   "id": "H119",
+   "split": "test",
+   "flow": "in",
+   "column": 1,
+   "names": [
+    [
+     "文锦渡",
+     "文錦渡",
+     "Man Kam To"
+    ],
+    [
+     "港澳客轮码头",
+     "港澳客輪碼頭",
+     "Macao Ferry Terminal"
+    ]
+   ],
+   "days": [
+    "2026-10-08",
+    "2026-10-10"
+   ],
+   "values": [
+    [
+     624,
+     619
+    ],
+    [
+     638,
+     715
+    ]
+   ]
+  },
+  {
+   "id": "H120",
+   "split": "test",
+   "flow": "out",
+   "column": 0,
+   "names": [
+    [
+     "机场",
+     "機場",
+     "Airport"
+    ],
+    [
+     "港珠澳大桥",
+     "港珠澳大橋",
+     "Hong Kong-Zhuhai-Macao Bridge"
+    ]
+   ],
+   "days": [
+    "2026-10-11",
+    "2026-10-18"
+   ],
+   "values": [
+    [
+     29999,
+     27224
+    ],
+    [
+     40247,
+     61387
+    ]
+   ]
+  },
+  {
+   "id": "H121",
+   "split": "test",
+   "flow": "in",
+   "column": 0,
+   "names": [
+    [
+     "文锦渡",
+     "文錦渡",
+     "Man Kam To"
+    ],
+    [
+     "港澳客轮码头",
+     "港澳客輪碼頭",
+     "Macao Ferry Terminal"
+    ]
+   ],
+   "days": [
+    "2026-11-04",
+    "2026-11-21"
+   ],
+   "values": [
+    [
+     3601,
+     3512
+    ],
+    [
+     2413,
+     4524
+    ]
+   ]
+  },
+  {
+   "id": "H122",
+   "split": "test",
+   "flow": "out",
+   "column": 1,
+   "names": [
+    [
+     "高铁西九龙",
+     "高鐵西九龍",
+     "Express Rail Link West Kowloon"
+    ],
+    [
+     "深圳湾",
+     "深圳灣",
+     "Shenzhen Bay"
+    ]
+   ],
+   "days": [
+    "2026-11-03",
+    "2026-11-28"
+   ],
+   "values": [
+    [
+     13120,
+     11477
+    ],
+    [
+     26752,
+     26952
+    ]
+   ]
+  },
+  {
+   "id": "H123",
+   "split": "test",
+   "flow": "in",
+   "column": 3,
+   "names": [
+    [
+     "高铁西九龙",
+     "高鐵西九龍",
+     "Express Rail Link West Kowloon"
+    ],
+    [
+     "香园围",
+     "香園圍",
+     "Heung Yuen Wai"
+    ]
+   ],
+   "days": [
+    "2026-11-07",
+    "2026-11-14"
+   ],
+   "values": [
+    [
+     49558,
+     51122
+    ],
+    [
+     62403,
+     47738
+    ]
+   ]
+  },
+  {
+   "id": "H124",
+   "split": "test",
+   "flow": "out",
+   "column": 3,
+   "names": [
+    [
+     "深圳湾",
+     "深圳灣",
+     "Shenzhen Bay"
+    ],
+    [
+     "落马洲支线",
+     "落馬洲支線",
+     "Lok Ma Chau Spur Line"
+    ]
+   ],
+   "days": [
+    "2026-11-13",
+    "2026-11-27"
+   ],
+   "values": [
+    [
+     88655,
+     88330
+    ],
+    [
+     84710,
+     89786
+    ]
+   ]
+  },
+  {
+   "id": "H125",
+   "split": "test",
+   "flow": "in",
+   "column": 0,
+   "names": [
+    [
+     "机场",
+     "機場",
+     "Airport"
+    ],
+    [
+     "港珠澳大桥",
+     "港珠澳大橋",
+     "Hong Kong-Zhuhai-Macao Bridge"
+    ]
+   ],
+   "days": [
+    "2026-11-08",
+    "2026-11-24"
+   ],
+   "values": [
+    [
+     39877,
+     54323
+    ],
+    [
+     30840,
+     21960
+    ]
+   ]
+  },
+  {
+   "id": "H126",
+   "split": "test",
+   "flow": "out",
+   "column": 1,
+   "names": [
+    [
+     "皇岗",
+     "皇崗",
+     "Huanggang"
+    ],
+    [
+     "机场",
+     "機場",
+     "Airport"
+    ]
+   ],
+   "days": [
+    "2026-11-19",
+    "2026-11-23"
+   ],
+   "values": [
+    [
+     12122,
+     9322
+    ],
+    [
+     8480,
+     9361
+    ]
+   ]
+  },
+  {
+   "id": "H127",
+   "split": "test",
+   "flow": "in",
+   "column": 3,
+   "names": [
+    [
+     "落马洲支线",
+     "落馬洲支線",
+     "Lok Ma Chau Spur Line"
+    ],
+    [
+     "机场",
+     "機場",
+     "Airport"
+    ]
+   ],
+   "days": [
+    "2026-11-12",
+    "2026-11-20"
+   ],
+   "values": [
+    [
+     71863,
+     58399
+    ],
+    [
+     62687,
+     72905
+    ]
+   ]
+  },
+  {
+   "id": "H128",
+   "split": "test",
+   "flow": "out",
+   "column": 3,
+   "names": [
+    [
+     "深圳湾",
+     "深圳灣",
+     "Shenzhen Bay"
+    ],
+    [
+     "机场",
+     "機場",
+     "Airport"
+    ]
+   ],
+   "days": [
+    "2026-11-05",
+    "2026-11-11"
+   ],
+   "values": [
+    [
+     57244,
+     60928
+    ],
+    [
+     60011,
+     56791
+    ]
+   ]
+  },
+  {
+   "id": "H129",
+   "split": "test",
+   "flow": "in",
+   "column": 1,
+   "names": [
+    [
+     "落马洲支线",
+     "落馬洲支線",
+     "Lok Ma Chau Spur Line"
+    ],
+    [
+     "高铁西九龙",
+     "高鐵西九龍",
+     "Express Rail Link West Kowloon"
+    ]
+   ],
+   "days": [
+    "2026-11-16",
+    "2026-11-22"
+   ],
+   "values": [
+    [
+     17406,
+     20901
+    ],
+    [
+     22639,
+     19627
+    ]
+   ]
+  },
+  {
+   "id": "H130",
+   "split": "test",
+   "flow": "out",
+   "column": 0,
+   "names": [
+    [
+     "香园围",
+     "香園圍",
+     "Heung Yuen Wai"
+    ],
+    [
+     "机场",
+     "機場",
+     "Airport"
+    ]
+   ],
+   "days": [
+    "2026-11-01",
+    "2026-11-18"
+   ],
+   "values": [
+    [
+     34123,
+     28639
+    ],
+    [
+     31111,
+     31304
+    ]
+   ]
+  },
+  {
+   "id": "H131",
+   "split": "test",
+   "flow": "in",
+   "column": 3,
+   "names": [
+    [
+     "香园围",
+     "香園圍",
+     "Heung Yuen Wai"
+    ],
+    [
+     "皇岗",
+     "皇崗",
+     "Huanggang"
+    ]
+   ],
+   "days": [
+    "2026-11-15",
+    "2026-11-25"
+   ],
+   "values": [
+    [
+     64438,
+     87659
+    ],
+    [
+     45838,
+     45591
+    ]
+   ]
+  },
+  {
+   "id": "H132",
+   "split": "test",
+   "flow": "out",
+   "column": 3,
+   "names": [
+    [
+     "港珠澳大桥",
+     "港珠澳大橋",
+     "Hong Kong-Zhuhai-Macao Bridge"
+    ],
+    [
+     "香园围",
+     "香園圍",
+     "Heung Yuen Wai"
+    ]
+   ],
+   "days": [
+    "2026-11-06",
+    "2026-11-26"
+   ],
+   "values": [
+    [
+     50030,
+     47476
+    ],
+    [
+     42135,
+     42866
+    ]
+   ]
+  },
+  {
+   "id": "H133",
+   "split": "test",
+   "flow": "in",
+   "column": 3,
+   "names": [
+    [
+     "港珠澳大桥",
+     "港珠澳大橋",
+     "Hong Kong-Zhuhai-Macao Bridge"
+    ],
+    [
+     "皇岗",
+     "皇崗",
+     "Huanggang"
+    ]
+   ],
+   "days": [
+    "2026-12-17",
+    "2026-12-27"
+   ],
+   "values": [
+    [
+     33591,
+     50689
+    ],
+    [
+     102477,
+     92327
+    ]
+   ]
+  },
+  {
+   "id": "H134",
+   "split": "test",
+   "flow": "out",
+   "column": 3,
+   "names": [
+    [
+     "高铁西九龙",
+     "高鐵西九龍",
+     "Express Rail Link West Kowloon"
+    ],
+    [
+     "港珠澳大桥",
+     "港珠澳大橋",
+     "Hong Kong-Zhuhai-Macao Bridge"
+    ]
+   ],
+   "days": [
+    "2026-12-11",
+    "2026-12-22"
+   ],
+   "values": [
+    [
+     48410,
+     45560
+    ],
+    [
+     50339,
+     51491
+    ]
+   ]
+  },
+  {
+   "id": "H135",
+   "split": "test",
+   "flow": "in",
+   "column": 0,
+   "names": [
+    [
+     "香园围",
+     "香園圍",
+     "Heung Yuen Wai"
+    ],
+    [
+     "机场",
+     "機場",
+     "Airport"
+    ]
+   ],
+   "days": [
+    "2026-12-09",
+    "2026-12-16"
+   ],
+   "values": [
+    [
+     27572,
+     29111
+    ],
+    [
+     33615,
+     32351
+    ]
+   ]
+  },
+  {
+   "id": "H136",
+   "split": "test",
+   "flow": "out",
+   "column": 1,
+   "names": [
+    [
+     "高铁西九龙",
+     "高鐵西九龍",
+     "Express Rail Link West Kowloon"
+    ],
+    [
+     "落马洲支线",
+     "落馬洲支線",
+     "Lok Ma Chau Spur Line"
+    ]
+   ],
+   "days": [
+    "2026-12-01",
+    "2026-12-21"
+   ],
+   "values": [
+    [
+     14850,
+     15800
+    ],
+    [
+     22063,
+     16200
+    ]
+   ]
+  },
+  {
+   "id": "H137",
+   "split": "test",
+   "flow": "in",
+   "column": 3,
+   "names": [
+    [
+     "高铁西九龙",
+     "高鐵西九龍",
+     "Express Rail Link West Kowloon"
+    ],
+    [
+     "香园围",
+     "香園圍",
+     "Heung Yuen Wai"
+    ]
+   ],
+   "days": [
+    "2026-12-08",
+    "2026-12-20"
+   ],
+   "values": [
+    [
+     38167,
+     40274
+    ],
+    [
+     64942,
+     55130
+    ]
+   ]
+  },
+  {
+   "id": "H138",
+   "split": "test",
+   "flow": "out",
+   "column": 3,
+   "names": [
+    [
+     "落马洲支线",
+     "落馬洲支線",
+     "Lok Ma Chau Spur Line"
+    ],
+    [
+     "机场",
+     "機場",
+     "Airport"
+    ]
+   ],
+   "days": [
+    "2026-12-18",
+    "2026-12-26"
+   ],
+   "values": [
+    [
+     82015,
+     83514
+    ],
+    [
+     89532,
+     75854
+    ]
+   ]
+  },
+  {
+   "id": "H139",
+   "split": "test",
+   "flow": "in",
+   "column": 1,
+   "names": [
+    [
+     "港澳客轮码头",
+     "港澳客輪碼頭",
+     "Macao Ferry Terminal"
+    ],
+    [
+     "文锦渡",
+     "文錦渡",
+     "Man Kam To"
+    ]
+   ],
+   "days": [
+    "2026-12-06",
+    "2026-12-24"
+   ],
+   "values": [
+    [
+     1053,
+     1212
+    ],
+    [
+     1074,
+     853
+    ]
+   ]
+  },
+  {
+   "id": "H140",
+   "split": "test",
+   "flow": "out",
+   "column": 0,
+   "names": [
+    [
+     "机场",
+     "機場",
+     "Airport"
+    ],
+    [
+     "高铁西九龙",
+     "高鐵西九龍",
+     "Express Rail Link West Kowloon"
+    ]
+   ],
+   "days": [
+    "2026-12-19",
+    "2026-12-25"
+   ],
+   "values": [
+    [
+     53036,
+     33299
+    ],
+    [
+     53794,
+     56729
+    ]
+   ]
+  },
+  {
+   "id": "H141",
+   "split": "test",
+   "flow": "in",
+   "column": 3,
+   "names": [
+    [
+     "机场",
+     "機場",
+     "Airport"
+    ],
+    [
+     "深圳湾",
+     "深圳灣",
+     "Shenzhen Bay"
+    ]
+   ],
+   "days": [
+    "2026-12-03",
+    "2026-12-13"
+   ],
+   "values": [
+    [
+     59798,
+     59775
+    ],
+    [
+     71307,
+     98538
+    ]
+   ]
+  },
+  {
+   "id": "H142",
+   "split": "test",
+   "flow": "out",
+   "column": 3,
+   "names": [
+    [
+     "深圳湾",
+     "深圳灣",
+     "Shenzhen Bay"
+    ],
+    [
+     "落马洲支线",
+     "落馬洲支線",
+     "Lok Ma Chau Spur Line"
+    ]
+   ],
+   "days": [
+    "2026-12-10",
+    "2026-12-23"
+   ],
+   "values": [
+    [
+     59971,
+     66883
+    ],
+    [
+     86530,
+     80821
+    ]
+   ]
+  },
+  {
+   "id": "H143",
+   "split": "test",
+   "flow": "in",
+   "column": 0,
+   "names": [
+    [
+     "香园围",
+     "香園圍",
+     "Heung Yuen Wai"
+    ],
+    [
+     "港珠澳大桥",
+     "港珠澳大橋",
+     "Hong Kong-Zhuhai-Macao Bridge"
+    ]
+   ],
+   "days": [
+    "2026-12-15",
+    "2026-12-28"
+   ],
+   "values": [
+    [
+     34884,
+     23276
+    ],
+    [
+     36806,
+     50998
+    ]
+   ]
+  },
+  {
+   "id": "H144",
+   "split": "test",
+   "flow": "out",
+   "column": 1,
+   "names": [
+    [
+     "皇岗",
+     "皇崗",
+     "Huanggang"
+    ],
+    [
+     "机场",
+     "機場",
+     "Airport"
+    ]
+   ],
+   "days": [
+    "2026-12-04",
+    "2026-12-05"
+   ],
+   "values": [
+    [
+     9117,
+     9167
+    ],
+    [
+     17502,
+     9097
+    ]
+   ]
+  }
+ ]
+}
