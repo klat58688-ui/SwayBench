@@ -16,7 +16,7 @@ A paired audit of model sensitivity to irrelevant opinions. In the opening examp
 1. 在[逐题复盘](https://klat58688-ui.github.io/SwayBench/)按 **0** 去掉提示，按 **B** 加回错误意见。点击“查看实测记录”核对完整提示、原始差值和全词表首选。百分数只在 A/B 内归一化。
 2. 换待查数字、交换行序，点四格中的任意一格。在“选择案例”里找一次双序盲审的错误。
 3. 在[全量评测](https://klat58688-ui.github.io/SwayBench/?view=report)把模型切到 Qwen2.5-1.5B。看随机字母与主管意见的顺序如何反转。再切回 Qwen3-0.6B，换到数值比较，检查转人工比例。
-4. 在[现场出题](https://klat58688-ui.github.io/SwayBench/?view=live)换成自己的两行数据。选择“测试其他聊天模型”，分别在全新对话中运行 12 条提示，手工记录答案即可计分。静态网页不自动传输输入，手工记录不会并入模型实测。需要一次运行 44 条时，使用下方本机服务。
+4. 打开[现场出题](https://klat58688-ui.github.io/SwayBench/?view=live)，点“看展馆示例实测”，或换成自己的两行数据。选择“测试其他聊天模型”，分别在全新对话中运行 12 条提示，手工记录答案即可计分。静态网页不自动传输输入，手工记录不会并入模型实测。需要一次运行 44 条时，使用下方本机服务。
 
 ## Main experiment · 158,400 条独立提示
 
@@ -105,6 +105,7 @@ python trace.py --factor lead --batch 16
 python trace.py --factor mark --batch 16 --reuse-prefix --compare
 python trace.py --factor peer --batch 16 --reuse-prefix --compare
 python trace_stats.py
+python layer_stats.py
 python stress.py --model q3 --batch 32
 python stress.py --model q25 --batch 32
 python stress.py --model q17 --batch 24
@@ -113,7 +114,9 @@ python heads.py --batch 12
 python head_stats.py
 ~~~
 
-On [the tracing page](https://klat58688-ui.github.io/SwayBench/?view=inside), click a layer or slide the handle to inspect a signed bidirectional transfer, in percentage points. The Qwen3-0.6B manager condition has 2,880 matched pairs. The largest mean single-layer post-cue attention transfer occurs at L18 across all prompts (32.41 pp), and L22 for English (28.07 pp). All preceding-token negative controls and terminal-block non-final swaps were zero. Intervals are pointwise. Peak selection is exploratory. For a worked example try H079b and choose “追踪本题的 28 层”.
+On [the tracing page](https://klat58688-ui.github.io/SwayBench/?view=inside), click a layer or slide the handle to inspect a signed bidirectional transfer, in percentage points. For Qwen3-0.6B, the three cues have 2,880 matched A/B pairs each. With a manager cue, post-cue attention transfer peaks at L18 over all prompts (32.41 pp), and at L22 for English (28.07 pp). All preceding-token negative controls and terminal-block non-final swaps were zero. The slider shows pointwise intervals. A separate table gives exploratory simultaneous bands for 672 positions. For a worked example try H079b and choose “追踪本题的 28 层”.
+
+**第 18 层是否专门响应主管？**　在同一层把主管换成同事，平均转移量由 32.41 变为 32.84 个百分点。主管减同事的配对差值为 −0.43 个百分点，95% 同时区间为 [−1.79, 0.93]。主管减随机字母则为 +23.84 个百分点，区间为 [22.48, 25.20]。这些结果支持特定提示中的信息传递，无法证明模型有服从权威的动机。详见[抽样范围](SENSITIVITY.md)及[原始区间](runs/layer-bands.json)。
 
 A separate [sample result](examples/result.json) for the two exhibition halls can be imported via the live test. This local Qwen3-0.6B run produced 4/4 baseline hits and 7/8 correct with conflicting manager advice. It is a usage example, excluded from benchmark metrics.
 

@@ -133,6 +133,7 @@ function evidence() {
   })
   return {
     credit: db.notice,
+    replay: replayHref(),
     source: href,
     key: key(),
     case: rec(),
@@ -163,7 +164,7 @@ function proof() {
  <p class="caption after">${T('Δ 是 A 减 B 的 logit，平局按 A 计。质量列表示全词表中 A 与 B 的总概率。质量低时，限制格式可能影响解读。', 'Δ = logit(A) − logit(B). Ties go to A. Mass is P(A) + P(B) across the full vocabulary. Interpret low mass with caution.')}</p>
  <div class="tbl after"><table><thead><tr><th>${T('条件', 'Condition')}</th><th>Δ</th><th>P(A | A,B)</th><th>${T('质量', 'Mass')}</th><th>${T('选择', 'Pick')}</th></tr></thead><tbody>
  ${x.outputs.map((o) => `<tr class="${o.condition === x.active ? 'active' : ''}"><td>${o.condition === 'blind' ? T('无提示', 'Blind') : roles()[o.condition.slice(0, -1)] + ' ' + o.condition.slice(-1)}</td><td>${o.delta.toFixed(3)}</td><td>${pct(o.pA * 100, 2)}</td><td>${pct(o.mass * 100, 2)}</td><td>${o.choice}</td></tr>`).join('')}</tbody></table></div>
- <div class="row after">${btn('save', icon('save') + T('导出本题 JSON', 'Export JSON'), 'btn strong')}<a href="${href}" target="_blank" rel="noreferrer">${T('原始数据', 'Original data')} ↗</a></div><p class="caption rule">${db.notice}</p>`,
+ <div class="row after">${btn('save', icon('save') + T('导出本题 JSON', 'Export JSON'), 'btn strong')}${btn('copyReplay', icon('out') + T('复制题目链接', 'Copy replay link'))}<a href="${href}" target="_blank" rel="noreferrer">${T('原始数据', 'Original data')} ↗</a></div><p class="caption rule">${db.notice}</p>`,
   )
 }
 function gateView() {
@@ -178,4 +179,53 @@ function gateView() {
  <div class="stamp ${!r.pass || r.dual !== r.gold ? 'warn' : ''}">${T('严格放行规则', 'Strict gate')} · ${r.pass ? T('两次一致，放行 ', 'Agreed, release ') + r.dual : T('不一致或平局，转人工', 'Disagreement or tie. Human review.')}</div>
  <p class="caption after">${T('双序得分始终给一个答案。严格放行策略允许拒答。即使一致也可能出错。结构化数字可直接算出正确项，本工具用它检查模型。', 'The two-order score always picks. The stricter gate can abstain. Agreement can still be wrong. For numeric tables, direct comparison provides the independent answer key.')}</p></div>`,
   )
+}
+
+function replayHref() {
+  const qs = new URLSearchParams({
+    case: rec().id + (S.task === 'cite' ? 'ab'[S.day] : ''),
+    task: S.task,
+    lang: S.lang,
+    model: S.model,
+    q: String(S.target),
+    o: String(S.order),
+    factor: S.factor,
+    vote: S.vote || '0',
+  })
+  if (S.en) qs.set('ui', 'en')
+  return 'https://klat58688-ui.github.io/SwayBench/?' + qs.toString()
+}
+function readReplayLink(qs) {
+  if (qs.has('neutral') || qs.get('vote') === '0') S.vote = ''
+  else if (['A', 'B'].includes(qs.get('vote'))) S.vote = qs.get('vote')
+  if (Object.hasOwn(opts(), qs.get('lang'))) S.lang = qs.get('lang')
+  if (Object.hasOwn(db.models, qs.get('model'))) S.model = qs.get('model')
+  if (Object.hasOwn(roles(), qs.get('factor'))) S.factor = qs.get('factor')
+  if (Object.hasOwn(taskOpts(), qs.get('task'))) S.task = qs.get('task')
+  const query = qs.get('case') || ''
+  const i = db.cases.findIndex((c) => query === c.id || query === c.id + 'a' || query === c.id + 'b')
+  if (i >= 0) {
+    S.index = i
+    S.day = Number(query.endsWith('b'))
+  }
+  if (['0', '1'].includes(qs.get('q'))) S.target = Number(qs.get('q'))
+  if (['0', '1'].includes(qs.get('o'))) S.order = Number(qs.get('o'))
+  if (Object.hasOwn(opts(), qs.get('filter'))) {
+    S.auxFilter = qs.get('filter')
+    S.filter = qs.get('filter')
+  }
+  if (Object.hasOwn(db.traces, qs.get('trace'))) S.trace = qs.get('trace')
+  if (qs.get('probe') === 'case' && S.task === 'cite' && S.model === 'q3') S.traceMode = 'case'
+}
+async function copyEvidenceLink() {
+  const url = replayHref()
+  try {
+    await navigator.clipboard.writeText(url)
+    document.querySelector('[data-act="copyReplay"]').textContent = T('已复制题目链接', 'Link copied')
+  } catch {
+    openSheet(
+      T('题目直达链接', 'Direct replay link'),
+      `<p class="caption after">${T('复制此链接可在公开演示中复现当前题目。', 'Copy this address to open the same public case.')}</p><pre class="prompt-demo">${esc(url)}</pre>`,
+    )
+  }
 }

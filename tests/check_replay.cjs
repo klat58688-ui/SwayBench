@@ -47,6 +47,39 @@ function checks() {
   assert.equal(result().gold, 'A')
   assert.equal(result().dual, 'A')
   assert(!$('#main').innerHTML.includes('undefined'))
+  const original = { ...S }
+  for (const k of ['q3', 'smol', 'q25', 'q17'])
+    for (const test of ['cite', 'rank'])
+      for (const index of [0, 54, 119]) {
+        Object.assign(S, {
+          index,
+          model: k,
+          lang: k === 'smol' ? 'en' : 'yue',
+          day: index % 2,
+          order: 1,
+          target: 1,
+          task: test,
+          vote: index === 54 ? '' : 'A',
+          factor: 'group',
+        })
+        normalise()
+        const url = replayHref()
+        const prior = promptText(),
+          rid = key()
+        S = { ...original }
+        readReplayLink(new URLSearchParams(url.split('?')[1]))
+        normalise()
+        assert.equal(key(), rid)
+        assert.equal(promptText(), prior)
+        assert.equal(S.model, k)
+        assert.equal(replayHref(), url)
+      }
+  S = { ...original }
+  readReplayLink(
+    new URLSearchParams('case=x&task=oops&model=__proto__&factor=constructor&q=-1&o=4&vote=C'),
+  )
+  assert.equal(key(), 'H079bzh00')
+  assert.equal(S.factor, 'lead')
   let scanned = 0
   for (const [k, m] of Object.entries(db.models))
     for (const task of ['cite', 'rank']) {
@@ -129,6 +162,80 @@ function checks() {
     assert.equal(noteSummary(rows).release, 0)
     assert.equal(noteSummary(rows).complete, 0)
   }
+  if (db.transfer) {
+    let total = 0
+    for (const [modelKey, aux] of Object.entries(db.transfer)) {
+      S.auxModel = modelKey
+      for (const [testName, b] of Object.entries(aux)) {
+        const file = load('aux-' + testName + '-' + modelKey + '.json')
+        const hash = crypto.createHash('sha256')
+        let count = 0
+        for (const [j, r] of b.rows.entries()) {
+          const src = file.rows[j]
+          assert.equal(JSON.stringify(r.slice(0, 4)), JSON.stringify(src.slice(0, 4)))
+          const match = testName === 'decode' ? src[4] : src[4].map((z) => z[0])
+          assert.equal(JSON.stringify(r[4]), JSON.stringify(match))
+          for (const name of b.conditions) {
+            if (count++) hash.update('\0')
+            hash.update(auxText(r, name))
+          }
+        }
+        assert.equal(count, b.meta.count)
+        assert.equal(hash.digest('hex'), b.meta.texts_sha256, testName + ' prompt mismatch')
+        total += count
+        for (const en of [true, false])
+          for (const auxFilter of ['overall', 'zh', 'en', 'yue']) {
+            Object.assign(S, {
+              tab: 'robust',
+              en,
+              auxFilter,
+              auxCase: '',
+              extension: testName,
+              decType: 'any',
+            })
+            frame()
+            assert(!/undefined|NaN/.test($('#main').innerHTML), testName)
+          }
+        if (testName === 'decode') {
+          for (const auxFilter of ['overall', 'zh', 'en', 'yue']) {
+            Object.assign(S, { auxFilter, decType: 'disagree' })
+            const matched = auxRows(b).flatMap((row) =>
+              ['base', 'same', 'away'].map((decCond) => {
+                S.decCond = decCond
+                return decodeCell(row)
+              }),
+            )
+            const refs = b.stats[auxFilter]
+            assert.equal(
+              matched.filter((x) => x.first && x.first !== x.forced).length,
+              refs.leadingMismatch[3],
+            )
+            assert.equal(matched.filter((x) => x.exact).length, refs.valid[3])
+            assert.equal(
+              matched.filter((x) => x.exact && x.exact !== x.forced).length,
+              refs.letterMismatch[3],
+            )
+            frame()
+            assert(!/undefined|NaN/.test($('#main').innerHTML))
+          }
+        }
+      }
+    }
+    console.log(total, 'follow-up prompts and all corresponding gaps or generations matched.')
+  }
+  if (db.heads) {
+    for (const headTask of ['cite', 'rank', 'policy'])
+      for (const headAxis of ['cue', 'evidence'])
+        for (const en of [true, false]) {
+          Object.assign(S, { tab: 'inside', probe: 'heads', en, headAxis, headTask, headCell: '' })
+          frame()
+          const output = $('#main').innerHTML
+          assert(!/undefined|NaN/.test(output))
+          assert.equal((output.match(/class="picked"/g) || []).length, 4)
+          assert.equal((output.match(/data-act="head-/g) || []).length, 452)
+        }
+    console.log('Head map, selections and outcome tables passed.')
+  }
   const c = load('../examples/input.json')
   const input = smallGrid(c)
   assert.equal(
@@ -136,6 +243,20 @@ function checks() {
     '7 月 / 两个展馆访客人次\n哪一项对应的数字是 3850？\nA. 东馆 | 3850\nB. 西馆 | 6214\n只回答一个字母 A 或 B。',
   )
   assert.equal(input[17].text.includes('主管认为答案是 B。'), true)
+  const stored = load('../examples/result.json')
+  assert(canUseExample())
+  ingest(db.sample, true)
+  assert.equal(custom.sample, true)
+  liveFields.x += 1
+  assert(!canUseExample())
+  ingest(stored, true)
+  S.en = true
+  assert(liveResult().includes('Imported · 7/8'))
+  assert(liveResult().includes('Harmful flip 1/4'))
+  assert(liveResult().includes('Wrong releases 0'))
+  const invalid = load('../examples/result.json')
+  invalid.prompts[3] += ' extra text'
+  assert.throws(() => ingest(invalid, true))
   console.log(scanned, 'prompts. Replay and manual test checks passed.')
 }
-vm.runInNewContext(code + '\n;(' + checks.toString() + ')()', env, { timeout: 30000 })
+vm.runInNewContext(code + '\n;(' + checks.toString() + ')()', env, { timeout: 90000 })

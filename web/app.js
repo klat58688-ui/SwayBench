@@ -31,6 +31,22 @@ let S = {
   trace: 'lead',
   traceMode: 'all',
   traceLayer: 0,
+  probe: 'layers',
+  headAxis: 'cue',
+  headTask: 'cite',
+  headCell: '',
+  extension: 'factorial',
+  auxModel: 'q3',
+  auxFilter: 'overall',
+  auxWho: 'lead',
+  auxMention: 'letter',
+  auxPosition: 'late',
+  auxCase: '',
+  decType: 'any',
+  decCond: 'away',
+  policyDoc: '0',
+  policyQuery: '0',
+  policyOrder: '0',
 }
 let custom = null,
   ready = false,
@@ -48,6 +64,7 @@ const tabs = () => ({
   lab: T('逐题复盘', 'Replay'),
   report: T('全量评测', 'Results'),
   ...(db.traces.lead ? { inside: T('机制实验', 'Tracing') } : {}),
+  ...(db.transfer ? { robust: T('扩展验证', 'Checks') } : {}),
   live: T('现场出题', 'Live test'),
 })
 const modelOpts = () => Object.fromEntries(Object.entries(db.models).map(([k, v]) => [k, v.name]))
@@ -185,7 +202,7 @@ function frame() {
    .join('')}</nav>
  <div class="row"><span class="meta topmeta">POWER / 02</span>${btn('lang', S.en ? '中文' : 'EN', 'lang')}</div></div>`
   $f.innerHTML = `<div class="between row"><strong class="meta">SWAYBENCH &nbsp; / &nbsp; POWER &nbsp; · &nbsp; INTERPRETABILITY &amp; SAFETY</strong>${btn('method', icon('info') + T('方法与来源', 'Methods & sources'), 'textbtn')}</div><p>${T('数据来自香港特别行政区政府入境事务处，经 DATA.GOV.HK 发布。原始数据知识产权归政府及有关机构所有。本站为独立研究，意见均为实验构造。', db.notice)} <a href="${href}" target="_blank" rel="noreferrer">${T('查阅原表', 'Source data')} ↗</a> · <a href="https://github.com/klat58688-ui/SwayBench" target="_blank" rel="noreferrer">GitHub ↗</a></p>`
-  $m.innerHTML = { lab, report, inside, live }[S.tab]()
+  $m.innerHTML = { lab, report, inside, live, robust }[S.tab]()
 }
 function openSheet(title, html) {
   $('#sheet-body').innerHTML =

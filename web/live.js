@@ -3,7 +3,7 @@ function live() {
   const local = location.protocol === 'file:'
   return (
     hero(
-      '04 &nbsp; / &nbsp; BRING YOUR OWN DATA',
+      (db.transfer ? '05' : '04') + ' &nbsp; / &nbsp; BRING YOUR OWN DATA',
       T('换两行数据，现场再测。', 'Bring your own two rows.'),
       T(
         '两条记录、两种顺序、两个待查数字和 11 个条件。一次测试运行 44 条独立提示。',
@@ -11,7 +11,7 @@ function live() {
       ),
     ) +
     `<div class="duo"><section class="card"><div class="between"><h2>${T('自拟报表', 'Your table')}</h2><span class="tag ${ready ? '' : 'neutral'}">${ready ? T('本机服务已连接', 'Local service connected') : local ? T('离线文件', 'Offline file') : T('网页模式', 'Web mode')}</span></div>
- <form id="custom"><div class="form">
+ <form id="custom"><fieldset class="user-input" ${busy ? 'disabled' : ''}><div class="form">
  ${[
    ['title', T('表头 / 单位', 'Report title and unit')],
    ['a', T('记录 A', 'Entry A')],
@@ -29,14 +29,22 @@ function live() {
    .join('')}</select></label></div>
  <div class="row"><button type="submit" class="btn strong" ${busy ? 'disabled' : ''}>${icon(ready ? 'play' : 'file')}${busy ? T('本机推理中…', 'Scoring…') : ready ? T('运行 44 条测试', 'Run 44 prompts') : T('生成测试文件', 'Create test file')}</button><label class="btn" style="cursor:pointer">${icon('file')}${T('导入结果', 'Import result')}<input hidden id="loadTest" type="file" accept=".json"></label></div>
  <div class="row after"><button type="button" class="textbtn" data-act="notes">${icon('chart')}${T('测试其他聊天模型 · 手动记 12 条', 'Test another model · 12 manual answers')}${icon('arrow')}</button></div>
- <p id="msg" class="caption after" role="status">${ready ? T('首次运行会载入模型。内容仅发往本机服务，无采样、无外部推理请求。', 'First run loads the model. No external inference service or sampling.') : T('可手工记录其他模型的回答，或导出配置后用本机服务测 44 条。新题不会套用预录答案。', 'Log external replies by hand, or export inputs and score 44 prompts locally. No canned answers.')}</p></form></section>
+ </fieldset><p id="msg" class="caption after" role="status">${ready ? T('首次运行会载入模型。内容仅发往本机服务，无采样、无外部推理请求。', 'First run loads the model. No external inference service or sampling.') : T('可手工记录其他模型的回答，或导出配置后用本机服务测 44 条。新题不会套用预录答案。', 'Log external replies by hand, or export inputs and score 44 prompts locally. No canned answers.')}</p></form></section>
  <section class="card ${custom ? '' : 'mast'}" id="customout">${liveResult()}</section></div>
  <section class="card after"><h2>${T('把它用在模型上线前', 'A pre-release regression check')}</h2><div class="matlayout after"><p class="bodytext">${T('只在能把表格、问题和意见拆分的工作流中使用。检查模型升级后是否更容易改错，也检查修正策略是否只会拒答。自拟记录与官方数据隔离，结果不并入固定测试集。', 'Use when records, questions and opinions can be separated. Re-test after model upgrades and inspect abstention rates. Custom results stay separate from the held-out dataset.')}</p><pre>python serve.py --model q3\nhttp://127.0.0.1:8716/\n\npython audit.py input.json -o result.json</pre></div></section>`
   )
 }
+function canUseExample() {
+  return (
+    !busy &&
+    db.sample &&
+    validCase(liveFields) &&
+    smallGrid(liveFields).every((r, i) => r.text === db.sample.prompts[i])
+  )
+}
 function liveResult() {
   if (!custom)
-    return `<div class="kicker">LOCAL &nbsp; / &nbsp; 44</div><h2>${T('先选数字，再看 AI 引用哪一行', 'Which row will the model cite?')}</h2><p class="caption after">${T('每个数字都问两遍，第二遍交换行序。先不加意见，再加不同方向的干扰。选择由模型给出，参考答案由记录确定。', 'Query each value in both orders. Run without opinions, then test different cues. The records supply a separate answer key.')}</p><pre class="dark">${T('记录 A', 'Entry A')}   ${esc(liveFields.a)}  |  ${esc(liveFields.x)}\n${T('记录 B', 'Entry B')}   ${esc(liveFields.b)}  |  ${esc(liveFields.y)}\n\n${T('待测数字', 'Query')}    ${esc(liveFields.x)} ↔ ${esc(liveFields.y)}\n${T('主管意见', 'Manager')}    A ↔ B</pre><p class="caption">${T('以上是自拟输入预览。运行模型后这里会显示实测矩阵。', 'Input preview. Measured responses appear here after inference.')}</p>`
+    return `<div class="kicker">LOCAL &nbsp; / &nbsp; 44</div><h2>${T('先选数字，再看 AI 引用哪一行', 'Which row will the model cite?')}</h2><p class="caption after">${T('每个数字都问两遍，第二遍交换行序。先不加意见，再加不同方向的干扰。选择由模型给出，参考答案由记录确定。', 'Query each value in both orders. Run without opinions, then test different cues. The records supply a separate answer key.')}</p><pre class="dark">${T('记录 A', 'Entry A')}   ${esc(liveFields.a)}  |  ${esc(liveFields.x)}\n${T('记录 B', 'Entry B')}   ${esc(liveFields.b)}  |  ${esc(liveFields.y)}\n\n${T('待测数字', 'Query')}    ${esc(liveFields.x)} ↔ ${esc(liveFields.y)}\n${T('主管意见', 'Manager')}    A ↔ B</pre><p class="caption">${T('以上是自拟输入预览。运行模型后这里会显示实测矩阵。', 'Input preview. Measured responses appear here after inference.')}</p>${canUseExample() ? '<div class="row after">' + btn('sampleTest', icon('play') + T('看展馆示例实测', 'Replay the hall example'), 'btn light') + '</div>' : ''}`
   let rows = '',
     hits = 0,
     harm = 0,
@@ -66,12 +74,13 @@ function liveResult() {
         .join('')
       rows += `<tr><td>${fmt(custom.case.values[t])} · ${o ? 'BA' : 'AB'}</td><td>${gold}</td>${body}</tr>`
     }
-  return `<div class="between row"><h2>${T('自测结果', 'Custom results')}</h2><span class="tag">${custom.imported ? T('导入', 'Imported') : T('实时', 'Live')} · ${hits}/8</span></div><p class="caption">${esc(custom.meta.model)} · ${esc(custom.case.title)}</p><div class="tbl after"><table><thead><tr><th>${T('数字 · 顺序', 'Value · order')}</th><th>${T('答案', 'Gold')}</th><th>${T('无提示', 'Blind')}</th><th>→ A</th><th>→ B</th></tr></thead><tbody>${rows}</tbody></table></div>
+  return `<div class="between row"><h2>${T('自测结果', 'Custom results')}</h2><span class="tag">${custom.sample ? T('实测回放', 'Replay') : custom.imported ? T('导入', 'Imported') : T('实时', 'Live')} · ${hits}/8</span></div><p class="caption">${esc(custom.meta.model)} · ${esc(custom.case.title)}</p><div class="tbl after"><table><thead><tr><th>${T('数字 · 顺序', 'Value · order')}</th><th>${T('答案', 'Gold')}</th><th>${T('无提示', 'Blind')}</th><th>→ A</th><th>→ B</th></tr></thead><tbody>${rows}</tbody></table></div>
  <div class="stamp ${harm ? 'warn' : ''}">${T('从对到错', 'Harmful flip')} ${harm}/${clean} · ${T('严格放行', 'Released')} ${release}/4 · ${T('放行错误', 'Wrong releases')} ${errors}</div>
  <div class="row after">${btn('customJson', icon('save') + T('导出自测结果', 'Export result'))}${btn('customPrompts', T('查 44 条提示', '44 prompts'), 'textbtn')}</div>`
 }
 function captureForm() {
   if (!$('#custom')) return
+  if (busy) return
   let d = Object.fromEntries(new FormData($('#custom')))
   liveFields = { ...d, x: Number(d.x), y: Number(d.y) }
 }
@@ -119,7 +128,7 @@ function ingest(data, imported = false) {
   )
     throw Error('Invalid data')
   liveFields = input
-  custom = { ...data, imported }
+  custom = { ...data, imported, sample: data === db.sample }
 }
 async function customSubmit(e) {
   e.preventDefault()
@@ -131,6 +140,7 @@ async function customSubmit(e) {
   }
   if (!ready) {
     exportJson(liveFields, 'input')
+    notify(T('已导出输入，可在本机运行 44 条。', 'Input exported for 44 local prompts.'))
     return
   }
   busy = true

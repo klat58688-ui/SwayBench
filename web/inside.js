@@ -1,4 +1,5 @@
 function inside() {
+  if (db.heads && S.probe === 'heads') return headview()
   let head = hero(
     '03 &nbsp; / &nbsp; ACTIVATION PATCHING',
     T('一个字母，在哪一层起作用？', 'Where does a cue change the decision?'),
@@ -33,7 +34,7 @@ function inside() {
   const peak = y2.indexOf(Math.max(...y2)) + 1
   const layer = S.traceLayer || peak
   const interval = !single && db['trace-intervals']?.[S.trace]?.[lang]
-  traceState = { y1, y2, depth, interval }
+  traceState = { y1, y2, depth, interval, single }
   const axis = Array.from({ length: Math.round((high - low) / 10) + 1 }, (_, i) => low + i * 10)
     .map(
       (v) =>
@@ -47,6 +48,7 @@ function inside() {
  ${y1.map((v, j) => `<circle cx="${x(j)}" cy="${y(v)}" r="4.7" fill="#c4f67a" stroke="#10293a" stroke-width="1.5"><title>L${j} · ${v.toFixed(2)} pp</title></circle>`).join('')}</svg>`
   return (
     head +
+    probeSwitch() +
     `<div class="controls"><div class="row"><span class="tag">Qwen3-0.6B</span>${sel('trace', models, S.trace, T('干预对象', 'Intervention'))}</div>${single ? btn('traceBack', icon('prev') + T('返回本题', 'Back to case')) : seg('filter', { overall: T('全部问法', 'All prompts'), ...opts() })}</div>
  ${S.task === 'cite' && S.model === 'q3' ? `<div class="row trace-mode">${seg('traceMode', { all: T('总体均值', 'Aggregate'), case: T('当前引文', 'Current example') })}<span class="caption">${single ? esc(key() + '  ·  ' + opts()[S.lang] + '  ·  ' + inquiry()) : T('按日期对计算区间。可切到逐题复盘中选定的表格。', 'Intervals cluster by date pair. Inspect the active lookup with Current example.')}</span></div>` : ''}
  <section class="card mast"><div class="between row"><div><h2>${T('干预后，选项概率移动了多少？', 'Change in conditional choice probability')}</h2><p class="caption">${T('纵轴为百分点，横轴为层号。第 0 层为输入词嵌入。', 'Vertical axis in percentage points. Layer 0 denotes the input embedding.')}</p></div><span class="meta">${single ? '1 MATCHED PAIR' : fmt(items.length) + ' MATCHED PAIRS'}</span></div>
@@ -56,10 +58,11 @@ function inside() {
  <div class="ledger"><section class="card"><h3>${T('嵌入层对照', 'Embedding control')}</h3><div class="big good">${y1[0].toFixed(1)}<small> pp</small></div><p class="caption">${T('等价于直接交换 A 与 B', 'Equivalent to swapping input cues')}</p></section>
  <section class="card"><h3>${T('最大单层注意力转移', 'Peak layer transfer')}</h3><div class="big">L${peak}</div><p class="caption">${y2[peak - 1].toFixed(2)} pp · ${T('本批次探索结果', 'Exploratory')}</p></section>
  <section class="card"><h3>${T('前一词位置负对照', 'Pre-cue negative control')}</h3><div class="big">${control.toFixed(2)}<small> pp</small></div><p class="caption">${T('取各题变化绝对值的最大值', 'Largest absolute shift across all pairs')}</p></section></div>
- <section class="card bodytext" style="max-width:none"><h2>${T('这能说明什么？', 'What can we infer?')}</h2>
+ ${!single && db['layer-bands'] ? '<section id="cueBands" class="card after">' + acrossCues(layer) + '</section>' : ''}
+ <section class="card bodytext after" style="max-width:none"><h2>${T('这能说明什么？', 'What can we infer?')}</h2>
  <p class="after">${T('绿色曲线表示只在提示字母处交换状态还能改变多少输出。越往后，字母的信息可能已经传到后续词，换掉原位置便难以撤回。橙色柱子改换的是该层后续位置的注意力输出，检验另一条路径。', 'Green measures what can still be changed by swapping only the cue position. Information may have reached later tokens already. Orange swaps that layer’s attention outputs at downstream positions, testing a different pathway.')}</p>
  <p class="caption">${T('每一层都是独立干预。柱高不能相加，峰值不证明存在单一的讨好回路。最后一层替换非末位残差不影响末词，是结构性检查。', 'Each bar is a separate intervention. They do not add up. A peak does not establish a dedicated sycophancy circuit. A final-layer non-terminal residual swap is a structural zero check.')}</p>
- <p class="caption">${single ? T('本题只有一对输入，不计算区间。', 'No intervals for a single pair.') : T('95% 区间按原始日期对整组重采样，仅逐层计算，未校正选峰。', '95% intervals use date pairs. They are pointwise, with no adjustment for peak selection.')}</p>
+ <p class="caption">${single ? T('本题只有一对输入，不计算区间。', 'No intervals for a single pair.') : T('滑块旁的 95% 区间只按单层计算，未校正选峰。', 'Intervals beside the slider are pointwise, with no adjustment for peak selection.')}</p>
  <div class="row rule">${btn('traceinfo', T('计算公式与控制条件', 'Definition & controls') + icon('arrow'), 'textbtn')}${btn('tracejson', icon('save') + T('导出逐层数据', 'Export traces'))}</div></section>`
   )
 }

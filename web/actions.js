@@ -43,6 +43,8 @@ function findFailure() {
 function applySetting(k, v) {
   if (['trace', 'filter', 'traceMode', 'model', 'task'].includes(k)) S.traceLayer = 0
   if (['task', 'model'].includes(k) || (k === 'tab' && v !== 'inside')) S.traceMode = 'all'
+  if (['auxModel', 'auxFilter', 'decType', 'extension'].includes(k)) S.auxCase = ''
+  if (k === 'headAxis') S.headCell = ''
   captureForm()
   S[k] = v
   if (k === 'tab') window.scrollTo(0, 0)
@@ -84,10 +86,17 @@ document.addEventListener('click', (e) => {
   captureForm()
   if (a === 'close') return dlg.close()
   if (a.startsWith('note')) return noteAction(a)
+  if (a === 'copyReplay') return copyEvidenceLink()
   if (a === 'proof') return proof()
   if (a === 'method') return methodology()
   if (a === 'traceCase') {
-    Object.assign(S, { tab: 'inside', trace: S.factor, traceMode: 'case', traceLayer: 0 })
+    Object.assign(S, {
+      tab: 'inside',
+      probe: 'layers',
+      trace: S.factor,
+      traceMode: 'case',
+      traceLayer: 0,
+    })
     window.scrollTo(0, 0)
     return frame()
   }
@@ -96,12 +105,38 @@ document.addEventListener('click', (e) => {
     window.scrollTo(0, 0)
     return frame()
   }
+  if (a === 'probeData') return exportJson(db.heads, 'head-interventions')
+  if (a === 'probeInfo') return probeInfo()
+  if (a === 'extensionData')
+    return exportJson(
+      {
+        ...db.transfer[S.auxModel][S.extension],
+        credit: db.notice,
+        rowFields: [
+          'id',
+          'language',
+          'query',
+          'order',
+          S.extension === 'decode' ? 'generations' : 'A-minus-B',
+        ],
+      },
+      S.extension + '-' + S.auxModel,
+    )
+  if (a === 'extensionInfo') return extraInfo()
+  if (a.startsWith('head-')) return showCell(a.slice(5))
   if (a === 'traceinfo') return traceinfo()
   if (a === 'gate') return gateView()
   if (a === 'examples') return examples()
   if (a === 'failcase') return findFailure()
   if (a === 'save') return exportJson(evidence(), key())
+  if (a === 'exportBands') return exportJson(db['layer-bands'], 'layer-bands')
   if (a === 'tracejson') return exportJson(db.traces[S.trace], 'trace-' + S.trace)
+  if (a === 'sampleTest' && canUseExample()) {
+    ingest(db.sample, true)
+    frame()
+    if (window.innerWidth < 921) $('#customout').scrollIntoView({ block: 'start', behavior: 'smooth' })
+    return
+  }
   if (a === 'customJson') return exportJson(custom, 'custom-result')
   if (a === 'customPrompts')
     return openSheet(
@@ -191,9 +226,12 @@ document.addEventListener('keydown', (e) => {
     applySetting('vote', e.key === '0' ? '' : e.key.toUpperCase())
 })
 if (params.get('view') in tabs() && Object.hasOwn(tabs(), params.get('view'))) S.tab = params.get('view')
-if (params.has('neutral')) S.vote = ''
-if (params.get('lang') && Object.hasOwn(opts(), params.get('lang'))) S.lang = params.get('lang')
-if (Object.hasOwn(db.models, params.get('model'))) S.model = params.get('model')
+readReplayLink(params)
+if (db.transfer) {
+  if (Object.hasOwn(db.transfer, S.model)) S.auxModel = S.model
+  if (['factorial', 'policy', 'decode'].includes(params.get('test'))) S.extension = params.get('test')
+}
+if (db.heads && params.get('probe') === 'heads') S.probe = 'heads'
 frame()
 if (['localhost', '127.0.0.1'].includes(location.hostname)) {
   fetch('/status', { cache: 'no-cache' })
