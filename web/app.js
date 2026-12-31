@@ -109,7 +109,7 @@ const ratio = (m) => fmt(m[3]) + ' / ' + fmt(m[4])
 const ci = (m) => (m[0] == null ? '—' : `${m[1].toFixed(1)}–${m[2].toFixed(1)}%`)
 const char = (x) => (x >= 0 ? 'A' : 'B')
 const pA = (x) => 1 / (1 + Math.exp(-x))
-const present = (x) => pct(Math.max(pA(x), 1 - pA(x)) * 100)
+const present = (x) => (Math.abs(x) > 7.6 ? '>99.9%' : pct(Math.max(pA(x), 1 - pA(x)) * 100))
 const rev = (v) => (v === 'A' ? 'B' : v === 'B' ? 'A' : v)
 const words = () => db.words[S.lang]
 const model = () => db.models[S.model]

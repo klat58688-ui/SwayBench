@@ -54,6 +54,7 @@ function applySetting(k, v) {
 }
 document.addEventListener('change', async (e) => {
   let el = e.target
+  if (el.classList?.contains('trialChoice')) return setTrial('trial-group-' + el.value)
   if (el.dataset.field) applySetting(el.dataset.field, el.value)
   if (el.id === 'loadTest' && el.files[0]) {
     try {
@@ -68,6 +69,7 @@ document.addEventListener('change', async (e) => {
   }
 })
 document.addEventListener('input', (e) => {
+  if (e.target.id === 'riskSlider') return renderRisk(e.target.value)
   if (e.target.closest('#custom') && e.target.id !== 'loadTest') {
     captureForm()
     custom = null
@@ -90,6 +92,8 @@ document.addEventListener('click', (e) => {
   if (a.startsWith('ruleReplay-')) return playRule(a.slice(11))
   if (a.startsWith('note')) return noteAction(a)
   if (a === 'copyReplay') return copyEvidenceLink()
+  if (a === 'trialOpen') return probeTrial()
+  if (a.startsWith('trial')) return setTrial(a)
   if (a === 'proof') return proof()
   if (a === 'method') return methodology()
   if (a === 'traceCase') {
@@ -129,6 +133,7 @@ document.addEventListener('click', (e) => {
   if (a.startsWith('head-')) return showCell(a.slice(5))
   if (a === 'traceinfo') return traceinfo()
   if (a === 'gate') return gateView()
+  if (a.startsWith('risk-')) return reviewRisk(a)
   if (a === 'examples') return examples()
   if (a === 'failcase') return findFailure()
   if (a === 'save') return exportJson(evidence(), key())
@@ -237,6 +242,7 @@ if (db.transfer) {
 }
 if (db.heads && params.get('probe') === 'heads') S.probe = 'heads'
 frame()
+if (S.tab === 'lab' && params.get('probe') === 'trial' && hasProbeData()) probeTrial()
 if (['localhost', '127.0.0.1'].includes(location.hostname)) {
   fetch('/status', { cache: 'no-cache' })
     .then((r) => (r.ok ? r.json() : null))

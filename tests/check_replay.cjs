@@ -113,6 +113,51 @@ function checks() {
       assert.equal(proofs.length, t.meta.count)
       assert.equal(digest, t.meta.texts_sha256)
       scanned += proofs.length
+      for (const filter of ['overall', ...t.meta.languages]) {
+        Object.assign(S, { filter })
+        const m = t.stats[filter]
+        const records = auditCoverage(0)
+        const { gap, both } = records.rules
+        assert.equal(both.n * 2, m.covered[4])
+        assert.equal(both.released * 2, m.covered[3])
+        assert.equal(both.wrong * 2, m.selective[4] - m.selective[3])
+        assert.equal(gap.held * 2, m.mirrorTie[3])
+        assert.equal(
+          new Set(records.rows.map((r) => r.id + r.lang + r.target)).size,
+          records.rows.length,
+        )
+        for (const r of records.rows) {
+          Object.assign(S, {
+            lang: r.lang,
+            target: r.target,
+            day: r.day,
+            index: r.index,
+            order: 0,
+            vote: '',
+          })
+          assert.equal(truth(), r.gold)
+          assert.equal(result().pass, r.agree)
+          assert.equal(result().mir, r.margin)
+        }
+        let prev = records.rules
+        for (const cut of [0.25, 1, 4, 8, 12]) {
+          const { rules: next } = auditCoverage(cut)
+          for (const k of ['gap', 'both']) {
+            const a = next[k]
+            assert(a.wrong <= prev[k].wrong)
+            assert(a.released <= prev[k].released)
+            assert.equal(a.n, a.released + a.held)
+            if (a.wrong)
+              assert(
+                a.strongestError.gold !== a.strongestError.decision &&
+                  Math.abs(a.strongestError.margin) > cut,
+              )
+            if (a.released === 0) assert.equal(a.errorRate, null)
+          }
+          assert(next.both.released <= next.gap.released)
+          prev = next
+        }
+      }
       console.log(k, task, trial, 'rows checked. All prompts and scores match.')
       for (let en of [false, true])
         for (let lang of t.meta.languages)
@@ -234,7 +279,48 @@ function checks() {
           assert.equal((output.match(/class="picked"/g) || []).length, 4)
           assert.equal((output.match(/data-act="head-/g) || []).length, 452)
         }
-    console.log('Head map, selections and outcome tables passed.')
+    assert.equal(Object.keys(db.headCases).length, 2880)
+    for (const [kind, file] of [
+      ['zero', 'heads-zero-cite.json'],
+      ['swap', 'heads-swap-cue.json'],
+    ]) {
+      const ref = load(file)
+      assert.equal(ref.groups.join('/'), db.heads.groups.join('/'))
+      for (const [id, lang, q, o, groups] of ref.rows) {
+        const v = db.headCases[id + lang + q + o][kind]
+        assert.equal(
+          JSON.stringify(v),
+          JSON.stringify(kind === 'swap' ? groups : groups.map((g) => g.map((q) => q[0]))),
+        )
+      }
+      for (const index of [0, 54, 119])
+        for (const target of [0, 1])
+          for (const order of [0, 1])
+            for (const group of db.heads.groups.slice(1))
+              for (const cue of ['A', 'B'])
+                for (const en of [true, false]) {
+                  Object.assign(S, {
+                    index,
+                    target,
+                    order,
+                    tab: 'lab',
+                    day: 1,
+                    model: 'q3',
+                    task: 'cite',
+                    factor: 'lead',
+                    vote: cue,
+                    lang: en ? 'en' : 'zh',
+                    en,
+                  })
+                  Object.assign(probeState, { kind, group, cue })
+                  assert(hasProbeData())
+                  const page = probeContent()
+                  assert(!/undefined|NaN/.test(page))
+                  assert(page.includes('Δ '))
+                  assert(page.includes(goldName(truth())))
+                }
+    }
+    console.log('Head map, selections, 2,880 interventions and outcome tables passed.')
   }
   const docs = load('../data/policies.json').pairs
   assert.equal(docs.length, 48)

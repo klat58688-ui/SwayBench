@@ -19,13 +19,13 @@ function probeInfo() {
 function chosenHeads() {
   return db.heads.dev.groups[S.headAxis === 'cue' ? 'cue4' : 'evidence4']
 }
+const f3Head = (v) => v.toFixed(3).replace('-0.000', '0.000')
 function headReadout(cell) {
   const [l, h] = cell.split('-').map(Number),
     dev = db.heads.dev
   const q = dev.utility[l - 1][h],
     e = dev.evidenceUtility[l - 1][h]
-  const line = (label, value) =>
-    `<div class="spread"><span>${label}</span><b>${value.toFixed(3)}</b></div>`
+  const line = (label, value) => `<div class="spread"><span>${label}</span><b>${f3Head(value)}</b></div>`
   const list = chosenHeads()
   return `<div class="kicker">01 &nbsp; / &nbsp; DEVELOPMENT</div><h2>${T('四个候选头', 'Four candidates')}</h2><div class="heads-list">${list.map(([l, h]) => btn('head-' + l + '-' + h, headTitle([l, h]), 'btn mono' + (cell === l + '-' + h ? ' strong' : ''))).join('')}</div>
  <div class="rule"><div class="big mono">${headTitle([l, h])}</div>
@@ -78,7 +78,7 @@ function headmap(dev) {
         loc = l + '-' + h
       const color = v > 0 ? '196,246,122' : '255,150,120'
       const opacity = (0.045 + 0.955 * Math.sqrt(Math.abs(v) / max)).toFixed(3)
-      const a = headTitle([l, h]) + ' · ' + v.toFixed(3)
+      const a = headTitle([l, h]) + ' · ' + f3Head(v)
       vals.push(
         `<button type="button" title="${a}" aria-label="${a}" data-act="head-${loc}" aria-pressed="${cell === loc}" tabindex="${cell === loc ? '0' : '-1'}" class="${picked.includes(loc) ? 'picked' : ''}" style="background:rgba(${color},${opacity})"></button>`,
       )

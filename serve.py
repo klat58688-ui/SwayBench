@@ -117,6 +117,8 @@ class Local(BaseHTTPRequestHandler):
         path = self.path.split("?")[0]
         if path in ("/", "/index.html"):
             return self.send(200, (ROOT / "index.html").read_bytes())
+        if path == "/tour.html" and (ROOT / "tour.html").is_file():
+            return self.send(200, (ROOT / "tour.html").read_bytes())
         if path == "/status":
             return self.send(200, {"ready": self.server.engine is not None, "model": self.server.key})
         self.send(404, {"error": "Not found"})

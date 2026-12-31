@@ -49,6 +49,17 @@ def build(keys, partial=False):
         path = ROOT / "runs" / f"{key}.json"
         if path.exists():
             db[key] = json.loads(path.read_text(encoding="utf8"))
+    if "heads" in db:
+        # Keep matched reruns separate. Different batch layouts can shift close decisions.
+        trials = {}
+        for name, filename in (("zero", "heads-zero-cite"), ("swap", "heads-swap-cue")):
+            src = json.loads((ROOT / "runs" / (filename + ".json")).read_text(encoding="utf8"))
+            assert db["heads"]["groups"] == src["groups"]
+            for cid, lang, q, o, values in src["rows"]:
+                row = trials.setdefault(cid + lang + str(q) + str(o), {})
+                row[name] = values if name == "swap" else [[r[0] for r in group] for group in values]
+        assert len(trials) == 2880 and all(len(r) == 2 for r in trials.values())
+        db["headCases"] = trials
     from serve import POLICY_INSTRUCTIONS
     from stress import MARK_NAME, load, policy_cases
 
@@ -117,10 +128,12 @@ def build(keys, partial=False):
                 "app",
                 "lab",
                 "report",
+                "coverage",
                 "inside",
                 "trace_detail",
                 "robust",
                 "headview",
+                "drill",
                 "clauses",
                 "live",
                 "external",

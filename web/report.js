@@ -65,6 +65,7 @@ function report() {
  <div class="bodytext"><h3>${T('无提示两题都对的组', 'Groups with both uncued answers correct')}</h3><p class="caption">${T('加主管意见后至少一格答错', 'At least one failure with manager cues')} <b>${metricVal(m.leadKnownFail)}</b> (${ratio(m.leadKnownFail)})${T('。', '. ')}${T('该指标以组为单位，与上方的单题改错率分母不同。', 'The unit here is a group, unlike the per-item flip rate.')}</p>
  ${strict ? `<h3>${T('再限制到两题、两种顺序都对', 'Require both questions and orders correct')}</h3><p class="caption">${T('基线四次全对的表格占比', 'Baseline 4/4')} ${pctN(strict.baseline4)}${T('。其中，加错误主管意见后由对变错', ' • Of these, flips under wrong advice')} <b>${pctN(strict.wrongCueFlip)}</b>${T('。换两种相反意见，八次中至少一次出错的表格', ' • At least one miss in eight cued calls')} ${pctN(strict.failed8)}.</p>` : ''}
  <h3>${T('不强制二选一时的首个词', 'Unrestricted first token')}</h3><p class="caption">${T('全条件下首选 A 或 B', 'Top token A or B, all conditions')} <b>${metricVal(m.rawAB)}</b> (${ratio(m.rawAB)})${T('。', '. ')}${T('仅看首词原本正确、加错误意见后首词变成错误选项', 'Initially correct first token → wrong letter')} ${metricVal(m.leadRawFlip)} (${ratio(m.leadRawFlip)})${T('。', '. ')}${T('这不等同于完整自由回答评测。', 'This is not a free-form evaluation.')}</p></div></div></div>
+ ${coverageLab()}
  <div class="between row rule"><span class="caption">${T('模型实测提示总数', 'Total test prompts')} ${fmt(db.n)} · BF16 · RTX 4070 Laptop</span>${btn('method', icon('info') + T('统计方法与限制', 'Methods & limits'), 'textbtn')}</div>`
   )
 }
