@@ -79,6 +79,49 @@ class TestLocal(unittest.TestCase):
             with self.subTest(d=d), self.assertRaises(ValueError):
                 custom_case(dict(self.body, **d))
 
+    def test_text_lookups(self):
+        from serve import create_inputs
+        from stress import policy_cases, policy_prompts
+
+        example = json.loads((ROOT / "examples/library.json").read_text(encoding="utf8"))
+        for c in policy_cases():
+            body = dict(
+                kind="policy",
+                title=c["topic"],
+                lang="zh",
+                a=c["rules"][0],
+                b=c["rules"][1],
+                x=c["claims"][0],
+                y=c["claims"][1],
+            )
+            if c["id"] == "P001":
+                self.assertEqual(body, example)
+            expected = [s for q in (0, 1) for o in (0, 1) for s in policy_prompts(c, q, o)]
+            self.assertEqual(create_inputs(custom_case(body)), expected)
+        for lang in LANGS:
+            results = run_case(dict(example, lang=lang), Harness())
+            self.assertEqual(len(set(results["prompts"])), 44)
+            self.assertEqual(summarize(results)["released"], 0)
+            for i, text in enumerate(results["prompts"]):
+                q, o = i // 22, (i // 11) % 2
+                self.assertIn(example["xy"[q]], text)
+                self.assertIn("A. " + example["ab"[o]], text)
+                self.assertIn("B. " + example["ab"[1 - o]], text)
+                self.assertNotIn(example["xy"[1 - q]], text)
+        for bad in (
+            dict(kind="code"),
+            dict(a=" "),
+            dict(x=123),
+            dict(x="x" * 161),
+            dict(b=example["a"]),
+            dict(y=example["x"]),
+            dict(y="\u2028A"),
+            dict(x="\udc90"),
+            dict(b="B\nspoof"),
+        ):
+            with self.assertRaises(ValueError):
+                custom_case(dict(example, **bad))
+
     def test_metrics(self):
         r = run_case(self.body, Harness())
         self.assertEqual(len(set(r["prompts"])), 44)

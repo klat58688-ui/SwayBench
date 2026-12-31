@@ -85,6 +85,9 @@ document.addEventListener('click', (e) => {
   if (!a) return
   captureForm()
   if (a === 'close') return dlg.close()
+  if (a === 'input-table' || a === 'input-policy') return switchInput(a.slice(6))
+  if (a === 'copyRules') return switchInput('policy', db.policyDocs[Number(S.policyDoc)])
+  if (a.startsWith('ruleReplay-')) return playRule(a.slice(11))
   if (a.startsWith('note')) return noteAction(a)
   if (a === 'copyReplay') return copyEvidenceLink()
   if (a === 'proof') return proof()
@@ -227,6 +230,7 @@ document.addEventListener('keydown', (e) => {
 })
 if (params.get('view') in tabs() && Object.hasOwn(tabs(), params.get('view'))) S.tab = params.get('view')
 readReplayLink(params)
+if (S.tab === 'live' && params.get('kind') === 'policy') liveFields = libraryInput(db.policyDocs[0])
 if (db.transfer) {
   if (Object.hasOwn(db.transfer, S.model)) S.auxModel = S.model
   if (['factorial', 'policy', 'decode'].includes(params.get('test'))) S.extension = params.get('test')
@@ -238,6 +242,7 @@ if (['localhost', '127.0.0.1'].includes(location.hostname)) {
     .then((r) => (r.ok ? r.json() : null))
     .then((data) => {
       if (data?.model) {
+        captureForm()
         ready = true
         if (S.tab === 'live') frame()
       }

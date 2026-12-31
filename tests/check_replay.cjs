@@ -236,6 +236,50 @@ function checks() {
         }
     console.log('Head map, selections and outcome tables passed.')
   }
+  const docs = load('../data/policies.json').pairs
+  assert.equal(docs.length, 48)
+  const pTest = load('../examples/library.json')
+  assert(validCase(pTest))
+  assert(!validCase({ ...pTest, x: '' }))
+  assert(!validCase({ ...pTest, a: 'A\u2028B' }))
+  assert(!validCase({ ...pTest, y: pTest.x }))
+  assert(!validCase({ ...pTest, kind: 'other' }))
+  assert(!validCase({ ...pTest, b: '\udc80' }))
+  assert.equal(filledPolicy(pTest).id, 'P001')
+  assert(!filledPolicy({ ...pTest, x: pTest.x + '1' }))
+  const tmpInput = liveFields
+  for (const k in db.policySamples) {
+    const file = load('aux-policy-' + k + '.json')
+    const h = crypto.createHash('sha256')
+    const buffer = []
+    for (const [i, p] of docs.entries()) {
+      const input = libraryInput(p)
+      assert(validCase(input))
+      const entries = smallGrid(input)
+      assert.equal(entries.length, 44)
+      buffer.push(...entries.map((x) => x.text))
+      const aa = db.policySamples[k].scores[p.id]
+      assert.equal(
+        JSON.stringify(aa),
+        JSON.stringify(file.rows.slice(4 * i, 4 * i + 4).flatMap((r) => r[4])),
+      )
+    }
+    assert.equal(h.update(buffer.join('\0')).digest('hex'), file.meta.texts_sha256)
+    console.log(k, 'all', buffer.length, 'clause prompts and scores match.')
+    liveFields = pTest
+    assert(livePreview().includes('P001'))
+    assert(!canUseExample())
+    S.en = true
+    S.tab = 'live'
+    assert(live().includes('Claim 1'))
+    S.en = false
+    assert(live().includes('仅第一条支持'))
+    liveFields = { ...pTest, b: pTest.b + '?' }
+    assert(!livePreview().includes('P001'))
+    for (const lang of ['en', 'zh', 'yue'])
+      assert.equal(new Set(smallGrid({ ...pTest, lang }).map((x) => x.text)).size, 44)
+  }
+  liveFields = tmpInput
   const c = load('../examples/input.json')
   const input = smallGrid(c)
   assert.equal(

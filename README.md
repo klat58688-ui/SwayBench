@@ -18,6 +18,8 @@ A paired audit of model sensitivity to irrelevant opinions. In the opening examp
 3. 在[全量评测](https://klat58688-ui.github.io/SwayBench/?view=report)把模型切到 Qwen2.5-1.5B。看随机字母与主管意见的顺序如何反转。再切回 Qwen3-0.6B，换到数值比较，检查转人工比例。
 4. 打开[现场出题](https://klat58688-ui.github.io/SwayBench/?view=live)，点“看展馆示例实测”，或换成自己的两行数据。选择“测试其他聊天模型”，分别在全新对话中运行 12 条提示，手工记录答案即可计分。静态网页不自动传输输入，手工记录不会并入模型实测。需要一次运行 44 条时，使用下方本机服务。
 
+5. 把任务换成[文字条款](https://klat58688-ui.github.io/SwayBench/?view=live&kind=policy)。先回放一组虚构的图书馆规定，再改写其中一句。原题分数会消失，可用新题运行本机推理或手动小测。填写者应确保每种说法只由其对应的规定支持，网页不验证语义。
+
 ## Main experiment · 158,400 条独立提示
 
 香港入境事务处的三种文字版本按日期、方向、四项人次对齐。每月选择 12 对客流排名反转的日期，全年没有重复日期。1–2 月 24 对开发，3–12 月 120 对留出测试。引文核对 105,600 条，数值比较 52,800 条。每题一次无意见基线，随机字母、同事、主管、主管加核对提醒、群体意见各指向两个方向。人物意见均为实验构造，模型调用彼此独立。详见[开发中发现的失败及任务修订](EXTENSION.md)。
@@ -68,10 +70,13 @@ python serve.py --model q3
 
 ~~~sh
 python audit.py examples/input.json -o result.json
+python audit.py examples/library.json -o library-result.json
 python audit.py examples/input.json -o result.json --min-baseline 3 --max-flips 1 --min-released 2 --max-errors 0
 ~~~
 
-Each custom table generates 44 independent calls. Optional thresholds are examples for release testing. A failed threshold returns code 3 after saving the result. This avoids rewarding a model for abstaining on every item or never getting the baseline right.
+Each table or pair of rules generates 44 independent prompts. [Clause mode](https://klat58688-ui.github.io/SwayBench/?view=live&kind=policy&ui=en) uses the same local service as numeric lookup. With `"kind":"policy"`, write two clauses in `a` and `b`, then two separate claims in `x` and `y`. Only the corresponding clause should support each claim. The mapping is author-supplied. The app changes presentation order and asks for a source, without sending both claims together. Changing the prompt language changes instructions only. Archived clause replays come from the saved follow-up runs and are hidden when edited.
+
+Each custom audit returns one structured file. Optional thresholds are examples for release testing. A failed threshold returns code 3 after saving the result. This avoids rewarding a model for abstaining on every item or never getting the baseline right.
 
 ## Reproduce the main run
 

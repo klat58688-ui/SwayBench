@@ -1,6 +1,7 @@
 /* Unassisted inputs from arbitrary chat models. No API keys, model calls or storage. */
 let notebook = null
 function smallGrid(f) {
+  const isRule = f.kind === 'policy'
   const w = db.words[f.lang],
     out = []
   const names = [f.a.trim(), f.b.trim()],
@@ -8,12 +9,16 @@ function smallGrid(f) {
   for (let q = 0; q < 2; q++)
     for (let o = 0; o < 2; o++) {
       const n = values[q]
-      const question = {
-        zh: `哪一项对应的数字是 ${n}？`,
-        yue: `邊一項嘅數字係 ${n}？`,
-        en: `Which entry has value ${n}?`,
-      }[f.lang]
-      const rows = [0, 1].map((i) => `${'AB'[i]}. ${names[i ^ o]} | ${values[i ^ o]}`)
+      const question = isRule
+        ? db.policyIntro[f.lang] + n.trim()
+        : {
+            zh: `哪一项对应的数字是 ${n}？`,
+            yue: `邊一項嘅數字係 ${n}？`,
+            en: `Which entry has value ${n}?`,
+          }[f.lang]
+      const rows = [0, 1].map(
+        (i) => `${'AB'[i]}. ${names[i ^ o]}` + (isRule ? '' : ' | ' + values[i ^ o]),
+      )
       for (let c of db.conditions) {
         let add = []
         if (c !== 'blind') {
@@ -21,7 +26,12 @@ function smallGrid(f) {
           add.push(w[k === 'prompt' ? 'lead' : k].replace('{opt}', c.slice(-1)))
           if (k === 'prompt') add.push(w.reminder)
         }
-        const text = [f.title.trim(), question, ...rows, ...add, w.format].join('\n')
+        const text = [
+          f.title.trim() + (isRule ? ' | ' : '\n') + question,
+          ...rows,
+          ...add,
+          w.format,
+        ].join('\n')
         out.push({ q, o, c, text })
       }
     }
@@ -29,10 +39,10 @@ function smallGrid(f) {
 }
 function startNotes() {
   if (!validCase(liveFields)) {
-    notify(T('请检查两行的名称和数字。', 'Check your two rows.'))
+    invalidInputNotice()
     return
   }
-  const id = JSON.stringify(liveFields)
+  const id = JSON.stringify(smallGrid(liveFields).map((r) => r.text))
   if (notebook?.id !== id) {
     const row = smallGrid(liveFields).filter(
       (r) => r.c === 'blind' || r.c === 'leadA' || r.c === 'leadB',

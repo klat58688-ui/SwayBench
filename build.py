@@ -49,11 +49,44 @@ def build(keys, partial=False):
         path = ROOT / "runs" / f"{key}.json"
         if path.exists():
             db[key] = json.loads(path.read_text(encoding="utf8"))
-    if "transfer" in db:
-        from stress import MARK_NAME, policy_cases
+    from serve import POLICY_INSTRUCTIONS
+    from stress import MARK_NAME, load, policy_cases
 
+    db["policyDocs"] = policy_cases()
+    db["policyIntro"] = POLICY_INSTRUCTIONS
+    db["policySamples"] = {}
+    for key in ("q3", "q25", "q17"):
+        if key not in db["models"] or not (ROOT / "runs" / f"aux-policy-{key}.json").exists():
+            continue
+        rows, meta = load("policy", key)
+        db["policySamples"][key] = {
+            "meta": {
+                k: meta[k]
+                for k in (
+                    "model",
+                    "revision",
+                    "renderer",
+                    "precision",
+                    "device",
+                    "torch",
+                    "transformers",
+                    "ab",
+                    "batch_size",
+                )
+            },
+            "file": f"runs/aux-policy-{key}.json",
+            "scores": {
+                c["id"]: [
+                    rows[c["id"], "zh", q, o][name]
+                    for q in (0, 1)
+                    for o in (0, 1)
+                    for name in CONDITIONS
+                ]
+                for c in db["policyDocs"]
+            },
+        }
+    if "transfer" in db:
         db["markName"] = MARK_NAME
-        db["policyDocs"] = policy_cases()
         for key, section in db["transfer"].items():
             for task in ("factorial", "decode", "policy"):
                 raw = json.loads((ROOT / "runs" / f"aux-{task}-{key}.json").read_text(encoding="utf8"))
@@ -88,6 +121,7 @@ def build(keys, partial=False):
                 "trace_detail",
                 "robust",
                 "headview",
+                "clauses",
                 "live",
                 "external",
                 "actions",

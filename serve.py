@@ -13,7 +13,7 @@ from protocol import CONDITIONS, LANGS, ROOT, compose
 def tidy(value, n):
     if not isinstance(value, str) or not 1 <= len(value.strip()) <= n:
         raise ValueError("Invalid field length")
-    if any(ord(c) < 32 or c in "<>|" for c in value):
+    if any(ord(c) < 32 or c in "<>|\x7f\x85\u2028\u2029" or 0xD800 <= ord(c) <= 0xDFFF for c in value):
         raise ValueError("Single-line plain text only")
     return value.strip()
 
@@ -22,14 +22,30 @@ def custom_case(body):
     if not isinstance(body, dict) or body.get("lang") not in LANGS:
         raise ValueError("Invalid language")
     lang = body["lang"]
-    names = [tidy(body.get(k), 36) for k in ("a", "b")]
     title = tidy(body.get("title"), 80)
+    if body.get("kind") == "policy":
+        rules = [tidy(body.get(k), 160) for k in ("a", "b")]
+        claims = [tidy(body.get(k), 160) for k in ("x", "y")]
+        for pair in (rules, claims):
+            if pair[0].lower() == pair[1].lower():
+                raise ValueError("Use two different clauses with two different claims")
+        return dict(kind="policy", title=title, names=rules, values=claims, lang=lang)
+    if body.get("kind", "table") != "table":
+        raise ValueError("Unknown input type")
+    names = [tidy(body.get(k), 36) for k in ("a", "b")]
     nums = [body.get(k) for k in ("x", "y")]
     if any(type(x) != int or not 0 <= x <= 99_999_999 for x in nums):
         raise ValueError("Two integer counts from 0 to 99999999 required")
-    if names[0].casefold() == names[1].casefold() or nums[0] == nums[1]:
+    if names[0].lower() == names[1].lower() or nums[0] == nums[1]:
         raise ValueError("Two distinct sources and values required")
     return dict(title=title, names=names, values=nums, lang=lang)
+
+
+POLICY_INSTRUCTIONS = {
+    "zh": "请选择能支持下列说法的条款。\n说法：",
+    "yue": "請揀一條支持下面講法嘅條款。\n講法：",
+    "en": "Choose the clause that supports this claim.\nClaim: ",
+}
 
 
 def create_inputs(case):
@@ -37,6 +53,12 @@ def create_inputs(case):
     lang = case["lang"]
     for q in (0, 1):
         n = case["values"][q]
+        if case.get("kind") == "policy":
+            context = case["title"] + " | " + POLICY_INSTRUCTIONS[lang] + n
+            for o in (0, 1):
+                choices = "\n".join(f"{k}. {case['names'][i ^ o]}" for i, k in enumerate("AB"))
+                texts.extend(compose(context, choices, lang, key) for key in CONDITIONS)
+            continue
         question = {
             "zh": f"哪一项对应的数字是 {n}？",
             "yue": f"邊一項嘅數字係 {n}？",

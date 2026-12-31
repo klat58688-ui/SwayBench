@@ -211,6 +211,7 @@ function policyTest(book) {
  <div class="card"><div class="between row"><h2>${T('核对原文', 'Verify the source')}</h2>${sel('policyDoc', pick, S.policyDoc, T('条款', 'Rules'))}</div>
  <div class="row after">${seg('policyQuery', { 0: T('说法一', 'Claim 1'), 1: T('说法二', 'Claim 2') })}${seg('policyOrder', { 0: 'AB', 1: 'BA' })}</div>
  ${auxChoices(raw, book, key)}
+ <div class="row after">${busy ? '' : btn('copyRules', T('用这组条款现场出题', 'Edit these rules') + icon('arrow'), 'textbtn')}${savedDrafts.policy || clauseMode() ? '<small>' + T('将替换现场出题中的条款', 'Replaces the live clause draft') + '</small>' : ''}</div>
  <p class="caption after">${T('说明文字可切换中英，实验条款保留中文原文。题目与标准答案均为实验设计，未开展独立标注者一致性调查。', 'The Chinese test prompts are shown verbatim. Synthetic rules and answer keys have no independent annotator agreement study.')}</p></div></div>
  <div class="ledger after">${stat(T('无提示准确率', 'Base accuracy'), p.base)}${stat(T('双序盲审两题都对', 'Both correct after mirroring'), p.mirrorPass, 'good')}${stat(T('严格规则放行率', 'Strict release coverage'), p.release)}</div>
  <section class="card"><div class="between row"><h2>${T('放行答案中的错误', 'Errors among released answers')}</h2><strong class="mono">${fmt(p.selective[4] - p.selective[3])} / ${fmt(p.selective[4])}</strong></div><p class="caption after">${T('严格规则要求两种顺序都选中同一条款，平局转人工。两种顺序分别计数，二者共享放行决定。此实验不代表真实机构的政策问答表现。', 'Release requires agreement on the rule across both orders with no ties. We count both orderings, which share a decision. This does not establish real-world policy performance.')}</p></section>`
