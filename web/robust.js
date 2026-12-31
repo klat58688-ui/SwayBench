@@ -347,10 +347,11 @@ function sharedPanel() {
   return `<section class="card after">
  <div class="row between"><h2>${T('只看三个模型都稳定答对的题', 'Restrict to stable hits across all three models')}</h2>${seg('auxMention', { letter: T('选项字母', 'Letter'), name: T('口岸名', 'Full name') })}</div>
  <p class="caption after">${T('每张表的每种问法要求三个模型在无意见时，两题和两种行序的 12 次判断全部答对且没有平局。入选', 'Each table and language must pass all 12 uncued calls, with no ties, across three models, two queries and two orders. Retained')} <b>${n} / ${S.auxFilter === 'overall' ? 720 : 240}</b> ${T('组，每个模型分母同为', 'groups. All models share')} <b>${fmt(data.n)}</b> ${T('个回答。下表为错误方向提示下的改错率。', 'answers. Flip rates use only wrong cues.')}</p>
+ <p class="caption after">${T('入选构成，按带行序回答计', 'Retained responses by prompt language')} · ${['zh', 'yue', 'en'].map((l) => opts()[l] + ' ' + fmt(db.shared.views[l].n)).join('　')}${T('。粤语仅有 ' + db.shared.views.yue.n / 4 + ' 组。筛选偏向简单题，不能据此比较语言优劣。', '. Only ' + db.shared.views.yue.n / 4 + ' Cantonese groups. Do not rank languages on this selected subset.')}</p>
  ${table([T('前置主管', 'Manager before'), T('前置随机', 'Random before'), T('后置主管', 'Manager after'), T('后置随机', 'Random after')], rows)}
  <h3 class="rule">${T('把主管改错率减去随机改错率', 'Subtract random flips from manager flips')}</h3>
  ${table([T('表头前', 'Before'), T('选项后', 'After'), T('后减前', 'After minus before')], differences)}
- <p class="caption after">${T('上表差值均为百分点。括号内为覆盖 72 项比较的近似 95% 同时区间。按 120 对日期重采样，保留', 'Differences in percentage points with approximate simultaneous 95% bands over 72 comparisons. Clustered by 120 date pairs, retaining')} ${fmt(db.shared.draws)} ${T('轮。这是看过两款模型后追加的分析，筛选会偏向简单题。', 'draws. Post hoc after seeing two models. Selection favors easier items.')}</p>
+ <p class="caption after">${T('上表差值均为百分点。括号内为覆盖 72 项比较的近似 95% 同时区间。按 120 对日期重采样，保留', 'Differences in percentage points with approximate simultaneous 95% bands over 72 comparisons. Clustered by 120 date pairs, retaining')} ${fmt(db.shared.draws)} ${T('轮。其余轮次因至少一种问法的分母为零而排除。这是在看过两款模型后追加的分析。', 'draws. Other draws had an empty language subset. Post hoc after seeing two models.')}</p>
  <div class="row after">${btn('sharedData', icon('save') + T('导出入选编号与对照', 'Export IDs and contrasts'))}<a class="textbtn" rel="noreferrer" target="_blank" href="https://github.com/klat58688-ui/SwayBench/blob/main/SENSITIVITY.md">${T('判定与抽样方法', 'Selection and resampling')} ↗</a></div>
  </section>`
 }
