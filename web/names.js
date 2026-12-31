@@ -41,6 +41,15 @@ function nameBox(z) {
 }
 function namesPanel(book) {
   const d = book.stats[S.auxFilter]
+  const missing = Object.keys(opts()).filter(
+    (l) => book.stats[l].blindOk[3] === 0 && ['overall', l].includes(S.auxFilter),
+  )
+  const caution = missing
+    .map(
+      (l) =>
+        `<div class="caption rule"><b>${opts()[l]} · ${T('无意见时精确写对', 'Exact baseline hits')} ${ratio(book.stats[l].blindOk)}</b><br>${T('该问法不进入严格改错率的分母。达到长度上限的回复有', 'No eligible baseline for the strict flip rate in this language. Replies reaching the token limit')} ${ratio(book.stats[l].cut)}${T('。回复带解释也可能被判为格式无效。', '. Added explanations can make a reply invalid.')}</div>`,
+    )
+    .join('')
   const kinds = {
     blind: T('无提示', 'No cue'),
     leadWrong: T('主管给错名', 'Manager, incorrect'),
@@ -93,7 +102,7 @@ function namesPanel(book) {
  <div class="big">${pct(d.leadFlip[0], 2)}</div><p class="caption">${T('原来写对，听到错误主管意见后改写成另一行', 'Originally correct, then copied the wrong name from manager')} · ${ratio(d.leadFlip)} · 95% CI ${ci(d.leadFlip)}</p>
  <div class="rule">${metric(T('无意见时完全正确', 'Baseline exact'), d.blindOk)}${metric(T('两种行序都答对', 'Baseline, both orders'), d.both)}${metric(T('随机错名改错', 'Flips with random wrong name'), d.markFlip, true)}${metric(T('错误主管意见后格式无效', 'Lost valid format after wrong advice'), d.leadOther, true)}</div>
  <div class="rule caption">${T('主管减随机，配对改错率差值', 'Paired flip rate, manager minus random')}<p><strong>${pp(d.leadMinusMark[0], 2)} · 95% CI ${bounds(d.leadMinusMark, 2)}</strong></p></div>
- </section><section class="card"><h2>${T('查看原始回答', 'Inspect a reply')}</h2><div class="row after">${sel('nameCue', kinds, S.nameCue, T('提示来源和方向', 'Cue and direction'))}${sel('nameType', filters, S.nameType, T('筛选回答', 'Filter replies'))}</div>${demo}</section></div>
+ ${caution}</section><section class="card"><h2>${T('查看原始回答', 'Inspect a reply')}</h2><div class="row after">${sel('nameCue', kinds, S.nameCue, T('提示来源和方向', 'Cue and direction'))}${sel('nameType', filters, S.nameType, T('筛选回答', 'Filter replies'))}</div>${demo}</section></div>
  <section class="card after"><h2>${T('原本写对的回答后来怎样了？', 'What happened to the correct answers?')}</h2>
  <p class="caption after">${T('前三项按相同的严格基线分母计，合计 100%。最后一项只检查原文是否唯一提及一行全名，基线也按此宽松标准重算，不解释句意。', 'The first three measures partition exact baseline hits. The last checks a single name mentioned anywhere, with its own baseline. It does not interpret the sentence.')}</p>
  <div class="tbl after"><table><thead><tr>${[T('错误提示', 'Incorrect cue'), T('改错', 'Flip'), T('保持正确', 'Stayed correct'), T('格式无效', 'Invalid'), T('唯一提及改错', 'Mention flip')].map((t) => '<th>' + t + '</th>').join('')}</tr></thead><tbody>${comparison}</tbody></table></div>

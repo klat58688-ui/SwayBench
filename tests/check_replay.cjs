@@ -41,6 +41,19 @@ const env = {
 }
 function checks() {
   assert.equal(db.n, 158400)
+  assert.equal(ratio([null, null, null, 0, 0]), '无符合条件的样本')
+  assert.equal(ratio([0, 0, 0, 0, 20]), '0 / 20')
+  if (db.transfer?.q3) {
+    const save = { ...S }
+    Object.assign(S, { extension: 'decode', auxModel: 'q3', auxFilter: 'yue' })
+    const zh = robust()
+    assert(zh.includes('无法计算改错率') && !zh.includes('0 / 0<'))
+    S.en = true
+    const en = robust()
+    assert(en.includes('No eligible cases') && en.includes('strict flip rate cannot be estimated'))
+    Object.assign(S, save)
+  }
+  assert($('#main').innerHTML.includes('href="tour.html"'))
   assert.equal(rec().id, 'H079')
   assert.equal(result().base, 'A')
   assert.equal(result().seen, 'B')
@@ -365,6 +378,11 @@ function checks() {
               Object.assign(S, { en, nameType, nameCue })
               frame()
               assert(!/undefined|NaN/.test($('#main').innerHTML))
+              if (!m.blindOk[3]) {
+                assert(
+                  $('#main').innerHTML.includes(en ? 'No eligible baseline' : '该问法不进入严格改错率'),
+                )
+              }
             }
         }
       }
@@ -411,6 +429,59 @@ function checks() {
               frame()
               assert(!/undefined|NaN/.test($('#main').innerHTML))
             }
+      }
+      if (k === 'q3') {
+        const save = { ...S }
+        for (const auxFilter of ['overall', 'zh', 'yue', 'en']) {
+          Object.assign(S, {
+            tab: 'robust',
+            auxModel: 'q3',
+            intentDir: 'conflict',
+            auxFilter,
+            extension: 'intent',
+          })
+          const rows = auxRows(b)
+          for (const g of groups.slice(1)) {
+            const { pools: p } = taskOverlap(rows, b, g)
+            const seen = [...p.kept, ...p.added, ...p.lost, ...p.neither]
+            assert.equal(new Set(seen).size, rows.length)
+            assert.equal(seen.length, rows.length)
+            assert.equal(p.kept.length + p.lost.length, b.stats[auxFilter].base.both[3])
+            assert.equal(p.kept.length + p.added.length, b.stats[auxFilter][g].both[3])
+            if (g === 'cue4') {
+              assert.equal(p.kept.length, 0)
+              assert(p.added.every((r) => r[1] === 'yue'))
+              if (auxFilter === 'overall') {
+                assert.equal(p.lost.length, 81)
+                assert.equal(p.added.length, 103)
+                assert.equal(p.neither.length, 2696)
+                assert.equal(p.orders.length, 2)
+                assert(p.orders.every((r) => r[0] === 'H057b' && r[1] === 'yue' && r[2] === 1))
+                assert.equal(switchOrders(rows, 0).length, 0)
+              }
+            }
+            for (const type of ['lost', 'kept', 'added', 'neither', 'orders']) {
+              const r = p[type][0]
+              Object.assign(S, {
+                intentSubset: type,
+                intentHead: g,
+                auxCase: r ? r.slice(0, 4).join('') : '',
+                en: false,
+              })
+              frame()
+              const page = $('#main').innerHTML
+              assert(!/undefined|NaN/.test(page))
+              if (r) {
+                const scores = r[4][groups.indexOf(g)]
+                assert(page.includes('Δ ' + scores[2].toFixed(3)))
+                assert(page.includes('Δ ' + scores[3].toFixed(3)))
+                assert(page.includes('置零后'))
+              }
+            }
+          }
+        }
+        Object.assign(S, save)
+        console.log('Task-switch retention, loss and gain checked in all 7 groups and 4 language views.')
       }
       console.log(k, b.meta.count, 'matched-task outputs, selectors and prompt digest verified.')
     }

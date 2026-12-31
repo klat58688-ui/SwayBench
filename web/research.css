@@ -377,3 +377,105 @@
   max-width: 100%;
   text-overflow: ellipsis;
 }
+
+.matched {
+  margin-top: 16px;
+  padding: 16px 18px;
+  background: #f0f4f1;
+  border-radius: 13px;
+}
+.matched strong {
+  font-size: 16px;
+}
+.pairFilter {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin: 12px 0;
+}
+.pairFilter button {
+  display: flex;
+  align-items: baseline;
+  gap: 9px;
+  justify-content: space-between;
+  border: 1px solid #cfd9d4;
+  padding: 9px 13px;
+  font-size: 13px;
+  border-radius: 8px;
+  background: var(--white);
+}
+.pairFilter b {
+  font: 700 14px var(--mono);
+}
+.pairFilter [data-val='lost'] b {
+  color: var(--red);
+}
+.pairFilter [data-val='added'] b {
+  color: var(--green);
+}
+.pairFilter button:hover:not(:disabled) {
+  border-color: var(--green);
+}
+.pairFilter button[aria-pressed='true'] {
+  background: var(--navy);
+  border-color: var(--navy);
+  color: white;
+}
+.pairFilter button[aria-pressed='true'] b {
+  color: var(--lime);
+}
+.pairFilter button:disabled {
+  background: transparent;
+  color: var(--muted);
+  cursor: default;
+}
+@media (max-width: 600px) {
+  .matched {
+    padding: 13px;
+  }
+  .pairFilter {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .pairFilter button {
+    padding: 8px 10px;
+    gap: 5px;
+  }
+  .pairFilter button:last-child {
+    grid-column: 1 / -1;
+  }
+}
+
+.stability {
+  font-size: 14px;
+  margin: 12px 0 9px;
+}
+.stability b {
+  white-space: nowrap;
+  font: 700 15px var(--mono);
+}
+.stability .textbtn {
+  font-size: 13px;
+  padding: 2px 0;
+}
+.stability [aria-pressed='true'] {
+  text-decoration: underline;
+}
+
+.checkModes {
+  flex-wrap: wrap;
+  max-width: 100%;
+}
+.checkModes button {
+  white-space: nowrap;
+}
+@media (max-width: 480px) {
+  .checkModes {
+    width: 100%;
+  }
+  .checkModes button {
+    flex: 1 1 calc(33.333% - 4px);
+    min-width: 78px;
+    padding-inline: 6px;
+  }
+}

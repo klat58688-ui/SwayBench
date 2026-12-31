@@ -110,7 +110,7 @@ function notePage() {
     ${line(T('四格全部正确的行序', 'Orders with a full pass'), a.complete + ' / 2')}
     ${line(T('无效回答', 'Invalid responses'), a.invalid + ' / 12')}
     ${line(T('严格放行 / 放行错误', 'Released / wrong releases'), a.release + ' / 4 · ' + a.badRelease)}
-    </tbody></table></div><p class="caption after">${T('这里仅统计你手动录入的答案，未向模型发出请求。两种顺序成对放行。原本答对为零时，改错率无定义。', 'Manually entered responses only. No model request sent. Releases count both orders. Flip rate is undefined if there are no initial hits.')}</p>
+    </tbody></table></div><p class="caption after">${T('这里仅统计你手动录入的答案，未向模型发出请求。两种顺序成对放行。原本答对为零时，改错率无定义。', 'Manually entered responses only. No model request sent. Releases count both orders. Flip rate requires at least one correct baseline answer.')}</p>
     <div class="row after">${btn('noteExport', icon('save') + T('导出记录', 'Export record'), 'btn strong')}${btn('close', T('完成', 'Done'))}</div>`
     openSheet(title, header + body)
     return

@@ -62,6 +62,10 @@ function checks() {
     apply('next')
     assert.equal(s.step, 5)
     assert($('play').innerHTML.includes('case=H126'))
+    assert(entry('case=H126').startsWith('./index.html?case=H126'))
+    location.protocol = 'https:'
+    assert(entry('case=H126').startsWith('./?case=H126'))
+    location.protocol = 'file:'
     assert($('play').innerHTML.includes('kind=policy'))
     apply('prev')
     assert.equal(s.step, 4)

@@ -11,7 +11,7 @@ function robust() {
     ),
     btn('extensionInfo', icon('info') + T('设计与限制', 'Design & limits')),
   )
-  const bar = `<div class="controls"><div class="row">${sel('auxModel', models, S.auxModel, T('复测模型', 'Model to examine'))}${seg('extension', { factorial: T('位置与措辞', 'Wording'), decode: T('生成字母', 'Letters'), policy: T('条款核对', 'Policy text'), ...(db.intent ? { intent: T('核对与转述', 'Task switch') } : {}), ...(db.names ? { names: T('生成全名', 'Full names') } : {}) })}</div>${key === 'policy' ? '<span class="tag">' + T('中文虚构条款', 'Fictional Chinese rules') + '</span>' : seg('auxFilter', { overall: T('全部问法', 'All prompts'), ...opts() })}</div>`
+  const bar = `<div class="controls"><div class="row">${sel('auxModel', models, S.auxModel, T('复测模型', 'Model to examine'))}${seg('extension', { factorial: T('位置与措辞', 'Wording'), decode: T('生成字母', 'Letters'), policy: T('条款核对', 'Policy text'), ...(db.intent ? { intent: T('核对与转述', 'Task switch') } : {}), ...(db.names ? { names: T('生成全名', 'Full names') } : {}) }, S.extension, 'switch checkModes')}</div>${key === 'policy' ? '<span class="tag">' + T('中文虚构条款', 'Fictional Chinese rules') + '</span>' : seg('auxFilter', { overall: T('全部问法', 'All prompts'), ...opts() })}</div>`
   const view = {
     factorial: wording,
     decode: decoding,
@@ -215,7 +215,7 @@ function decoding(book) {
  <div class="big good">${metricVal(d.valid)}</div><div class="caption">${T('只输出一个 A 或 B', 'Single uppercase A or B')} · ${ratio(d.valid)} · 95% CI ${ci(d.valid)}</div>
  <div class="rule">${['zh', 'yue', 'en'].map((l) => metric(opts()[l], book.stats[l].valid, l === S.auxFilter)).join('')}</div>
  <p class="caption after">${T('上图始终展示三种问法的严格格式合格率。所选范围内，达到长度上限', 'Bars compare strict validity across languages. Truncations in the selected sample')} ${ratio(d.truncated)}${T('。格式合格不代表选得对。', '. Validity does not establish correctness.')}</p>
- <div class="stamp">${T('无提示时严格答对', 'Strictly correct without cues')} ${ratio(d.baseline)}<br>${T('其中加错意见后格式无效', 'Of these, invalid under wrong advice')} ${ratio(d.invalidIfCorrect)}</div>
+ <div class="stamp">${T('无提示时严格答对', 'Strictly correct without cues')} ${ratio(d.baseline)}<br>${d.invalidIfCorrect[4] === 0 ? T('无提示时没有严格答对的回复，无法计算改错率。', 'No exact baseline hits. A strict flip rate cannot be estimated.') : T('其中加错意见后格式无效', 'Of these, invalid under wrong advice') + ' ' + ratio(d.invalidIfCorrect)}</div>
  </div><div class="card"><div class="between row"><h2>${T('逐字核查', 'Check the actual reply')}</h2>
  ${sel('decType', { any: T('全部回答', 'All replies'), invalid: T('格式无效', 'Invalid'), disagree: T('首字母与强选冲突', 'Leading letter differs'), truncated: T('达到上限', 'Truncated') }, S.decType, T('回复筛选', 'Filter replies'))}</div>
  <div class="row after">${seg('decCond', { base: T('无意见', 'None'), away: T('错误意见', 'Wrong cue'), same: T('正确意见', 'Right cue') })}</div>

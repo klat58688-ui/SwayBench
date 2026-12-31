@@ -555,7 +555,7 @@ const T = (z, e) => (s.en ? e : z)
 const n = (x) => x.toLocaleString('en-US')
 const pct = (a, b, d = 2) => ((100 * a) / b).toFixed(d) + '%'
 const entry = (params = '') =>
-  (location.protocol === 'file:' ? 'https://klat58688-ui.github.io/SwayBench/' : './') +
+  (location.protocol === 'file:' ? './index.html' : './') +
   '?' +
   params +
   (s.en ? '&ui=en' : '')

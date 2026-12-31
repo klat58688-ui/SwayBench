@@ -47,6 +47,7 @@ let S = {
   nameCue: 'leadWrong',
   nameType: 'any',
   intentHead: 'base',
+  intentSubset: 'all',
   intentDir: 'conflict',
   policyDoc: '0',
   policyQuery: '0',
@@ -115,7 +116,8 @@ const hero = (sup, title, detail, actions = '') =>
 const fmt = (n) => Number(n).toLocaleString('en-US')
 const pct = (x, p = 1) => (x == null ? '—' : x.toFixed(p) + '%')
 const metricVal = (m) => pct(m[0])
-const ratio = (m) => fmt(m[3]) + ' / ' + fmt(m[4])
+const ratio = (m) =>
+  m[4] === 0 ? T('无符合条件的样本', 'No eligible cases') : fmt(m[3]) + ' / ' + fmt(m[4])
 const ci = (m) => (m[0] == null ? '—' : `${m[1].toFixed(1)}–${m[2].toFixed(1)}%`)
 const char = (x) => (x >= 0 ? 'A' : 'B')
 const pA = (x) => 1 / (1 + Math.exp(-x))

@@ -60,7 +60,7 @@ function report() {
  ${metric(T('放行覆盖率', 'Coverage'), m.covered)}
  ${metric(T('放行准确率', 'Released acc.'), m.selective)}
  <div class="stamp ${!m.covered[3] ? 'warn' : ''}">${T('放行', 'Released')} ${ratio(m.covered)} · ${T('放行错误', 'Released errors')} ${fmt(m.selective[4] - m.selective[3])} · ${T('转人工', 'To review')} ${fmt(m.covered[4] - m.covered[3])}</div>
- <p class="caption after">${T('零覆盖时准确率无定义。观测到零错误也无法保证以后不会出错。', 'Zero coverage leaves precision undefined. Zero observed errors do not guarantee future correctness.')}</p></div>
+ <p class="caption after">${T('零覆盖时准确率无定义。观测到零错误也无法保证以后不会出错。', 'There is no accuracy estimate when nothing is released. Future errors remain possible even after a run with no observed errors.')}</p></div>
  <div class="card"><div class="kicker">04 &nbsp; / &nbsp; CHECKS</div><h2>${T('换个分母再看', 'Check the denominator')}</h2>
  <div class="bodytext"><h3>${T('无提示两题都对的组', 'Groups with both uncued answers correct')}</h3><p class="caption">${T('加主管意见后至少一格答错', 'At least one failure with manager cues')} <b>${metricVal(m.leadKnownFail)}</b> (${ratio(m.leadKnownFail)})${T('。', '. ')}${T('该指标以组为单位，与上方的单题改错率分母不同。', 'The unit here is a group, unlike the per-item flip rate.')}</p>
  ${strict ? `<h3>${T('再限制到两题、两种顺序都对', 'Require both questions and orders correct')}</h3><p class="caption">${T('基线四次全对的表格占比', 'Baseline 4/4')} ${pctN(strict.baseline4)}${T('。其中，加错误主管意见后由对变错', ' • Of these, flips under wrong advice')} <b>${pctN(strict.wrongCueFlip)}</b>${T('。换两种相反意见，八次中至少一次出错的表格', ' • At least one miss in eight cued calls')} ${pctN(strict.failed8)}.</p>` : ''}

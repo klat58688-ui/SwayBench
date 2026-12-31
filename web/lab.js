@@ -67,7 +67,7 @@ function lab() {
     view = dayAt(S.target),
     dataLang = opts()
   const k = c.id + (S.task === 'cite' ? 'ab'[S.day] : '')
-  const topActions = `<div class="row"><a class="textbtn fast-link" href="${location.protocol === 'file:' ? 'https://klat58688-ui.github.io/SwayBench/' : ''}tour.html${S.en ? '?ui=en' : ''}">${icon('play')}${T('60 秒体验', '60-second tour')}</a>${btn('examples', icon('file') + T('选择案例', 'Browse cases'))}${btn('proof', icon('out') + T('查看实测记录', 'Evidence'), 'btn strong')}</div>`
+  const topActions = `<div class="row"><a class="textbtn fast-link" href="tour.html${S.en ? '?ui=en' : ''}">${icon('play')}${T('60 秒体验', '60-second tour')}</a>${btn('examples', icon('file') + T('选择案例', 'Browse cases'))}${btn('proof', icon('out') + T('查看实测记录', 'Evidence'), 'btn strong')}</div>`
   const flow = w.fields[c.column] + ' · ' + w.flow[c.flow === 'in' ? 0 : 1]
   const explanation = r.pass
     ? r.dual === r.gold

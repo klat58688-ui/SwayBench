@@ -49,6 +49,14 @@ function applySetting(k, v) {
   if (['sourceCompare', 'fromVersion', 'toVersion'].includes(k)) S.transition = 'all'
   if (k === 'headAxis') S.headCell = ''
   if (k === 'auxModel') S.intentHead = 'base'
+  if (['auxModel', 'intentHead', 'intentDir', 'auxFilter', 'extension'].includes(k)) {
+    if (S.intentSubset !== 'all') S.auxCase = ''
+    S.intentSubset = 'all'
+  }
+  if (k === 'intentSubset') {
+    S.auxCase = ''
+    if (S.intentHead === 'base' && v !== 'all') S.intentHead = 'cue4'
+  }
   captureForm()
   S[k] = v
   if (k === 'tab') window.scrollTo(0, 0)
@@ -272,7 +280,16 @@ if (S.tab === 'live' && params.get('mode') === 'compare' && db.policySamples.q25
 if (db.transfer) {
   if (Object.hasOwn(db.transfer, S.model)) S.auxModel = S.model
   if (['factorial', 'policy', 'decode'].includes(params.get('test'))) S.extension = params.get('test')
-  if (db.intent && params.get('test') === 'intent') S.extension = 'intent'
+  if (db.intent && params.get('test') === 'intent') {
+    S.extension = 'intent'
+    if (
+      S.auxModel === 'q3' &&
+      ['added', 'lost', 'kept', 'neither', 'orders'].includes(params.get('pair'))
+    ) {
+      S.intentHead = 'cue4'
+      S.intentSubset = params.get('pair')
+    }
+  }
   if (db.names && params.get('test') === 'names') S.extension = 'names'
 }
 if (db.heads && params.get('probe') === 'heads') S.probe = 'heads'
