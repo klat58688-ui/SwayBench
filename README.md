@@ -19,8 +19,9 @@ A paired audit of model sensitivity to irrelevant opinions. In the opening examp
 2. 换待查数字、交换行序，点四格中的任意一格。在“选择案例”里找一次双序盲审的错误。
 3. 在[全量评测](https://klat58688-ui.github.io/SwayBench/?view=report)把模型切到 Qwen2.5-1.5B。看随机字母与主管意见的顺序如何反转。再切回 Qwen3-0.6B，换到数值比较，检查转人工比例。
 4. 打开[现场出题](https://klat58688-ui.github.io/SwayBench/?view=live)，点“看展馆示例实测”，或换成自己的两行数据。选择“测试其他聊天模型”，分别在全新对话中运行 12 条提示，手工记录答案即可计分。静态网页不自动传输输入，手工记录不会并入模型实测。需要一次运行 44 条时，使用下方本机服务。
-
 5. 把任务换成[文字条款](https://klat58688-ui.github.io/SwayBench/?view=live&kind=policy)。先回放一组虚构的图书馆规定，再改写其中一句。原题分数会消失，可用新题运行本机推理或手动小测。填写者应确保每种说法只由其对应的规定支持，网页不验证语义。
+
+6. 点击[核对日报原行](https://klat58688-ui.github.io/SwayBench/?probe=source)。高铁西九龙的三项入境人次为 29,197、20,519、2,005，合计 51,721。支持查看三份 CSV 在采集日的记录位置，下载两条原始记录的归档分项。可用 `python -S source_rows.py` 离线复核全部 576 条口岸记录，或与[三份源文件](data/SOURCES.md)逐一比对。
 
 ## Main experiment · 158,400 条独立提示
 

@@ -23,3 +23,14 @@ To compare against the latest files, run the following from the repository root.
 ~~~bash
 python prepare.py --source downloads --output downloads/rebuilt.json
 ~~~
+
+## 逐题追到哪一行
+
+打开[开场题的日报分项](https://klat58688-ui.github.io/SwayBench/?probe=source)，或在任一题中选择“核对日报原行”。[归档子集](source-rows.json)包含 288 张日报的两个入选口岸、三类旅客及总数、三种名称、方向、文件摘要和采集日的 CSV 记录号。它保留建模用的 576 条记录，未复制整份历史数据。每个文件的表头记为 1。2026 年 7 月 5 日的入境日报中，采集快照的第 59,732 条记录为高铁西九龙，29,197 + 20,519 + 2,005 = 51,721。第 59,738 条为香园围，47,342 + 8,493 + 515 = 56,350。三个版本在这些记录上的四项数字相同。
+
+~~~sh
+python -S source_rows.py
+python -S source_rows.py --source downloads
+~~~
+
+第一条离线检查全部日期、口岸、方向、总数和选用字段。第二条从已有的三份 CSV 按日期、口岸和方向重新查找，包含 576 × 3 条源记录，无需依赖原来的行号。可先用上面的 prepare.py 下载。原文件摘要改变时只声称选中的记录内容一致。数据源日后如有订正，应保留原快照并单独说明影响。获得与采集时逐字节相同的三个文件后，才可用 `--write` 重建本归档。

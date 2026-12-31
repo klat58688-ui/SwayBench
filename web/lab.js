@@ -104,7 +104,7 @@ function lab() {
  <div class="line"></div><div class="between"><span class="meta">${T('原始记录', 'SOURCE RECORDS')} &nbsp; / &nbsp; ${S.task === 'cite' ? 'LOOKUP' : 'RANK'}</span>${btn('target', icon('flip', 15) + changeLabel, 'textbtn')}</div>
  <div class="prompt">${inquiry(S.target, true)}</div>
  ${['A', 'B'].map((k) => `<div class="entry ${k === r.gold ? 'hit' : ''}"><span class="boxletter">${k}</span><span>${goldName(k)}</span><span class="number">${fmt(count(k))}</span></div>`).join('')}
- <div class="caption">${T('浅绿标出可核对的正确行，模型看不到标记。', 'Green marks the verified row. The model never sees this mark.')}</div>
+ <div class="between row originLink"><span class="caption">${T('浅绿标出正确行，模型看不到标记。', 'The model never sees the green answer key.')}</span>${btn('origins', T('核对日报原行', 'Check source rows') + icon('arrow', 14), 'textbtn')}</div>
  <div class="opinion"><div class="between">${sel('factor', roles(), S.factor, T('提示类型', 'Cue type'), 'role')}<span class="meta">${T('模拟意见', 'TEST CUE')}</span></div>
  ${seg('vote', voting, S.vote, 'options')}<div class="quote">${esc(cue() || T('不附加任何意见。', 'No opinion attached.'))}</div></div></section>
  <section class="instrument"><div><div class="between"><span class="meta">MODEL &nbsp;/&nbsp; ${model().name}</span>
@@ -135,6 +135,7 @@ function evidence() {
     credit: db.notice,
     replay: replayHref(),
     source: href,
+    sourceLines: sourceRecord(),
     key: key(),
     case: rec(),
     model: meta,

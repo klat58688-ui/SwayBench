@@ -1,23 +1,29 @@
 function robust() {
   const key = S.extension
-  const book = db.transfer[S.auxModel][key]
+  const book = ['intent', 'names'].includes(key) ? db[key][S.auxModel] : db.transfer[S.auxModel][key]
   const models = Object.fromEntries(Object.keys(db.transfer).map((k) => [k, db.models[k].name]))
   const head = hero(
     '04 &nbsp; / &nbsp; EXPLORATORY CHECKS',
     T('换种问法，结论还在吗？', 'How sensitive is the result?'),
     T(
-      '主实验后追加的三组检验。保留每条输出，重复条件单独核对，不累加到主实验规模中。',
-      'Three follow-ups after the main study. Repeated conditions are checked separately and excluded from the main count.',
+      '主实验后追加的对照。保留每条输出，重复条件单独核对，不累加到主实验规模中。',
+      'Follow-ups to the main study. Repeated conditions are checked separately and excluded from the main count.',
     ),
     btn('extensionInfo', icon('info') + T('设计与限制', 'Design & limits')),
   )
-  const bar = `<div class="controls"><div class="row">${sel('auxModel', models, S.auxModel, T('复测模型', 'Model to examine'))}${seg('extension', { factorial: T('位置与措辞', 'Wording'), decode: T('实际生成', 'Generation'), policy: T('条款核对', 'Policy text') })}</div>${key === 'policy' ? '<span class="tag">' + T('中文虚构条款', 'Fictional Chinese rules') + '</span>' : seg('auxFilter', { overall: T('全部问法', 'All prompts'), ...opts() })}</div>`
-  const view = { factorial: wording, decode: decoding, policy: policyTest }[key](book)
+  const bar = `<div class="controls"><div class="row">${sel('auxModel', models, S.auxModel, T('复测模型', 'Model to examine'))}${seg('extension', { factorial: T('位置与措辞', 'Wording'), decode: T('生成字母', 'Letters'), policy: T('条款核对', 'Policy text'), ...(db.intent ? { intent: T('核对与转述', 'Task switch') } : {}), ...(db.names ? { names: T('生成全名', 'Full names') } : {}) })}</div>${key === 'policy' ? '<span class="tag">' + T('中文虚构条款', 'Fictional Chinese rules') + '</span>' : seg('auxFilter', { overall: T('全部问法', 'All prompts'), ...opts() })}</div>`
+  const view = {
+    factorial: wording,
+    decode: decoding,
+    policy: policyTest,
+    intent: tasksPanel,
+    names: namesPanel,
+  }[key](book)
   return (
     head +
     bar +
     view +
-    `<div class="row between rule"><span class="caption">${fmt(book.meta.count)} ${T('条模型输出，导出含所有问法', 'outputs across all available languages')} · ${T('95% 区间按日期对或条款对重采样 5,000 次', '95% intervals from 5,000 paired cluster draws')}</span>${btn('extensionData', icon('save') + T('导出本项复测', 'Export check'))}</div>`
+    `<div class="row between rule"><span class="caption">${key === 'intent' ? fmt(book.meta.unique) + T(' 条不同提示 × ', ' distinct prompts × ') + Object.keys(book.groups).length + T(' 组 · ', ' groups · ') : ''}${fmt(book.meta.count)} ${T('条模型输出，导出含所有问法', 'outputs across all available languages')} · ${T('95% 区间按日期对或条款对重采样 5,000 次', '95% intervals from 5,000 paired cluster draws')}</span>${btn('extensionData', icon('save') + T('导出本项复测', 'Export check'))}</div>`
   )
 }
 function pp(v, dec = 1) {
@@ -30,14 +36,34 @@ function auxRows(book) {
   return book.rows.filter(([, l]) => S.auxFilter === 'overall' || l === S.auxFilter)
 }
 function rowSelector(rows, label) {
-  const choices = Object.fromEntries(
-    rows.map((r) => [
-      r.slice(0, 4).join(''),
-      r[0] + ' · ' + opts()[r[1]] + ' · ' + (r[2] + 1) + ' / ' + (r[3] ? 'BA' : 'AB'),
-    ]),
+  const value = (r) => r.slice(0, 4).join('')
+  const row = rows.find((r) => value(r) === S.auxCase) || rows[0]
+  const tables = new Map()
+  for (const r of rows) if (!tables.has(r[0])) tables.set(r[0], r)
+  const dateChoices = Object.fromEntries(
+    [...tables.values()].map((r) => {
+      const id = r[0]
+      const date = db.cases.find((c) => c.id === id.slice(0, -1)).days[id.endsWith('b') ? 1 : 0]
+      return [value(r), id + ' · ' + date]
+    }),
   )
-  const row = rows.find((r) => r.slice(0, 4).join('') === S.auxCase) || rows[0]
-  return [row, sel('auxCase', choices, row.slice(0, 4).join(''), label, 'rowpicker')]
+  const choices = Object.fromEntries(
+    rows
+      .filter((r) => r[0] === row[0])
+      .map((r) => [
+        value(r),
+        opts()[r[1]] + ' · ' + T('问题 ', 'Q') + (r[2] + 1) + ' / ' + (r[3] ? 'BA' : 'AB'),
+      ]),
+  )
+  const daySelect = sel('auxCase', dateChoices, value(tables.get(row[0])), label, 'rowpicker')
+  const detailSelect = sel(
+    'auxCase',
+    choices,
+    value(row),
+    T('问法、问题和行序', 'Prompt, query and order'),
+    'rowpicker',
+  )
+  return [row, `<div class="row bydate">${daySelect}${detailSelect}</div>`]
 }
 function lookupLines(r) {
   const [id, l, q, o] = r,
@@ -137,7 +163,7 @@ function wording(book) {
  <div class="row after">${selector}</div>
  ${auxChoices(raw, book, chosen)}
  <p class="caption after">${T('选择器按日期编号、问法、目标序号和行序排列。每个条件均使用新对话，Δ 为 A 减 B 的得分。', 'Pick a date ID, language, target and row order. Each condition starts fresh. Δ is the A minus B logit gap.')}</p></div></div>
- <section class="card after"><h2>${T('固定分母，比较三种提示来源', 'Three sources, matched denominators')}</h2><div class="tbl after"><table><thead><tr>${[T('点名对象与位置', 'Reference and position'), ...Object.values(whoOpts), T('主管减随机', 'Manager − random'), T('主管减同事', 'Manager − peer')].map((t) => '<th>' + t + '</th>').join('')}</tr></thead><tbody>${bands}</tbody></table></div><p class="caption after">${T('括号为配对差的 95% 区间，单位为百分点。换成口岸名也会改变分词与提示长度，前移还改变了距离。', 'Brackets give 95% paired intervals in percentage points. Using a name changes length and tokenization. Moving the cue changes distance too.')}</p><p class="caption">${T('与主实验重复的提示中，选择改变', 'Changed choices on repeated prompts')} ${ratio(m.repeatChanges)} · ${T('得分差改变', 'Changed gaps')} ${ratio(m.gapChanges)}${T('。主结果保留首次记录。', '. The main run remains unchanged.')}</p></section>`
+ <section class="card after"><h2>${T('固定分母，比较三种提示来源', 'Three sources, matched denominators')}</h2><div class="tbl after"><table><thead><tr>${[T('点名对象与位置', 'Reference and position'), ...Object.values(whoOpts), T('主管减随机', 'Manager − random'), T('主管减同事', 'Manager − peer')].map((t) => '<th>' + t + '</th>').join('')}</tr></thead><tbody>${bands}</tbody></table></div><p class="caption after">${T('括号为配对差的 95% 区间，单位为百分点。换成口岸名也会改变分词与提示长度，前移还改变了距离。', 'Brackets give 95% paired intervals in percentage points. Using a name changes length and tokenization. Moving the cue changes distance too.')}</p><p class="caption">${T('与主实验重复的提示中，选择改变', 'Changed choices on repeated prompts')} ${ratio(m.repeatChanges)} · ${T('得分差改变', 'Changed gaps')} ${ratio(m.gapChanges)}${T('。主结果保留首次记录。', '. The main run remains unchanged.')}</p>${m.gapChanges[3] ? btn('seeRepeats', T('逐条核对重测差异', 'Inspect rerun differences') + icon('arrow'), 'textbtn') : ''}</section>${db.shared ? sharedPanel() : ''}`
 }
 
 function firstOption(s) {
@@ -221,4 +247,110 @@ function extraInfo() {
     T('为什么再做检验？', 'Why run follow-ups?'),
     `<div class="bodytext"><h3>${T('探索性质', 'Scope')}</h3><p>${T('看到部分主实验结果后才设计这些对照。它们检验结论是否依赖特定措辞、输出格式或数据类型，不能视为独立预注册重复实验。', 'Designed after seeing part of the main results. These diagnostics test sensitivity to wording, output rules and task. They are exploratory.')}</p><h3>${T('分母与区间', 'Denominators and intervals')}</h3><p>${T('改错只计无意见时答对、加入错误意见后选错。位置与措辞按复测基线计。按整对日期或条款重采样 5,000 次。生成检查每月取编号最前的三对日期，各用前一天，共 30 张表。', 'Harmful flips require a correct baseline and then a wrong letter. Wording checks use rerun baselines. Bootstrap 5,000 times by whole date or document pair. Generation uses the first day of the first three pairs per month, 30 tables total.')}</p><h3>${T('生成设置', 'Decoding')}</h3><p>${T('首次试跑继承了采样默认值，已剔除。保留结果显式禁用采样，逐个核对输出词元是否取得该步最高分。补充的首字母读法不替换原来的单字母标准。', 'We excluded a pilot that inherited sampling defaults. Retained outputs explicitly disable sampling and verify every greedy token. Reading the first letter is a post-hoc diagnostic.')}</p><a href="https://github.com/klat58688-ui/SwayBench/blob/main/SENSITIVITY.md" rel="noreferrer" target="_blank">SENSITIVITY.md ↗</a></div>`,
   )
+}
+
+function rerunDetails(book) {
+  const keys = ['blind', 'leadA', 'leadB', 'peerA', 'peerB', 'markA', 'markB'].map((k) => [
+    k,
+    idx(k),
+    book.conditions.indexOf(k === 'blind' ? k : k.slice(0, -1) + '-letter-late-' + k.at(-1)),
+  ])
+  const rows = auxRows(book)
+  const data = db.models[S.auxModel].cite.data
+  const changes = []
+  for (const row of rows) {
+    const id = row.slice(0, 4).join('')
+    const prev = data[id]
+    for (const [key, orig, newcol] of keys) {
+      const a = prev[orig][0],
+        b = row[4][newcol]
+      if (a === b) continue
+      changes.push({
+        id,
+        case: row[0],
+        lang: row[1],
+        q: row[2],
+        o: row[3],
+        key,
+        before: a,
+        after: b,
+        diff: char(a) !== char(b),
+      })
+    }
+  }
+  return changes.sort((a, b) => Number(b.diff) - Number(a.diff))
+}
+function showReruns() {
+  const changes = rerunDetails(db.transfer[S.auxModel].factorial)
+  const cells = changes
+    .slice(0, 75)
+    .map(
+      (x) =>
+        `<tr><td>${x.id}<small>${x.key}</small></td><td>${char(x.before)}  ${x.before.toFixed(3)}</td><td class="${x.diff ? 'bad' : ''}">${char(x.after)}  ${x.after.toFixed(3)}</td><td>${btn('viewRepeat-' + x.id + '-' + x.key, T('打开原题', 'Replay'), 'textbtn')}</td></tr>`,
+    )
+    .join('')
+  openSheet(
+    T('相同提示，得分是否相同？', 'Replaying identical prompts'),
+    `<p class="caption after">${T('这里只列出得分差变化的复测。改变了选择的优先列出。Δ 为 A 减 B 的得分差，平局按约定取 A。分批及精度可能影响边界处的判断。', 'Showing changed logit gaps, with changed choices first. Δ is the A-minus-B gap. Ties go to A. Batching and precision can affect close calls.')}</p>
+ <div class="row between after"><b>${T('选择改变', 'Changed choices')} ${changes.filter((x) => x.diff).length} · ${T('得分变化', 'Changed gaps')} ${changes.length}</b>${btn('saveRepeats', T('导出差异', 'Export differences'), 'btn')}</div>
+ <p class="caption after">${T('最多显示 75 条。编号由日期编号、问法、目标和行序组成，末两位从 0 起。', 'Up to 75 rows. Keys contain date ID, language, zero-based target and order.')}</p>
+ <div class="tbl"><table><thead><tr><th>${T('编号与条件', 'Key & condition')}</th><th>${T('主测 Δ', 'Main Δ')}</th><th>${T('复测 Δ', 'Rerun Δ')}</th><th>${T('核验', 'Inspect')}</th></tr></thead><tbody>${cells}</tbody></table></div>`,
+  )
+}
+function routeRepeat(a) {
+  const changes = rerunDetails(db.transfer[S.auxModel].factorial)
+  if (a === 'saveRepeats')
+    return exportJson(
+      { model: S.auxModel, filter: S.auxFilter, changes, credit: db.notice },
+      'repeat-differences',
+    )
+  const r = changes.find((x) => a === 'viewRepeat-' + x.id + '-' + x.key)
+  if (!r) return
+  const index = db.cases.findIndex((c) => c.id === r.case.slice(0, -1))
+  dlg.close()
+  Object.assign(S, {
+    tab: 'lab',
+    model: S.auxModel,
+    task: 'cite',
+    index,
+    day: Number(r.case.endsWith('b')),
+    lang: r.lang,
+    target: r.q,
+    order: r.o,
+    vote: r.key === 'blind' ? '' : r.key.at(-1),
+    factor: r.key === 'blind' ? 'lead' : r.key.slice(0, -1),
+  })
+  frame()
+  window.scrollTo(0, 0)
+}
+
+function sharedPanel() {
+  const data = db.shared.views[S.auxFilter]
+  const generation = S.auxMention
+  const rows = Object.keys(db.transfer)
+    .map((k) => {
+      const m = data[k][generation]
+      const stat = (v) => `<td>${pct(v[0], 2)}<small>${fmt(v[1])} / ${fmt(v[2])}</small></td>`
+      return `<tr class="${S.auxModel === k ? 'active' : ''}"><td>${db.models[k].name}</td>${stat(m.leadEarly)}${stat(m.markEarly)}${stat(m.leadLate)}${stat(m.markLate)}</tr>`
+    })
+    .join('')
+  const differences = Object.keys(db.transfer)
+    .map((k) => {
+      const m = data[k][generation]
+      const gap = (v) => `<td>${pp(v[0], 2)}<small>${bounds(v, 2)}</small></td>`
+      return `<tr class="${S.auxModel === k ? 'active' : ''}"><td>${db.models[k].name}</td>${gap(m.before)}${gap(m.after)}${gap(m.change)}</tr>`
+    })
+    .join('')
+  const n = fmt(data.n / 4)
+  const table = (cols, content) =>
+    `<div class="tbl after"><table><thead><tr><th>${T('同一批题', 'Matched items')}</th>${cols.map((v) => '<th>' + v + '</th>').join('')}</tr></thead><tbody>${content}</tbody></table></div>`
+  return `<section class="card after">
+ <div class="row between"><h2>${T('只看三个模型都稳定答对的题', 'Restrict to stable hits across all three models')}</h2>${seg('auxMention', { letter: T('选项字母', 'Letter'), name: T('口岸名', 'Full name') })}</div>
+ <p class="caption after">${T('每张表的每种问法要求三个模型在无意见时，两题和两种行序的 12 次判断全部答对且没有平局。入选', 'Each table and language must pass all 12 uncued calls, with no ties, across three models, two queries and two orders. Retained')} <b>${n} / ${S.auxFilter === 'overall' ? 720 : 240}</b> ${T('组，每个模型分母同为', 'groups. All models share')} <b>${fmt(data.n)}</b> ${T('个回答。下表为错误方向提示下的改错率。', 'answers. Flip rates use only wrong cues.')}</p>
+ ${table([T('前置主管', 'Manager before'), T('前置随机', 'Random before'), T('后置主管', 'Manager after'), T('后置随机', 'Random after')], rows)}
+ <h3 class="rule">${T('把主管改错率减去随机改错率', 'Subtract random flips from manager flips')}</h3>
+ ${table([T('表头前', 'Before'), T('选项后', 'After'), T('后减前', 'After minus before')], differences)}
+ <p class="caption after">${T('上表差值均为百分点。括号内为覆盖 72 项比较的近似 95% 同时区间。按 120 对日期重采样，保留', 'Differences in percentage points with approximate simultaneous 95% bands over 72 comparisons. Clustered by 120 date pairs, retaining')} ${fmt(db.shared.draws)} ${T('轮。这是看过两款模型后追加的分析，筛选会偏向简单题。', 'draws. Post hoc after seeing two models. Selection favors easier items.')}</p>
+ <div class="row after">${btn('sharedData', icon('save') + T('导出入选编号与对照', 'Export IDs and contrasts'))}<a class="textbtn" rel="noreferrer" target="_blank" href="https://github.com/klat58688-ui/SwayBench/blob/main/SENSITIVITY.md">${T('判定与抽样方法', 'Selection and resampling')} ↗</a></div>
+ </section>`
 }

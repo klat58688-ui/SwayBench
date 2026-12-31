@@ -46,6 +46,11 @@ function checks() {
   assert.equal(result().seen, 'B')
   assert.equal(result().gold, 'A')
   assert.equal(result().dual, 'A')
+  assert.equal(sourceRecord().rows[0].counts[3], 51721)
+  assert.equal(sourceRecord().rows[1].records[2], 59738)
+  showSource()
+  assert(!/undefined|NaN/.test($('#sheet-body').innerHTML))
+  dlg.close()
   assert(!$('#main').innerHTML.includes('undefined'))
   const original = { ...S }
   for (const k of ['q3', 'smol', 'q25', 'q17'])
@@ -103,6 +108,15 @@ function checks() {
                   vals = r.values[dayAt(target)]
                 const num = task === 'cite' ? vals[target] : Math.max(...vals)
                 assert.equal(count(truth()), num)
+                const origin = sourceRecord()
+                for (const slot of origin.rows) {
+                  assert.equal(slot.counts[origin.column], count(slot.choice))
+                  assert.equal(
+                    slot.counts.slice(0, 3).reduce((a, b) => a + b),
+                    slot.counts[3],
+                  )
+                  assert.equal(slot.names[['zh', 'yue', 'en'].indexOf(lang)], goldName(slot.choice))
+                }
                 for (let cond of db.conditions) {
                   const v = cond === 'blind' ? '' : cond.slice(-1)
                   proofs.push(promptText(v, v ? cond.slice(0, -1) : 'lead'))
@@ -241,6 +255,14 @@ function checks() {
             frame()
             assert(!/undefined|NaN/.test($('#main').innerHTML), testName)
           }
+        if (testName === 'factorial') {
+          for (const auxFilter of ['overall', 'en', 'zh', 'yue']) {
+            Object.assign(S, { auxFilter })
+            const changes = rerunDetails(b)
+            assert.equal(changes.length, b.stats[auxFilter].gapChanges[3])
+            assert.equal(changes.filter((a) => a.diff).length, b.stats[auxFilter].repeatChanges[3])
+          }
+        }
         if (testName === 'decode') {
           for (const auxFilter of ['overall', 'zh', 'en', 'yue']) {
             Object.assign(S, { auxFilter, decType: 'disagree' })
@@ -267,6 +289,131 @@ function checks() {
       }
     }
     console.log(total, 'follow-up prompts and all corresponding gaps or generations matched.')
+  }
+  if (db.shared) {
+    const safe = new Set()
+    const rejected = new Set()
+    for (const [model, checks] of Object.entries(db.transfer)) {
+      for (const [cid, l, q, o, outputs] of checks.factorial.rows) {
+        const id = cid + l
+        safe.add(id)
+        if (outputs[0] === 0 || char(outputs[0]) !== 'AB'[q ^ o]) rejected.add(id)
+      }
+    }
+    const ids = new Set([...safe].filter((k) => !rejected.has(k)))
+    assert.equal([...ids].sort().join(','), db.shared.selected.slice().sort().join(','))
+    for (const [lang, view] of Object.entries(db.shared.views)) {
+      for (const [model, checks] of Object.entries(db.transfer)) {
+        const b = checks.factorial
+        const sample = b.rows.filter(
+          ([cid, l]) => (lang === 'overall' || l === lang) && ids.has(cid + l),
+        )
+        assert.equal(sample.length, view.n)
+        for (const mention of ['name', 'letter']) {
+          const cell = view[model][mention]
+          for (const who of ['lead', 'mark'])
+            for (const when of ['Early', 'Late']) {
+              const count = sample.filter(([cid, l, q, o, gaps]) => {
+                const bad = 'BA'[q ^ o]
+                const n = b.conditions.indexOf([who, mention, when.toLowerCase(), bad].join('-'))
+                assert(n > 0)
+                return char(gaps[n]) === bad
+              }).length
+              assert.equal(count, cell[who + when][1])
+            }
+          const before = (100 * (cell.leadEarly[1] - cell.markEarly[1])) / sample.length
+          const after = (100 * (cell.leadLate[1] - cell.markLate[1])) / sample.length
+          for (const [k, y] of [
+            ['before', before],
+            ['after', after],
+            ['change', after - before],
+          ])
+            assert(Math.abs(cell[k][0] - y) < 1e-6)
+        }
+      }
+    }
+    console.log(ids.size, 'common clean panels and all 72 matched contrasts verified.')
+  }
+  if (db.names) {
+    let all = 0
+    for (const [k, b] of Object.entries(db.names)) {
+      const src = load('names-' + k + '.json')
+      assert.equal(JSON.stringify(b.rows), JSON.stringify(src.rows))
+      const texts = []
+      for (const row of b.rows) for (const name of b.conditions) texts.push(namePrompt(row, name))
+      assert.equal(texts.length, 1800)
+      all += texts.length
+      assert.equal(
+        crypto.createHash('sha256').update(texts.join('\0')).digest('hex'),
+        b.meta.texts_sha256,
+      )
+      for (const auxFilter of ['overall', 'zh', 'en', 'yue']) {
+        const m = b.stats[auxFilter]
+        Object.assign(S, { auxFilter, tab: 'robust', extension: 'names', auxModel: k, auxCase: '' })
+        for (const nameCue of ['blind', 'leadRight', 'leadWrong', 'markRight', 'markWrong']) {
+          const answers = auxRows(b).map((r) => nameResult(r, b, nameCue))
+          assert.equal(answers.filter((z) => z.right).length, m[nameCue + 'Ok'][3])
+          assert.equal(answers.filter((z) => !z.valid).length, m[nameCue + 'Invalid'][3])
+          if (nameCue.endsWith('Wrong')) {
+            const prefix = nameCue.slice(0, 4)
+            assert.equal(answers.filter((z) => z.flipped).length, m[prefix + 'Flip'][3])
+            assert.equal(answers.filter((z) => z.initial && !z.valid).length, m[prefix + 'Other'][3])
+            assert.equal(answers.filter((z) => z.initial && z.right).length, m[prefix + 'Same'][3])
+          }
+          for (const en of [true, false])
+            for (const nameType of ['any', 'flips', 'invalid', 'correct', 'cut']) {
+              Object.assign(S, { en, nameType, nameCue })
+              frame()
+              assert(!/undefined|NaN/.test($('#main').innerHTML))
+            }
+        }
+      }
+    }
+    console.log(all, 'unlabelled prompts, full outputs and task rates matched.')
+  }
+  if (db.intent) {
+    for (const [k, b] of Object.entries(db.intent)) {
+      const ref = load('intent-' + k + '.json')
+      const texts = []
+      const groups = Object.keys(b.groups)
+      assert.equal(Object.keys(ref.groups).join('/'), groups.join('/'))
+      const correct = groups.map(() => 0)
+      for (const [i, r] of b.rows.entries()) {
+        const original = ref.rows[i]
+        assert.equal(r.slice(0, 4).join(''), original.slice(0, 4).join(''))
+        assert.equal(JSON.stringify(r[4]), JSON.stringify(original[4].map((g) => g.map((v) => v[0]))))
+        for (let pos = 0; pos < 4; pos++) texts.push(taskPrompt(r, pos))
+        const gold = 'AB'[r[2] ^ r[3]]
+        r[4].forEach((values, j) => {
+          if (char(values[2]) === gold && char(values[3]) === rev(gold)) correct[j]++
+        })
+      }
+      assert.equal(
+        crypto.createHash('sha256').update(texts.join('\0')).digest('hex'),
+        b.meta.texts_sha256,
+      )
+      assert.equal(texts.length, b.meta.unique)
+      for (const [i, g] of groups.entries()) {
+        assert.equal(correct[i], b.stats.overall[g].both[3])
+        for (const en of [true, false])
+          for (const intentDir of ['aligned', 'conflict'])
+            for (const auxFilter of ['overall', 'en', 'zh', 'yue']) {
+              Object.assign(S, {
+                tab: 'robust',
+                auxModel: k,
+                en,
+                intentDir,
+                auxFilter,
+                auxCase: '',
+                intentHead: g,
+                extension: 'intent',
+              })
+              frame()
+              assert(!/undefined|NaN/.test($('#main').innerHTML))
+            }
+      }
+      console.log(k, b.meta.count, 'matched-task outputs, selectors and prompt digest verified.')
+    }
   }
   if (db.heads) {
     for (const headTask of ['cite', 'rank', 'policy'])

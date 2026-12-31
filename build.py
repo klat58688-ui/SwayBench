@@ -9,7 +9,10 @@ from protocol import CONDITIONS, MODELS, ROOT, WORDS, corpus
 
 
 def build(keys, partial=False):
+    from source_rows import load_rows
+
     db = {
+        "archive": load_rows(),
         "models": {},
         "sample": json.loads((ROOT / "examples/result.json").read_text(encoding="utf8")),
         "cases": corpus("test"),
@@ -45,10 +48,30 @@ def build(keys, partial=False):
             "entries": {cid + l + str(d) + str(o): [x, y, z] for cid, l, d, o, x, y, z in a["rows"]},
         }
     db["traces"] = traces
-    for key in ("review", "transfer", "heads", "trace-intervals", "layer-bands"):
+    for key in ("review", "transfer", "heads", "trace-intervals", "layer-bands", "shared"):
         path = ROOT / "runs" / f"{key}.json"
         if path.exists():
             db[key] = json.loads(path.read_text(encoding="utf8"))
+    if (ROOT / "runs/intent.json").exists() and "transfer" in db:
+        from intent import TEXT
+
+        db["intentText"] = TEXT
+        db["intent"] = json.loads((ROOT / "runs/intent.json").read_text(encoding="utf8"))
+        assert set(db["intent"]) == set(db["transfer"])
+        for key, section in db["intent"].items():
+            raw = json.loads((ROOT / f"runs/intent-{key}.json").read_text(encoding="utf8"))
+            assert raw["meta"] == section["meta"] and list(raw["groups"]) == list(section["groups"])
+            section["rows"] = [[*r[:4], [[v[0] for v in g] for g in r[4]]] for r in raw["rows"]]
+    if (ROOT / "runs/names.json").exists() and "transfer" in db:
+        from names import INSTRUCTION, load_names
+
+        db["nameInstruction"] = INSTRUCTION
+        db["names"] = json.loads((ROOT / "runs/names.json").read_text(encoding="utf8"))
+        assert set(db["names"]) == set(db["transfer"])
+        for key, section in db["names"].items():
+            raw, _ = load_names(key)
+            assert section["meta"] == raw["meta"]
+            section.update(raw)
     if "heads" in db:
         # Keep matched reruns separate. Different batch layouts can shift close decisions.
         trials = {}
@@ -127,11 +150,14 @@ def build(keys, partial=False):
             for n in [
                 "app",
                 "lab",
+                "sources",
                 "report",
                 "coverage",
                 "inside",
                 "trace_detail",
                 "robust",
+                "intent",
+                "names",
                 "headview",
                 "drill",
                 "clauses",

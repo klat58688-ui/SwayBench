@@ -192,6 +192,10 @@ def check_traces():
 
 
 def main():
+    from source_rows import load_rows
+
+    load_rows()
+    print("All 576 table entries match the archived source counts.")
     args = argparse.ArgumentParser()
     args.add_argument(
         "--write-review", action="store_true", help="Create/update strict subset summary"

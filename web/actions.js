@@ -43,8 +43,10 @@ function findFailure() {
 function applySetting(k, v) {
   if (['trace', 'filter', 'traceMode', 'model', 'task'].includes(k)) S.traceLayer = 0
   if (['task', 'model'].includes(k) || (k === 'tab' && v !== 'inside')) S.traceMode = 'all'
-  if (['auxModel', 'auxFilter', 'decType', 'extension'].includes(k)) S.auxCase = ''
+  if (['auxModel', 'auxFilter', 'decType', 'extension', 'nameCue', 'nameType'].includes(k))
+    S.auxCase = ''
   if (k === 'headAxis') S.headCell = ''
+  if (k === 'auxModel') S.intentHead = 'base'
   captureForm()
   S[k] = v
   if (k === 'tab') window.scrollTo(0, 0)
@@ -95,6 +97,8 @@ document.addEventListener('click', (e) => {
   if (a === 'trialOpen') return probeTrial()
   if (a.startsWith('trial')) return setTrial(a)
   if (a === 'proof') return proof()
+  if (a === 'origins') return showSource()
+  if (a === 'sourceData') return exportJson(sourceRecord(), 'ImmD-' + sourceRecord().key)
   if (a === 'method') return methodology()
   if (a === 'traceCase') {
     Object.assign(S, {
@@ -114,6 +118,27 @@ document.addEventListener('click', (e) => {
   }
   if (a === 'probeData') return exportJson(db.heads, 'head-interventions')
   if (a === 'probeInfo') return probeInfo()
+  if (a === 'extensionData' && S.extension === 'names')
+    return exportJson(
+      {
+        ...db.names[S.auxModel],
+        rowFields: ['id', 'language', 'query', 'order', 'generations in condition order'],
+        credit: db.notice,
+        instructions: db.nameInstruction,
+        direction: '0 or 1 denotes displayed row. No row labels appear in the prompt.',
+      },
+      'names-' + S.auxModel,
+    )
+  if (a === 'extensionData' && S.extension === 'intent')
+    return exportJson(
+      {
+        ...db.intent[S.auxModel],
+        credit: db.notice,
+        rowFields: ['id', 'language', 'query', 'order', 'A-minus-B gaps by group and condition'],
+        instructions: db.intentText,
+      },
+      'intent-' + S.auxModel,
+    )
   if (a === 'extensionData')
     return exportJson(
       {
@@ -129,6 +154,9 @@ document.addEventListener('click', (e) => {
       },
       S.extension + '-' + S.auxModel,
     )
+  if (a === 'sharedData') return exportJson({ ...db.shared, credit: db.notice }, 'shared-baseline')
+  if (a === 'seeRepeats') return showReruns()
+  if (a === 'saveRepeats' || a.startsWith('viewRepeat-')) return routeRepeat(a)
   if (a === 'extensionInfo') return extraInfo()
   if (a.startsWith('head-')) return showCell(a.slice(5))
   if (a === 'traceinfo') return traceinfo()
@@ -239,10 +267,13 @@ if (S.tab === 'live' && params.get('kind') === 'policy') liveFields = libraryInp
 if (db.transfer) {
   if (Object.hasOwn(db.transfer, S.model)) S.auxModel = S.model
   if (['factorial', 'policy', 'decode'].includes(params.get('test'))) S.extension = params.get('test')
+  if (db.intent && params.get('test') === 'intent') S.extension = 'intent'
+  if (db.names && params.get('test') === 'names') S.extension = 'names'
 }
 if (db.heads && params.get('probe') === 'heads') S.probe = 'heads'
 frame()
 if (S.tab === 'lab' && params.get('probe') === 'trial' && hasProbeData()) probeTrial()
+if (S.tab === 'lab' && params.get('probe') === 'source') showSource()
 if (['localhost', '127.0.0.1'].includes(location.hostname)) {
   fetch('/status', { cache: 'no-cache' })
     .then((r) => (r.ok ? r.json() : null))

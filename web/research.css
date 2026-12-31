@@ -307,3 +307,52 @@
   align-items: center;
   gap: 7px;
 }
+
+.bydate {
+  min-width: 0;
+  flex-wrap: wrap;
+  max-width: 100%;
+}
+.taskRows {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.taskRows article {
+  border-top: 1px solid var(--line);
+  padding-top: 16px;
+  min-width: 0;
+}
+.taskRows article p {
+  font-size: 15px;
+  margin: 6px 0 15px;
+}
+@media (max-width: 735px) {
+  .taskRows {
+    grid-template-columns: 1fr;
+  }
+  .bydate select {
+    font-size: 12px;
+  }
+}
+
+.sourceFact {
+  padding: 14px 0;
+  border-bottom: 1px solid var(--line);
+}
+.sourceFact .mono {
+  font-size: 13px;
+  margin-top: 7px;
+  overflow-wrap: anywhere;
+}
+.sourceFact small.mono {
+  display: block;
+  font-size: 11px;
+  color: var(--muted);
+}
+.originLink {
+  gap: 5px;
+  align-items: baseline;
+}
+.originLink .textbtn {
+  font-size: 13px;
+  padding: 2px 0;
+}
