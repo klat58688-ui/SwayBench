@@ -22,7 +22,7 @@ def swap_hook(site,positions,partners):
             mask=(torch.arange(x.shape[1],device=x.device)[None,:]>positions[:,None])[:,:,None]
             patched=torch.where(mask,x[partners],x)
         else:
-            pos=positions-(site=='prior')
+            pos=positions-int(site=='prior')
             patched[idx,pos,:]=x[partners,pos,:]
         if isinstance(out,tuple):return (patched,*out[1:])
         return patched
