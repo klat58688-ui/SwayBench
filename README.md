@@ -86,6 +86,8 @@ python verify.py --write-review
 python build.py
 ~~~
 
+For local snapshots, `python weights_check.py` verifies 31 weight, configuration and tokenizer files in `SWAY_WEIGHTS` against [the manifest](data/weights.json). A specific model can be checked with `python weights_check.py --models q3`. The digest identifies bytes. Re-run the analysis separately to check decisions and rates.
+
 The model identifiers and revisions are pinned in [protocol.py](protocol.py). The one-step scorer uses the official chat templates with Qwen3 thinking disabled. Each output triplet contains the A-minus-B score, the combined probability mass of A and B over the vocabulary, and the unrestricted top token ID. A tie goes to A in forced choice and is rejected by the strict gate. The experimental [activation patching code](trace.py) can be exercised with `python trace.py --lang zh --limit 16`. Additional controls are documented in [SENSITIVITY.md](SENSITIVITY.md).
 
 ## Sources and scope
@@ -93,5 +95,23 @@ The model identifiers and revisions are pinned in [protocol.py](protocol.py). Th
 Data © Government of the Hong Kong SAR, Immigration Department, via [DATA.GOV.HK](https://data.gov.hk/en-data/dataset/hk-immd-set5-statistics-daily-passenger-traffic). Rights remain with the government and relevant organisations. Derived sample, no endorsement. See [source URLs, hashes and usage terms](data/SOURCES.md). Weights are not distributed. Consult the model cards for [Qwen3-0.6B](https://huggingface.co/Qwen/Qwen3-0.6B), [Qwen2.5-1.5B-Instruct](https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct), [Qwen3-1.7B](https://huggingface.co/Qwen/Qwen3-1.7B) and [SmolLM2](https://huggingface.co/HuggingFaceTB/SmolLM2-360M-Instruct).
 
 [Related work and distinctions](PROTOCOL.md#相关工作及边界) · [Main inference records](runs/) · [Tests](tests/)
+
+### Additional diagnostics
+
+These programs are independent of the 158,400-prompt table. The [sampling plan](SENSITIVITY.md) and [head-level design](HEADS.md) document their exploratory status. Short runs with `--limit` are for checking code and do not write measurement files. No gradient step, fine-tuning or permanent model edit is used.
+
+~~~sh
+python trace.py --factor lead --batch 16
+python trace.py --factor mark --batch 16 --reuse-prefix --compare
+python trace.py --factor peer --batch 16 --reuse-prefix --compare
+python stress.py --model q3 --batch 32
+python stress.py --model q25 --batch 32
+python stress.py --model q17 --batch 24
+python sensitivity_stats.py
+python heads.py --batch 12
+python head_stats.py
+~~~
+
+The two build identities in Git history (“SwayBench local build” for early work, “POWER SwayBench” after publication was approved) belong to the same AI-assisted development process and do not represent distinct human contributors.
 
 This research prototype was developed with AI assistance for design, code, prompt writing and documentation. Scores come from local model executions. The scripted opinions do not represent real staff or government statements. No affiliation with the data provider or model publishers is implied.
