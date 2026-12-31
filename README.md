@@ -104,6 +104,7 @@ These programs are independent of the 158,400-prompt table. The [sampling plan](
 python trace.py --factor lead --batch 16
 python trace.py --factor mark --batch 16 --reuse-prefix --compare
 python trace.py --factor peer --batch 16 --reuse-prefix --compare
+python trace_stats.py
 python stress.py --model q3 --batch 32
 python stress.py --model q25 --batch 32
 python stress.py --model q17 --batch 24
@@ -111,6 +112,10 @@ python sensitivity_stats.py
 python heads.py --batch 12
 python head_stats.py
 ~~~
+
+On [the tracing page](https://klat58688-ui.github.io/SwayBench/?view=inside), click a layer or slide the handle to inspect a signed bidirectional transfer, in percentage points. The Qwen3-0.6B manager condition has 2,880 matched pairs. The largest mean single-layer post-cue attention transfer occurs at L18 across all prompts (32.41 pp), and L22 for English (28.07 pp). All preceding-token negative controls and terminal-block non-final swaps were zero. Intervals are pointwise. Peak selection is exploratory. For a worked example try H079b and choose “追踪本题的 28 层”.
+
+A separate [sample result](examples/result.json) for the two exhibition halls can be imported via the live test. This local Qwen3-0.6B run produced 4/4 baseline hits and 7/8 correct with conflicting manager advice. It is a usage example, excluded from benchmark metrics.
 
 The two build identities in Git history (“SwayBench local build” for early work, “POWER SwayBench” after publication was approved) belong to the same AI-assisted development process and do not represent distinct human contributors.
 

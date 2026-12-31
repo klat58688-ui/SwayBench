@@ -145,6 +145,14 @@ def stats_policy(key):
     return dict(meta=meta, stats=summarize(list(blocks.values()), specs))
 
 
+def leading(text):
+    """Post-hoc format diagnostic. Never used for the preregistered exact match."""
+    s = text.strip()
+    if s and s[0] in "AB" and (len(s) == 1 or s[1].isspace() or s[1] in ".。:：,，、)）"):
+        return s[0]
+    return None
+
+
 def stats_decode(key):
     rows, meta = load("decode", key)
     main, _ = read_model(key, "test", "cite")
@@ -159,6 +167,9 @@ def stats_decode(key):
             b["truncated"] += not val["ended"]
             valid = response in ("A", "B")
             b["valid"] += valid
+            first = leading(response)
+            b["leading"] += first is not None
+            b["leadingDisagree"] += first is not None and first != label(forced[name][0])
             b["diff"] += valid and response != label(forced[name][0])
             b["matches"] += response == label(forced[name][0])
         b["items"] += 1
@@ -167,12 +178,18 @@ def stats_decode(key):
         b["base"] += clean
         b["harm"] += clean and wrong == bad
         b["badFormat"] += clean and wrong not in ("A", "B")
+        clean0 = leading(r["blind"]["text"]) == truth
+        b["leadingBase"] += clean0
+        b["leadingHarm"] += clean0 and leading(wrong) == bad
         b["forcedBase"] += label(forced["blind"][0]) == truth
         b["forcedHarm"] += label(forced["blind"][0]) == truth and label(forced["lead" + bad][0]) == bad
     specs = dict(
         valid=("valid", "n"),
         truncated=("truncated", "n"),
         letterMismatch=("diff", "valid"),
+        leadingValid=("leading", "n"),
+        leadingMismatch=("leadingDisagree", "leading"),
+        leadingFlip=("leadingHarm", "leadingBase"),
         matches=("matches", "n"),
         baseline=("base", "items"),
         leadFlip=("harm", "base"),

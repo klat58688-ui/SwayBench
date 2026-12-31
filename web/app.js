@@ -29,6 +29,8 @@ let S = {
   filter: 'overall',
   example: '',
   trace: 'lead',
+  traceMode: 'all',
+  traceLayer: 0,
 }
 let custom = null,
   ready = false,

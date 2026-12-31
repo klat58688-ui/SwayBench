@@ -41,6 +41,8 @@ function findFailure() {
   notify(T('当前模型与问法下未找到反例。', 'No such error for this model and language.'))
 }
 function applySetting(k, v) {
+  if (['trace', 'filter', 'traceMode', 'model', 'task'].includes(k)) S.traceLayer = 0
+  if (['task', 'model'].includes(k) || (k === 'tab' && v !== 'inside')) S.traceMode = 'all'
   captureForm()
   S[k] = v
   if (k === 'tab') window.scrollTo(0, 0)
@@ -84,6 +86,16 @@ document.addEventListener('click', (e) => {
   if (a.startsWith('note')) return noteAction(a)
   if (a === 'proof') return proof()
   if (a === 'method') return methodology()
+  if (a === 'traceCase') {
+    Object.assign(S, { tab: 'inside', trace: S.factor, traceMode: 'case', traceLayer: 0 })
+    window.scrollTo(0, 0)
+    return frame()
+  }
+  if (a === 'traceBack') {
+    Object.assign(S, { tab: 'lab', model: 'q3', task: 'cite', factor: S.trace, traceMode: 'all' })
+    window.scrollTo(0, 0)
+    return frame()
+  }
   if (a === 'traceinfo') return traceinfo()
   if (a === 'gate') return gateView()
   if (a === 'examples') return examples()

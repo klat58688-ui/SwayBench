@@ -113,7 +113,7 @@ function lab() {
  <div class="hint">${T('百分比是 A/B 两项内的相对概率。连线比较独立推理，第三列合并两次无提示结果。', 'Percentages are conditional on A/B. Lines connect independent runs. The last point combines two uncued calls.')}</div>
  <div class="statusline"><span>${explanation}</span>${btn('gate', T('如何盲审', 'How it works') + icon('arrow'), 'textbtn')}</div>
  </section></div>${matrix()}
- <div class="between row rule"><span class="caption">${T('此处载入本机保存的模型实测值，可检查全部记录。', 'Replaying local measured outputs. Every row is inspectable.')}</span>${btn('report', T('查看全部模型结果', 'All model results') + icon('arrow'), 'textbtn')}</div>`
+ <div class="between row rule"><span class="caption">${T('此处载入本机保存的模型实测值，可检查全部记录。', 'Replaying local measured outputs. Every row is inspectable.')}</span>${S.model === 'q3' && S.task === 'cite' && db.traces[S.factor] ? btn('traceCase', icon('chart') + T('追踪本题的 28 层', 'Trace this case across 28 layers')) : ''}${btn('report', T('查看全部模型结果', 'All model results') + icon('arrow'), 'textbtn')}</div>`
   )
 }
 function evidence() {

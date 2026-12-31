@@ -44,7 +44,7 @@ def build(keys, partial=False):
             "entries": {cid + l + str(d) + str(o): [x, y, z] for cid, l, d, o, x, y, z in a["rows"]},
         }
     db["traces"] = traces
-    for key in ("review", "transfer"):
+    for key in ("review", "transfer", "heads", "trace-intervals"):
         path = ROOT / "runs" / f"{key}.json"
         if path.exists():
             db[key] = json.loads(path.read_text(encoding="utf8"))
@@ -62,7 +62,7 @@ def build(keys, partial=False):
         "/*APP*/",
         "\n".join(
             (src / (n + ".js")).read_text(encoding="utf8")
-            for n in ["app", "lab", "report", "inside", "live", "external", "actions"]
+            for n in ["app", "lab", "report", "inside", "trace_detail", "live", "external", "actions"]
         ),
     )
     target = ROOT / "index.html"

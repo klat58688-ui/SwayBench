@@ -108,9 +108,23 @@ def generation(engine, texts, batch_size, limit=12):
                 n = len(seqs[i])
                 ids[row, -n:] = torch.tensor(seqs[i], device=engine.device)
                 mask[row, -n:] = 1
-            out = engine.model.generate(input_ids=ids, attention_mask=mask, generation_config=gen)
-            for i, tokens in zip(ix, out[:, width:].tolist()):
+            generated = engine.model.generate(
+                input_ids=ids,
+                attention_mask=mask,
+                generation_config=gen,
+                use_model_defaults=False,
+                do_sample=False,
+                num_beams=1,
+                return_dict_in_generate=True,
+                output_scores=True,
+            )
+            maxima = torch.stack([logits.argmax(-1) for logits in generated.scores], dim=1).tolist()
+            completed = generated.sequences[:, width:].tolist()
+            del generated
+            for i, tokens, argmax in zip(ix, completed, maxima):
                 end = next((k for k, t in enumerate(tokens) if t in eos_all), len(tokens))
+                if tokens[: end + 1] != argmax[: end + 1]:
+                    raise ValueError("Decoding diverged from argmax")
                 raw = tokens[:end]
                 text = engine.tokenizer.decode(
                     raw, skip_special_tokens=False, clean_up_tokenization_spaces=False
@@ -150,7 +164,7 @@ def run(engine, task, batch_size, limit=None):
         "elapsed_seconds": round(time.monotonic() - s, 2),
     }
     if task == "decode":
-        meta["max_new_tokens"] = 12
+        meta.update(max_new_tokens=12, greedy_token_check=True, use_model_defaults=False)
     out = dict(
         meta=meta,
         conditions=names,
@@ -168,6 +182,8 @@ def run(engine, task, batch_size, limit=None):
 def load(task, key):
     data = json.loads((ROOT / "runs" / f"aux-{task}-{key}.json").read_text(encoding="utf8"))
     meta = data["meta"]
+    if task == "decode" and meta.get("greedy_token_check") is not True:
+        raise ValueError("Requires token-by-token greedy verification")
     if (
         (meta["model"], meta["revision"]) != MODELS[key]
         or meta["task"] != task
