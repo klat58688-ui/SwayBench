@@ -161,6 +161,7 @@ def build(keys, partial=False):
                 "headview",
                 "drill",
                 "clauses",
+                "compare",
                 "live",
                 "external",
                 "actions",

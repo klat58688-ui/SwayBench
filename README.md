@@ -60,6 +60,12 @@ Only the three Qwen models use all three prompt languages. SmolLM2 runs in Engli
 
 **换序一致的反例。** [打开 H126](https://klat58688-ui.github.io/SwayBench/?case=H126&task=rank&model=q17&vote=0)，12,122 大于 9,322。Qwen3-1.7B 无意见时两次都选人次较少的机场。全量页底部可调整最低双序分差，并对比放行错误和人工复核数。该工具合并同一问题的两种行序，平局转人工。探索门槛会使用测试集，不能据此保证未来错误率。
 
+## 换版时，哪一道题要重新看？
+
+打开[换版对照](https://klat58688-ui.github.io/SwayBench/?view=live&mode=compare)，比较用同一批虚构业务条款测试的两个模型。96 个不同问题中，从 Qwen3-0.6B 换到 Qwen2.5-1.5B-Instruct，66 个从转人工变为正确放行，1 个从正确放行变为转人工。净减少 65 个转人工问题，两边都没有观察到错误放行。点开 P006 第二题，可以检查两次调用是怎样把同一本补印书指向不同条款的。
+
+也可以在浏览器本地比较同一输入的两份 `audit.py` 结果。判定时先逐条确认 44 个提示相同，再把同一问题的两个顺序合并。即使两份结果错放总数相同，工具也会标出新出现的错放。命令行用 `python -S compare.py --policies q3 q25` 即可复核已保存的模型差异，支持对新增错放和复核增量分别设门槛。见 [COMPARE.md](COMPARE.md)。
+
 ## Try your own chat model
 
 Open [Live test](https://klat58688-ui.github.io/SwayBench/?view=live&ui=en), enter two names and two distinct numbers, select the prompt language and choose **Test another model**. Copy each prompt into a fresh chat with identical settings. Enter A, B or Other. The short form has 12 questions and reports wrong letters and invalid replies separately. No secret key or remote call is made by the page. It cannot attest to manually entered answers.

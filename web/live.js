@@ -8,6 +8,7 @@ const hallInput = {
 }
 let liveFields = { ...hallInput }
 function live() {
+  if (S.liveComparison) return comparePanel()
   const isRule = clauseMode()
   const local = location.protocol === 'file:'
   return (
@@ -122,7 +123,7 @@ function validCase(d) {
     ? [d.x, d.y].every((v) => clean(v, 160)) && distinct(d.x, d.y)
     : d.x !== d.y && [d.x, d.y].every((x) => Number.isSafeInteger(x) && x >= 0 && x <= 99999999)
 }
-function ingest(data, imported = false) {
+function validatedInput(data) {
   if (
     !data?.outputs ||
     data.outputs.length !== 44 ||
@@ -134,7 +135,8 @@ function ingest(data, imported = false) {
     data.prompts.length !== 44 ||
     !data.prompts.every((p) => typeof p === 'string' && p.length < 2048) ||
     JSON.stringify(data.conditions) !== JSON.stringify(db.conditions) ||
-    typeof data.meta?.model !== 'string'
+    typeof data.meta?.model !== 'string' ||
+    !data.meta.model.trim()
   )
     throw Error('Invalid result')
   const c = data.case
@@ -160,7 +162,10 @@ function ingest(data, imported = false) {
     !data.outputs.every((x) => Number.isSafeInteger(x[2]) && x[2] >= 0)
   )
     throw Error('Invalid data')
-  liveFields = input
+  return input
+}
+function ingest(data, imported = false) {
+  liveFields = validatedInput(data)
   custom = { ...data, imported, sample: data === db.sample }
 }
 async function customSubmit(e) {

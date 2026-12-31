@@ -534,6 +534,86 @@ function checks() {
   const invalid = load('../examples/result.json')
   invalid.prompts[3] += ' extra text'
   assert.throws(() => ingest(invalid, true))
+  if (db.policySamples.q25) {
+    Object.assign(S, {
+      liveComparison: true,
+      tab: 'live',
+      fromVersion: 'q3',
+      toVersion: 'q25',
+      sourceCompare: 'policies',
+    })
+    const cross = comparisonView()
+    assert.equal(cross.counts.baseHeld, 68)
+    assert.equal(cross.counts.newHeld, 3)
+    assert.equal(cross.counts.commonClean, 122)
+    assert.equal(cross.counts.baseFlip, 122)
+    assert.equal(cross.counts.newFlip, 51)
+    assert.equal(cross.records[0].id, 'P006')
+    assert.equal(cross.records[0].q, 1)
+    assert.equal(cross.transitions.held.right, 66)
+    assert.equal(cross.transitions.right.held, 1)
+    for (const fromVersion of Object.keys(db.policySamples))
+      for (const toVersion of Object.keys(db.policySamples)) {
+        Object.assign(S, { fromVersion, toVersion })
+        const report = comparisonView()
+        assert.equal(report.records.length, 96)
+        assert.equal(
+          report.counts.addedError,
+          report.transitions.held.wrong + report.transitions.right.wrong,
+        )
+        if (fromVersion === toVersion) assert(report.records.every((r) => r.tag === 'unchanged'))
+        if (db.transfer) {
+          const pick = (k) => db.transfer[k].policy.stats
+          assert.equal((96 - report.counts.baseHeld) * 2, pick(fromVersion).release[3])
+          assert.equal((96 - report.counts.newHeld) * 2, pick(toVersion).release[3])
+          assert.equal(
+            report.counts.newWrong * 2,
+            pick(toVersion).selective[4] - pick(toVersion).selective[3],
+          )
+        }
+        for (const en of [true, false])
+          for (const transition of [
+            'all',
+            'changed',
+            'addedError',
+            'lostHit',
+            'gained',
+            'toReview',
+            'unchanged',
+          ]) {
+            Object.assign(S, { en, transition })
+            assert(!/undefined|NaN/.test(comparePanel()))
+          }
+      }
+    S.sourceCompare = 'local'
+    importMember(stored, 0)
+    assert(!comparisonView())
+    assert.throws(() => importMember(invalid, 1))
+    const other = JSON.parse(JSON.stringify(stored))
+    other.case.title += ' new'
+    other.prompts = smallGrid({ ...c, title: other.case.title }).map((v) => v.text)
+    importMember(other, 1)
+    assert(!comparisonView())
+    assert(filePair().includes('无法做配对比较'))
+    const shifted = JSON.parse(JSON.stringify(stored))
+    stored.outputs[0][0] = -1
+    stored.outputs[11][0] = 1
+    stored.outputs[22][0] = -1
+    stored.outputs[33][0] = 1
+    shifted.outputs[0][0] = 1
+    shifted.outputs[11][0] = -1
+    shifted.outputs[22][0] = 1
+    shifted.outputs[33][0] = -1
+    importMember(shifted, 1)
+    const verdicts = comparisonView().counts
+    assert.equal(verdicts.newWrong, 1)
+    assert.equal(verdicts.baseWrong, 1)
+    assert.equal(verdicts.addedError, 1)
+    assert.equal(verdicts.fixed, 1)
+    assert.equal(verdicts.commonClean, 0)
+    assert(!/undefined|NaN/.test(comparePanel()))
+    console.log('Strict paired comparison, crossed errors, row IDs and mismatched files passed.')
+  }
   console.log(scanned, 'prompts. Replay and manual test checks passed.')
 }
 vm.runInNewContext(code + '\n;(' + checks.toString() + ')()', env, { timeout: 90000 })

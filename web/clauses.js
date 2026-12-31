@@ -17,6 +17,13 @@ function filledPolicy(data) {
 function switchInput(kind, p = null) {
   if (busy) return
   const here = clauseMode() ? 'policy' : 'table'
+  if (S.liveComparison) {
+    S.liveComparison = false
+    if (here === kind && !p) {
+      frame()
+      return
+    }
+  }
   if (kind === here && !p) return
   savedDrafts[here] = { fields: liveFields, result: custom, notebook }
   const back = p ? null : savedDrafts[kind]
@@ -32,7 +39,7 @@ function liveModeBar() {
   const p = clauseMode()
   const radio = (active, kind, label) =>
     `<button data-act="input-${kind}" aria-pressed="${active}" class="${active ? 'on' : ''}" ${busy ? 'disabled' : ''}>${label}</button>`
-  return `<div class="controls"><div class="switch">${radio(!p, 'table', T('数字查表', 'Table lookup'))}${radio(p, 'policy', T('文字条款', 'Clause lookup'))}</div><span class="caption">${p ? T('请为每条规定写一句只由它支持的说法。录入的对应关系用作答案键。', 'Write one claim per rule. Each should match only that rule. The pairing supplies the answer key.') : T('选两个不同的值。答案由记录确定。', 'Use two distinct numbers. The records supply the answer key.')}</span></div>`
+  return `<div class="controls"><div class="switch">${radio(!p && !S.liveComparison, 'table', T('数字查表', 'Table lookup'))}${radio(p && !S.liveComparison, 'policy', T('文字条款', 'Clause lookup'))}${db.policySamples.q25 ? `<button data-act="compare-open" aria-pressed="${S.liveComparison}" class="${S.liveComparison ? 'on' : ''}" ${busy ? 'disabled' : ''}>${T('换版对照', 'Compare models')}</button>` : ''}</div><span class="caption">${S.liveComparison ? T('相同问题、相同行序，成对核验', 'Same questions and orders, paired decisions') : p ? T('请为每条规定写一句只由它支持的说法。录入的对应关系用作答案键。', 'Write one claim per rule. Each should match only that rule. The pairing supplies the answer key.') : T('选两个不同的值。答案由记录确定。', 'Use two distinct numbers. The records supply the answer key.')}</span></div>`
 }
 function ruleInputs() {
   const fields = [

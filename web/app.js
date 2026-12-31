@@ -51,6 +51,12 @@ let S = {
   policyDoc: '0',
   policyQuery: '0',
   policyOrder: '0',
+  liveComparison: false,
+  sourceCompare: 'policies',
+  fromVersion: 'q3',
+  toVersion: 'q25',
+  transition: 'all',
+  deltaRow: '',
 }
 let custom = null,
   ready = false,

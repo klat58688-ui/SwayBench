@@ -45,6 +45,8 @@ function applySetting(k, v) {
   if (['task', 'model'].includes(k) || (k === 'tab' && v !== 'inside')) S.traceMode = 'all'
   if (['auxModel', 'auxFilter', 'decType', 'extension', 'nameCue', 'nameType'].includes(k))
     S.auxCase = ''
+  if (['sourceCompare', 'fromVersion', 'toVersion', 'transition'].includes(k)) S.deltaRow = ''
+  if (['sourceCompare', 'fromVersion', 'toVersion'].includes(k)) S.transition = 'all'
   if (k === 'headAxis') S.headCell = ''
   if (k === 'auxModel') S.intentHead = 'base'
   captureForm()
@@ -57,6 +59,7 @@ function applySetting(k, v) {
 document.addEventListener('change', async (e) => {
   let el = e.target
   if (el.classList?.contains('trialChoice')) return setTrial('trial-group-' + el.value)
+  if (el.dataset.member !== undefined && el.files?.[0]) return readMember(el)
   if (el.dataset.field) applySetting(el.dataset.field, el.value)
   if (el.id === 'loadTest' && el.files[0]) {
     try {
@@ -89,6 +92,7 @@ document.addEventListener('click', (e) => {
   if (!a) return
   captureForm()
   if (a === 'close') return dlg.close()
+  if (a.startsWith('compare-')) return compareAction(a)
   if (a === 'input-table' || a === 'input-policy') return switchInput(a.slice(6))
   if (a === 'copyRules') return switchInput('policy', db.policyDocs[Number(S.policyDoc)])
   if (a.startsWith('ruleReplay-')) return playRule(a.slice(11))
@@ -264,6 +268,7 @@ document.addEventListener('keydown', (e) => {
 if (params.get('view') in tabs() && Object.hasOwn(tabs(), params.get('view'))) S.tab = params.get('view')
 readReplayLink(params)
 if (S.tab === 'live' && params.get('kind') === 'policy') liveFields = libraryInput(db.policyDocs[0])
+if (S.tab === 'live' && params.get('mode') === 'compare' && db.policySamples.q25) S.liveComparison = true
 if (db.transfer) {
   if (Object.hasOwn(db.transfer, S.model)) S.auxModel = S.model
   if (['factorial', 'policy', 'decode'].includes(params.get('test'))) S.extension = params.get('test')

@@ -356,3 +356,24 @@
   font-size: 13px;
   padding: 2px 0;
 }
+
+.quote-record {
+  padding: 18px 20px;
+  border-radius: 14px;
+  background: #eef3ee;
+  margin: 17px 0;
+}
+.quote-record p {
+  margin-block: 10px 0;
+  font-size: 14px;
+  line-height: 1.6;
+}
+.quote-record h3,
+.taskRows p,
+.card h2 {
+  overflow-wrap: anywhere;
+}
+.pairPick {
+  max-width: 100%;
+  text-overflow: ellipsis;
+}
