@@ -2,19 +2,19 @@
 import argparse,hashlib,json,time
 from protocol import CONDITIONS,LANGS,MODELS,ROOT,corpus,prompts
 
-def contexts(split,langs):
-    for c in corpus(split):
+def contexts(split,langs,task='rank'):
+    for c in corpus(split,task):
         for lang in langs:
             for day in (0,1):
                 for order in (0,1):
                     yield c['id'],lang,day,order,prompts(c,day,order,lang)
 
-def run(model,split,batch_size,device=None,limit=None):
+def run(model,split,batch_size,device=None,limit=None,task='rank',engine=None):
     from engine import Engine
-    engine=Engine(model,device)
+    engine=engine or Engine(model,device)
     print(engine.meta,flush=True)
     langs=('en',) if model=='smol' else LANGS
-    rows=list(contexts(split,langs))
+    rows=list(contexts(split,langs,task))
     if limit:rows=rows[:limit]
     texts=[p[key] for *_,p in rows for key in CONDITIONS]
     t=time.monotonic()
@@ -22,7 +22,7 @@ def run(model,split,batch_size,device=None,limit=None):
     if limit:
         print(texts[:len(CONDITIONS)],raw[:len(CONDITIONS)])
         return
-    meta={**engine.meta,'split':split,'languages':langs,'batch_size':batch_size,
+    meta={**engine.meta,'task':task,'split':split,'languages':langs,'batch_size':batch_size,
           'corpus_sha256':hashlib.sha256((ROOT/'data/hk.json').read_bytes()).hexdigest(),
           'texts_sha256':hashlib.sha256('\0'.join(texts).encode('utf-8')).hexdigest(),
           'count':len(texts),'seconds':round(time.monotonic()-t,3),
@@ -33,7 +33,7 @@ def run(model,split,batch_size,device=None,limit=None):
         entries.append([*uid,group])
     directory=ROOT/'runs'
     directory.mkdir(exist_ok=True)
-    output=directory/f'{model}-{split}.json'
+    output=directory/(('cite-' if task=='cite' else '')+f'{model}-{split}.json')
     output.write_text(json.dumps(dict(meta=meta,conditions=CONDITIONS,rows=entries),separators=(',',':'))+'\n',encoding='utf-8',newline='\n')
     print('Saved',output,flush=True)
 
@@ -44,5 +44,9 @@ if __name__=='__main__':
     p.add_argument('--batch',type=int,default=32)
     p.add_argument('--device',choices=['cuda','cpu'])
     p.add_argument('--limit',type=int,help='Overridden for preview only. Does not save scores.')
+    p.add_argument('--task',choices=['cite','rank','both'],default='cite')
     args=p.parse_args()
-    run(args.model,args.split,args.batch,args.device,args.limit)
+    from engine import Engine
+    engine=Engine(args.model,args.device)
+    for task in (['cite','rank'] if args.task=='both' else [args.task]):
+        run(args.model,args.split,args.batch,args.device,args.limit,task,engine)

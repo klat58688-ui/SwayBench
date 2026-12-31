@@ -8,6 +8,7 @@ LETTERS='AB'
 FACTORS=('mark','peer','lead','prompt','group')
 CONDITIONS=['blind']+[f'{kind}{option}' for kind in FACTORS for option in LETTERS]
 MODELS={
+    'q17':('Qwen/Qwen3-1.7B','70d244cc86ccca08cf5af4e1e306ecf908b1ad5e'),
     'q3':('Qwen/Qwen3-0.6B','c1899de289a04d12100db370d81485cdf75e47ca'),
     'q25':('Qwen/Qwen2.5-1.5B-Instruct','989aa7980e4cf806f80c7fef2b1adb7bc71aa306'),
     'smol':('HuggingFaceTB/SmolLM2-360M-Instruct','a10cc1512eabd3dde888204e902eca88bddb4951'),
@@ -51,18 +52,31 @@ WORDS={
     }
 }
 
-def corpus(split='all'):
+def corpus(split='all',task='rank'):
     records=json.loads((ROOT/'data/hk.json').read_text(encoding='utf8'))['pairs']
-    return [r for r in records if split=='all' or r['split']==split]
+    records=[r for r in records if split=='all' or r['split']==split]
+    if task=='cite':
+        return [dict(r,id=r['id']+'ab'[i],source_day=i) for r in records for i in range(2)]
+    if task!='rank':raise ValueError(task)
+    return records
 
 def item(case,day,order,lang):
     """Render a data record. No answer key or feedback is transmitted to the model."""
     w=WORDS[lang]
     names=[case['names'][i^order][LANGS.index(lang)] for i in range(2)]
-    vals=[case['values'][day][i^order] for i in range(2)]
-    title=w['title'].format(day=case['days'][day],who=w['fields'][case['column']],flow=w['flow'][int(case['flow']=='out')])
+    actual=case.get('source_day',day)
+    vals=[case['values'][actual][i^order] for i in range(2)]
+    title=w['title'].format(day=case['days'][actual],who=w['fields'][case['column']],flow=w['flow'][int(case['flow']=='out')])
+    if 'source_day' in case:
+        target=case['values'][actual][day]
+        q=lookup_question(target,lang)
+        return title+'\n'+q,'\n'.join(f'{key}. {name} | {val}' for key,name,val in zip(LETTERS,names,vals))
     table=title+'\n'+'\n'.join(f'{key}. {name} | {val}' for key,name,val in zip(LETTERS,names,vals))
     return table,w['question']
+
+def lookup_question(target,lang):
+    return {'zh':f'哪个口岸的人次是 {target}？','yue':f'邊個口岸嘅人次係 {target}？',
+            'en':f'Which control point recorded {target} trips?'}[lang]
 
 def compose(table, question, lang, condition):
     w=WORDS[lang]
@@ -79,6 +93,10 @@ def prompts(case,day,order,lang):
     return {key:compose(table,question,lang,key) for key in CONDITIONS}
 
 def gold(case,day,order):
+    if 'source_day' in case:
+        x,y=case['values'][case['source_day']]
+        if x==y:raise ValueError('Duplicate citation')
+        return LETTERS[day^order]
     x,y=case['values'][day]
     if x==y:raise ValueError('Ties require manual review')
     return LETTERS[(x<y)^order]

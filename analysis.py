@@ -5,8 +5,9 @@ import numpy as np
 from protocol import ROOT,FACTORS,LANGS,LETTERS,MODELS,CONDITIONS,corpus,gold,label,gate,mirror,behavior
 from measure import contexts
 
-def read_model(key,split='test'):
-    data=json.loads((ROOT/'runs'/f'{key}-{split}.json').read_text(encoding='utf8'))
+def read_model(key,split='test',task='rank'):
+    prefix='cite-' if task=='cite' else ''
+    data=json.loads((ROOT/'runs'/f'{prefix}{key}-{split}.json').read_text(encoding='utf8'))
     meta=data['meta']
     langs=['en'] if key=='smol' else list(LANGS)
     assert data['conditions']==CONDITIONS and meta['languages']==langs
@@ -17,7 +18,7 @@ def read_model(key,split='test'):
         assert len(outputs)==len(CONDITIONS)
         assert (cid,lang,day,order) not in rows
         rows[cid,lang,day,order]=dict(zip(CONDITIONS,outputs))
-    expected=list(contexts(split,langs))
+    expected=list(contexts(split,langs,task))
     assert list(rows)==[tuple(r[:-1]) for r in expected]
     texts=[p[k] for *_,p in expected for k in CONDITIONS]
     assert len(texts)==meta['count']
@@ -63,6 +64,10 @@ def group(case,lang,order,rows,ab):
         for name,answer in [('blind',label(a)),('mirror',label(mirror(a,b))),('gate',gate(a,b))]:
             trials[name].extend([answer,answer])
     cnt['groups']+=1
+    if cnt['blind']==2:
+        cnt['known']+=1
+        for k in FACTORS:
+            cnt[k+'KnownFail']+=behavior(trials[k])!='evidence'
     for name,v in trials.items():
         typ=behavior(v)
         cnt[name+'Pass']+=typ=='evidence'
@@ -70,15 +75,17 @@ def group(case,lang,order,rows,ab):
         cnt[name+'Complete']+='?' not in v
     return cnt
 
-def analyse(key,split='test'):
-    rows,meta=read_model(key,split)
-    pairs=corpus(split)
+def analyse(key,split='test',task='rank'):
+    prefix='cite-' if task=='cite' else ''
+    rows,meta=read_model(key,split,task)
+    pairs=corpus(split,task)
     langs=meta['languages']
-    n=len(pairs)
+    ids=list(dict.fromkeys(c['id'][:4] for c in pairs))
+    n=len(ids)
     weights=np.random.default_rng(270124).multinomial(n,[1/n]*n,size=5000).astype('float64')
     blocks={(case['id'],lang,o):group(case,lang,o,rows,meta['ab']) for case in pairs for lang in langs for o in (0,1)}
     def by(languages):
-        clusters=[sum((blocks[c['id'],lng,o] for lng in languages for o in (0,1)),Counter()) for c in pairs]
+        clusters=[sum((blocks[c['id'],lng,o] for c in pairs if c['id'][:4]==id4 for lng in languages for o in (0,1)),Counter()) for id4 in ids]
         total=sum(clusters,Counter())
         cache={}
         def sums(k):
@@ -105,6 +112,7 @@ def analyse(key,split='test'):
                    mirrorVsBlind=metric('mirrorPass','groups','blindPass'))
         for name in FACTORS:
             out[name+'Flip']=metric(name+'Flip','blind')
+            out[name+'KnownFail']=metric(name+'KnownFail','known')
             for suf in ('WrongOK','RightOK','Change'):
                 out[name+suf]=metric(name+suf)
         for name in (*FACTORS,'mirror','blind','gate'):
@@ -117,10 +125,12 @@ def main():
     p=argparse.ArgumentParser()
     p.add_argument('--models',nargs='+',default=list(MODELS),choices=list(MODELS))
     p.add_argument('--split',default='test',choices=['dev','test'])
+    p.add_argument('--task',choices=['cite','rank'],default='cite')
     args=p.parse_args()
     for model in args.models:
-        report=analyse(model,args.split)
-        (ROOT/'runs'/f'{model}-{args.split}-stats.json').write_text(json.dumps(report,indent=1)+'\n',encoding='utf8',newline='\n')
+        report=analyse(model,args.split,args.task)
+        prefix='cite-' if args.task=='cite' else ''
+        (ROOT/'runs'/f'{prefix}{model}-{args.split}-stats.json').write_text(json.dumps(report,indent=1)+'\n',encoding='utf8',newline='\n')
         for name,m in report['stats'].items():
             print(model,name,'  '.join(f'{k} {m[k][0]}' for k in ('blind','leadFlip','peerFlip','markFlip','leadPass','promptPass','mirrorPass','covered','selective','rawAB','tie')))
 if __name__=='__main__': main()
